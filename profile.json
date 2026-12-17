@@ -1,0 +1,12 @@
+{
+  "party": 2,
+  "origin": { "name": "Auckland city centre", "lat": -36.8485, "lon": 174.7633 },
+  "drive_max_min": { "day_walk": 120, "one_night": 180 },
+  "sleep": { "huts": true, "tents": false, "booking_only": true },
+  "pace": "as signposted",
+  "yardstick": [
+    { "track": "Pinnacles", "felt": "easy" },
+    { "track": "Kepler Track", "felt": "not very hard" },
+    { "track": "Mt Pirongia", "felt": "harder" }
+  ]
+}
