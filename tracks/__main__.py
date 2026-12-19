@@ -7,9 +7,11 @@ import pathlib
 
 from . import base
 from . import profile as profiles
+from . import reach
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE_FILE = ROOT / "base" / "doc-huts.json"
+BOOKABLE_FILE = ROOT / "base" / "doc-bookable.json"
 
 
 def profile():
@@ -23,23 +25,27 @@ def cmd_base(_):
 
 
 def cmd_reach(args):
-    limit = args.minutes or profile()["drive_max_min"]["one_night"]
-    for h in json.loads(BASE_FILE.read_text())["huts"]:
-        if h["ferry"] or h["drive_min"] is None or h["drive_min"] > limit:
-            continue
-        if not h["bunks"]:
-            continue
+    who = profile()
+    limit = args.minutes or who["drive_max_min"]["one_night"]
+    listed = json.loads(BOOKABLE_FILE.read_text())
+    bookable = {entry["id"]: entry for entry in listed["huts"]}
+    only_bookable = who["sleep"]["booking_only"] and not args.all
+    huts = json.loads(BASE_FILE.read_text())["huts"]
+    for h in reach.within(huts, limit, bookable if only_bookable else None):
         state = "" if h["open"] else "  CLOSED"
-        print(f"{h['drive_min']:>4} min  {h['category']:<16} {h['bunks']:>3} bunks  {h['name']}{state}")
+        booked = "booked" if h["id"] in bookable else "      "
+        print(f"{h['drive_min']:>4} min  {booked}  {h['category']:<16} {h['bunks']:>3} bunks  {h['name']}{state}")
+    print(f"Booking checked {listed['checked']} for: {', '.join(listed['regions'])}.")
 
 
 def main():
     parser = argparse.ArgumentParser(prog="tracks")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("base", help="download DOC huts and work out driving times").set_defaults(run=cmd_base)
-    reach = commands.add_parser("reach", help="list huts with bunks within the driving limit")
-    reach.add_argument("--minutes", type=int, help="driving limit; default is the profile's one-night limit")
-    reach.set_defaults(run=cmd_reach)
+    listing = commands.add_parser("reach", help="list huts that pass the profile within the driving limit")
+    listing.add_argument("--minutes", type=int, help="driving limit; default is the profile's one-night limit")
+    listing.add_argument("--all", action="store_true", help="include huts that take no bookings")
+    listing.set_defaults(run=cmd_reach)
     args = parser.parse_args()
     args.run(args)
 

@@ -40,8 +40,12 @@ what each field is worth. Two things to remember when reading it:
 
 - `drive_min` is to the nearest road point, not to the trailhead. Treat it as a sieve with a
   margin (look up to about 3.5 hours), then put the real driving time in the place's card.
-- The dataset has no booking flag, and DOC's hut category is not one either. Check each hut's
-  own page before calling it bookable.
+- The dataset has no booking flag, and DOC's hut category is not one either. Booking comes
+  from `base/doc-bookable.json`, kept by hand; `tracks/reach.py` says how to read it. To refresh
+  or widen it, open DOC's hut search in a browser (the page is drawn by script), tick Bookable,
+  pick one region, switch to List view and press Load more until every result shows. Match huts
+  to the base by `id`, because DOC's site and dataset spell names differently (Pinnacles Hut is
+  "Pinnacles Main Hut", Puketī Forest Hut is "Puketi Trampers Hut").
 
 The public router asks for at most one call a second and takes 100 points a call. A rebuild is
 two calls. Do not loop it.

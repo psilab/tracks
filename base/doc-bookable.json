@@ -1,0 +1,20 @@
+{
+ "checked": "2026-12-19",
+ "source": "DOC, Find a hut to stay in, searched with the Bookable box ticked, one region at a time: https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-in-a-hut/",
+ "regions": ["Northland", "Auckland", "Coromandel", "Waikato", "Bay of Plenty"],
+ "huts": [
+  {"id": "BREAMHDT-HS01-HT01", "name": "Peach Cove Hut", "region": "Northland"},
+  {"id": "CBRETTLH-HS01-HT01", "name": "Cape Brett Hut", "region": "Northland"},
+  {"id": "PUKETIKF-HS01-HT01", "name": "Puketī Forest Hut", "region": "Northland"},
+  {"id": "WAIRAKAU-HS01-HT01", "name": "Lane Cove Hut", "region": "Northland"},
+  {"id": "MOTUKAWA-HS01-HT01", "name": "Motukawanui Hut", "region": "Northland", "boat": true},
+  {"id": "AOTEATRK-HS01-HT01", "name": "Kaiaraara Hut", "region": "Auckland"},
+  {"id": "AOTEATRK-HS02-HT02", "name": "Mt Heale Hut", "region": "Auckland"},
+  {"id": "KAUAERKT-HS01-HT01", "name": "Pinnacles Hut", "region": "Coromandel"},
+  {"id": "THAMESCO-HS01-HT01", "name": "Crosbies Hut", "region": "Coromandel"},
+  {"id": "MPIRONGA-HS02-HT02", "name": "Pāhautea Hut", "region": "Waikato"},
+  {"id": "KAIMAMBC-HS02-HT02", "name": "Te Rereatukahia Hut", "region": "Bay of Plenty"},
+  {"id": "KAIMAMBC-HS04-HT04", "name": "Te Whare Okioki", "region": "Bay of Plenty"},
+  {"id": "WAITAWHT-HS01-HT01", "name": "Waitawheta Hut", "region": "Bay of Plenty"}
+ ]
+}
