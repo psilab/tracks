@@ -1,4 +1,5 @@
-"""Command line: `base` rebuilds the base, `reach` lists what passes the profile, `cards` builds the page."""
+"""Command line: `base` and `routes` rebuild the measured data, `reach` lists what passes the profile,
+`cards` and `page` build the two readable pages."""
 
 import argparse
 import datetime
@@ -7,13 +8,17 @@ import pathlib
 
 from . import base
 from . import cards
+from . import page
 from . import profile as profiles
 from . import reach
+from . import routes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE_FILE = ROOT / "base" / "doc-huts.json"
 BOOKABLE_FILE = ROOT / "base" / "doc-bookable.json"
 PLACES = ROOT / "places"
+ROUTES_FILE = ROOT / "base" / "routes.json"
+PAGE_FILE = ROOT / "docs" / "index.html"
 
 
 def profile():
@@ -40,10 +45,30 @@ def cmd_reach(args):
     print(f"Booking checked {listed['checked']} for: {', '.join(listed['regions'])}.")
 
 
+def cmd_routes(_):
+    huts = json.loads(BASE_FILE.read_text())["huts"]
+    doc = routes.build(cards.load(PLACES), huts, profile(), datetime.date.today().isoformat())
+    ROUTES_FILE.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"{len(doc['routes'])} routes written to {ROUTES_FILE.relative_to(ROOT)}")
+
+
+def measured():
+    return json.loads(ROUTES_FILE.read_text())["routes"]
+
+
 def cmd_cards(_):
     loaded = cards.load(PLACES)
-    (PLACES / "README.md").write_text(cards.render(loaded))
+    (PLACES / "README.md").write_text(cards.render(loaded, measured()))
     print(f"{len(loaded)} cards written to places/README.md")
+
+
+def cmd_page(_):
+    huts = json.loads(BASE_FILE.read_text())["huts"]
+    built = json.loads(ROUTES_FILE.read_text())["built"]
+    data = page.document(cards.load(PLACES), measured(), huts, built)
+    PAGE_FILE.parent.mkdir(exist_ok=True)
+    PAGE_FILE.write_text(page.render(data))
+    print(f"{len(data['places'])} places written to {PAGE_FILE.relative_to(ROOT)}")
 
 
 def main():
@@ -54,7 +79,9 @@ def main():
     listing.add_argument("--minutes", type=int, help="driving limit; default is the profile's one-night limit")
     listing.add_argument("--all", action="store_true", help="include huts that take no bookings")
     listing.set_defaults(run=cmd_reach)
+    commands.add_parser("routes", help="measure the card routes: length, climb, drive to the start").set_defaults(run=cmd_routes)
     commands.add_parser("cards", help="build places/README.md from the cards").set_defaults(run=cmd_cards)
+    commands.add_parser("page", help="build docs/index.html: map, filters, comparison").set_defaults(run=cmd_page)
     args = parser.parse_args()
     args.run(args)
 

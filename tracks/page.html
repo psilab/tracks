@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Куда пойти: хижины с бронью</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root {
+  color-scheme: light;
+  --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11, 11, 11, 0.10); --wash: rgba(11, 11, 11, 0.05);
+  --series: #257de0; --good: #0aac23; --warn: #fbb315; --plain: #8a8a8a; --critical: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.07);
+    --series: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plane); color: var(--ink);
+       font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; }
+header, #filters, .layout, #compare, footer { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 20px; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+h2 { font-size: 17px; margin: 0; }
+h3 { font-size: 15px; margin: 28px 0 8px; }
+.sub, .meta, .note, footer { color: var(--ink2); }
+.sub { margin: 0; }
+
+#filters { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+.group { display: flex; align-items: center; gap: 6px; }
+.group > span { color: var(--ink2); }
+button, select { font: inherit; color: inherit; }
+.chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.chip[aria-pressed="false"] { background: transparent; color: var(--ink2); text-decoration: line-through; }
+select { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 3px 6px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+#map { position: sticky; top: 12px; height: calc(100vh - 24px); min-height: 420px; border-radius: 10px;
+       border: 1px solid var(--border); background: var(--surface); z-index: 0; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  #map { position: static; height: 55vh; order: -1; }
+}
+#list { display: flex; flex-direction: column; gap: 12px; }
+.empty { padding: 24px; text-align: center; color: var(--ink2); }
+
+.place { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.place.active { outline: 2px solid var(--series); outline-offset: -1px; }
+.top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.top h2 { margin-right: auto; }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; white-space: nowrap; }
+.dot { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%;
+       font-size: 12px; font-weight: 700; line-height: 1; color: #ffffff; background: var(--plain); }
+.dot.yes { background: var(--good); }
+.dot.edge { background: var(--warn); color: #0b0b0b; }
+.dot.no { background: var(--critical); }
+.meta { font-size: 13px; margin: 2px 0 8px; }
+.verdict { margin: 0 0 10px; }
+.figures { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 10px; }
+.figures div { display: flex; flex-direction: column; }
+.figures b { font-size: 17px; font-weight: 600; }
+.figures span { font-size: 12px; color: var(--ink2); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 1px solid var(--border); background: transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer; text-decoration: none; }
+.btn:hover, .chip:hover { background: var(--wash); }
+.more { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 4px; }
+.more p { margin: 8px 0; }
+.more ul { margin: 4px 0 8px; padding-left: 20px; }
+.alert { border-left: 3px solid var(--critical); padding-left: 10px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--grid); }
+th { font-weight: 600; color: var(--ink2); font-size: 13px; }
+td.n, th.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.off td { opacity: 0.45; }
+.routes td:first-child { min-width: 150px; }
+.routes small { color: var(--ink2); display: block; }
+label.pick { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; cursor: pointer; }
+
+#compare { padding-top: 8px; padding-bottom: 8px; }
+#compare .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 16px 12px; }
+#compare th[scope="col"] { color: var(--ink); font-size: 14px; min-width: 190px; }
+#compare th[scope="col"] small { display: block; font-weight: 400; color: var(--ink2); }
+#compare th[scope="row"] { white-space: nowrap; width: 1%; padding-right: 16px; }
+.x { border: 0; background: transparent; color: var(--ink2); cursor: pointer; padding: 0 4px; font-size: 16px; float: right; }
+.chart { position: relative; width: 230px; }
+.chart svg { display: block; overflow: visible; }
+.chart svg:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+.chart text { fill: var(--ink2); font-size: 10px; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+       border-radius: 6px; padding: 3px 7px; font-size: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+.tip b { display: block; font-size: 13px; }
+.tip span { color: var(--ink2); }
+.note { font-size: 13px; margin: 10px 0 0; }
+footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
+.pin { border: 0; background: transparent; }
+.pin .dot { width: 24px; height: 24px; font-size: 14px; box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0, 0, 0, 0.4); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Куда пойти: хижины с бронью</h1>
+  <p class="sub" id="sub"></p>
+</header>
+
+<section id="filters" aria-label="Отбор">
+  <div class="group" id="f-fit"><span>Нам:</span></div>
+  <div class="group" id="f-status"><span>Статус:</span></div>
+  <label class="group"><span>За рулём до</span>
+    <select id="f-drive"><option value="">любое</option><option value="120">2:00</option><option value="150">2:30</option><option value="180">3:00</option></select></label>
+  <label class="group"><span>Пешком до</span>
+    <select id="f-walk"><option value="">любое</option><option value="2">2 ч</option><option value="3">3 ч</option><option value="4">4 ч</option><option value="5">5 ч</option></select></label>
+  <label class="group"><span>Набор до</span>
+    <select id="f-climb"><option value="">любой</option><option value="300">300 м</option><option value="600">600 м</option><option value="800">800 м</option></select></label>
+</section>
+
+<div class="layout">
+  <div id="list"></div>
+  <div id="map" role="region" aria-label="Карта хижин и подходов"></div>
+</div>
+
+<section id="compare">
+  <h3>Сравнение подходов</h3>
+  <div class="card">
+    <div class="scroll" id="compare-table"></div>
+    <p class="note">Профили высот нарисованы в одном масштабе: по горизонтали километры от начала тропы, по вертикали метры над морем.
+      «≈» отмечает мои оценки: длина по линии трека из набора DOC (линии упрощены, настоящая тропа длиннее), время по правилу
+      «4 км/ч плюс час на 350 м набора». Там, где DOC даёт своё время, оценка расходится с ним до четверти в обе стороны.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Слова о тропах и хижинах взяты со страниц их владельцев, ссылки стоят в каждой карточке. Оценки «нам» и сравнения с меркой — автора карточек.
+    Время за рулём считается от дома и примерное.</p>
+  <p>Данные: DOC Huts и DOC Tracks, Department of Conservation, CC BY 4.0. Высоты: NZ 8m Digital Elevation Model, Toitū Te Whenua LINZ, CC BY 4.0,
+    через Open Topo Data. Дороги: OSRM по данным OpenStreetMap, ODbL.</p>
+</footer>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+'use strict';
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const PLACES = DATA.places;
+const SVG = 'http://www.w3.org/2000/svg';
+const GLYPH = { yes: '✓', edge: '!', base: '⌂', no: '×' };
+const GROUPS = { want: 'в очереди', done: 'были', 'done-mountain': 'были' };
+
+/* ---------- small helpers ---------- */
+function h(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (key === 'class') node.className = value;
+    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if (value !== null && value !== undefined && value !== false) node.setAttribute(key, value);
+  }
+  for (const kid of kids.flat()) {
+    if (kid !== null && kid !== undefined && kid !== false) node.append(kid);
+  }
+  return node;
+}
+function s(tag, attrs) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attrs || {})) node.setAttribute(key, value);
+  return node;
+}
+const num = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
+const clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const span = ([a, b]) => (b < 1 ? `${Math.round(b * 60)} мин` : a === b ? `${num(a)} ч` : `${num(a)}–${num(b)} ч`);
+const driveMin = (p, r) => (r.m ? r.m.drive_min : p.drive.rough_min);
+const walkHours = (r) => (r.hours ? r.hours[1] : r.m ? r.m.walk_h : null);
+const walkText = (r) => (r.hours ? span(r.hours) : r.m ? `≈${num(r.m.walk_h)} ч` : '—');
+const climbText = (r) => (!r.m ? '—' : r.m.descent_m >= 100 ? `+${r.m.climb_m} / −${r.m.descent_m} м` : `+${r.m.climb_m} м`);
+const kmText = (r) => (r.km !== null ? `${num(r.km)} км` : r.m ? `≈${num(r.m.line_km)} км` : '—');
+const keyOf = (p, i) => `${p.slug}|${i}`;
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* ---------- state ---------- */
+const state = {
+  fit: new Set(PLACES.map((p) => p.fit)),
+  status: new Set(Object.values(GROUPS)),
+  drive: null, walk: null, climb: null,
+  open: new Set(),
+  active: null,
+  compare: [],
+};
+for (const p of PLACES) if (p.felt && p.status === 'done') state.compare.push(keyOf(p, 0));
+for (const p of PLACES) if (p.fit === 'yes' && p.status === 'want') state.compare.push(keyOf(p, 0));
+
+function routePasses(p, r) {
+  if (r.closed) return false;
+  if (state.drive !== null && driveMin(p, r) > state.drive) return false;
+  if (state.walk !== null && (walkHours(r) === null || walkHours(r) > state.walk)) return false;
+  if (state.climb !== null && r.m && r.m.climb_m > state.climb) return false;
+  return true;
+}
+function placePasses(p) {
+  return state.fit.has(p.fit) && state.status.has(GROUPS[p.status]) && p.routes.some((r) => routePasses(p, r));
+}
+function bestRoute(p) {
+  return p.routes.find((r) => routePasses(p, r)) || p.routes[0];
+}
+
+/* ---------- filters ---------- */
+function chips(host, values, set, label) {
+  for (const value of values) {
+    host.append(h('button', {
+      class: 'chip', type: 'button', 'aria-pressed': 'true',
+      onclick: (event) => {
+        if (set.has(value)) set.delete(value); else set.add(value);
+        event.currentTarget.setAttribute('aria-pressed', String(set.has(value)));
+        draw();
+      },
+    }, label(value)));
+  }
+}
+const fitLabels = {};
+for (const p of PLACES) fitLabels[p.fit] = p.fit_label;
+chips(document.getElementById('f-fit'), Object.keys(fitLabels), state.fit, (v) => fitLabels[v]);
+chips(document.getElementById('f-status'), [...new Set(Object.values(GROUPS))], state.status, (v) => v);
+for (const [id, field] of [['f-drive', 'drive'], ['f-walk', 'walk'], ['f-climb', 'climb']]) {
+  document.getElementById(id).addEventListener('change', (event) => {
+    state[field] = event.target.value === '' ? null : Number(event.target.value);
+    draw();
+  });
+}
+
+/* ---------- list ---------- */
+function fitTag(p) {
+  return h('span', { class: 'tag' }, h('span', { class: `dot ${p.fit}`, 'aria-hidden': 'true' }, GLYPH[p.fit]), p.fit_label);
+}
+function figure(value, label) {
+  return h('div', null, h('b', null, value), h('span', null, label));
+}
+function routesTable(p) {
+  const body = h('tbody');
+  p.routes.forEach((r, i) => {
+    const key = keyOf(p, i);
+    const pick = h('input', {
+      type: 'checkbox', checked: state.compare.includes(key) ? '' : null,
+      onchange: (event) => {
+        state.compare = state.compare.filter((k) => k !== key);
+        if (event.target.checked) state.compare.push(key);
+        drawCompare(); drawMap();
+      },
+    });
+    body.append(h('tr', { class: routePasses(p, r) ? '' : 'off' },
+      h('td', null, h('b', null, r.name), r.closed ? h('small', null, 'закрыт') : null, h('small', null, r.from),
+        r.m && !r.closed ? h('label', { class: 'pick' }, pick, 'сравнить') : null),
+      h('td', { class: 'n' }, `~${clock(driveMin(p, r))}`),
+      h('td', { class: 'n' }, kmText(r)),
+      h('td', { class: 'n' }, climbText(r)),
+      h('td', { class: 'n' }, walkText(r)),
+      h('td', null, r.note, r.hours ? null : h('small', null, `Время у владельца: ${r.time}.`))));
+  });
+  return h('div', { class: 'scroll' }, h('table', { class: 'routes' },
+    h('thead', null, h('tr', null, ...['Подход', 'За рулём', 'Длина', 'Набор', 'Пешком', 'Что за тропа'].map((t) => h('th', null, t)))),
+    body));
+}
+function details(p) {
+  const prices = Object.entries(p.booking.adult_nzd).map(([label, price]) => `${label}: ${price}`).join('; ');
+  return h('div', { class: 'more' },
+    h('p', null, h('b', null, 'Против мерки. '), p.versus),
+    h('p', null, h('b', null, 'Дорога. '), p.drive.start),
+    routesTable(p),
+    p.side_trips.length ? h('p', null, h('b', null, 'От хижины. '), p.side_trips.join(' ')) : null,
+    h('p', null, h('b', null, 'Хижина. '), `Мест: ${p.hut.bunks}. ${p.hut.has} ${p.hut.lacks} С собой: ${p.hut.bring[0].toLowerCase()}${p.hut.bring.slice(1)}${p.hut.note ? ' ' + p.hut.note : ''}`),
+    h('p', null, h('b', null, 'Бронь. '), `Обязательна, ${p.booking.by}. Взрослый за ночь, NZD: ${prices}. ${p.booking.note}`),
+    p.alerts.length ? h('p', { class: 'alert' }, h('b', null, 'Предупреждения. '), p.alerts.join(' ')) : null,
+    h('p', null, h('b', null, 'Правила. '), p.rules),
+    h('p', null, h('b', null, 'Чего карточка не знает')),
+    h('ul', null, ...p.gaps.map((gap) => h('li', null, gap))),
+    h('p', { class: 'meta' }, `Источники (прочитаны ${p.checked}): `,
+      ...p.sources.flatMap((src, i) => [i ? ', ' : '', h('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.title)])));
+}
+function placeCard(p) {
+  const r = bestRoute(p);
+  const open = state.open.has(p.slug);
+  return h('article', { class: `place${state.active === p.slug ? ' active' : ''}`, id: p.slug },
+    h('div', { class: 'top' },
+      h('h2', null, p.name),
+      p.felt ? h('span', { class: 'tag' }, `вы: «${p.felt}»`) : null,
+      h('span', { class: 'tag' }, GROUPS[p.status]),
+      fitTag(p)),
+    h('p', { class: 'meta' }, `${p.area}. ${p.owner}.`),
+    h('p', { class: 'verdict' }, p.verdict),
+    h('div', { class: 'figures' },
+      figure(`~${clock(driveMin(p, r))}`, 'за рулём'),
+      figure(walkText(r), 'пешком в одну сторону'),
+      figure(climbText(r), 'набор'),
+      figure(kmText(r), 'длина'),
+      figure(String(p.hut.bunks), 'мест')),
+    h('p', { class: 'meta' }, `Цифры для подхода: ${r.name}.`),
+    h('div', { class: 'actions' },
+      h('button', { class: 'btn', type: 'button', 'aria-expanded': String(open), onclick: () => {
+        if (open) state.open.delete(p.slug); else state.open.add(p.slug);
+        drawList();
+      } }, open ? 'Свернуть' : 'Подробнее'),
+      h('button', { class: 'btn', type: 'button', onclick: () => focusPlace(p.slug, true) }, 'На карте'),
+      h('a', { class: 'btn', href: p.booking.url, target: '_blank', rel: 'noopener' }, 'Бронь')),
+    open ? details(p) : null);
+}
+function drawList() {
+  const host = document.getElementById('list');
+  const shown = PLACES.filter(placePasses);
+  host.replaceChildren(...(shown.length ? shown.map(placeCard) : [h('p', { class: 'empty' }, 'Под такой отбор ничего не подходит.')]));
+  document.getElementById('sub').textContent =
+    `Показано ${shown.length} из ${PLACES.length}. Собрано ${DATA.built}. Время за рулём от дома, примерное.`;
+}
+
+/* ---------- map ---------- */
+let map = null;
+const drawn = { pins: new Map(), lines: new Map() };
+function initMap() {
+  if (typeof L === 'undefined') {
+    document.getElementById('map').append(h('p', { class: 'empty' }, 'Карта не загрузилась: нет доступа к библиотеке карт.'));
+    return;
+  }
+  map = L.map('map', { scrollWheelZoom: false });
+  const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+  const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17, attribution: `${osm}, SRTM | стиль: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)`,
+  });
+  const plain = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: osm });
+  topo.addTo(map);
+  L.control.layers({ 'Рельеф': topo, 'Обычная': plain }, null, { collapsed: false }).addTo(map);
+  map.on('click', () => map.scrollWheelZoom.enable());
+  for (const p of PLACES) {
+    const pin = L.marker(p.point, {
+      title: `${p.name}: ${p.fit_label}`, alt: `${p.name}: ${p.fit_label}`,
+      icon: L.divIcon({ className: 'pin', iconSize: [24, 24], iconAnchor: [12, 12],
+        html: `<span class="dot ${p.fit}">${GLYPH[p.fit]}</span>` }),
+    });
+    pin.bindTooltip(p.name, { direction: 'top', offset: [0, -12] });
+    pin.on('click', () => focusPlace(p.slug, false));
+    drawn.pins.set(p.slug, pin);
+    p.routes.forEach((r, i) => {
+      if (!r.m) return;
+      const line = L.polyline(r.m.line, r.closed ? { color: cssVar('--plain'), weight: 3, opacity: 0.9, dashArray: '2 7' }
+        : { color: cssVar('--series'), weight: 3, opacity: 0.75 });
+      line.bindTooltip(`${p.name}: ${r.name}${r.closed ? ' (закрыт)' : ''}`, { sticky: true });
+      line.on('click', () => focusPlace(p.slug, false));
+      drawn.lines.set(keyOf(p, i), line);
+    });
+  }
+  map.fitBounds(L.latLngBounds(PLACES.map((p) => p.point)).pad(0.15));
+}
+function drawMap() {
+  if (!map) return;
+  for (const p of PLACES) {
+    const on = placePasses(p);
+    const pin = drawn.pins.get(p.slug);
+    if (on) pin.addTo(map); else pin.remove();
+    p.routes.forEach((r, i) => {
+      const line = drawn.lines.get(keyOf(p, i));
+      if (!line) return;
+      if (!on) { line.remove(); return; }
+      const picked = state.compare.includes(keyOf(p, i));
+      const active = state.active === p.slug;
+      if (r.closed) { line.addTo(map); return; }
+      line.setStyle({ weight: picked ? 5 : active ? 4 : 3, opacity: picked || active ? 1 : routePasses(p, r) ? 0.7 : 0.3 });
+      line.addTo(map);
+    });
+  }
+}
+function focusPlace(slug, moveMap) {
+  state.active = slug;
+  const p = PLACES.find((x) => x.slug === slug);
+  drawList(); drawMap();
+  if (moveMap && map) {
+    const points = [p.point, ...p.routes.filter((r) => r.m).flatMap((r) => r.m.line)];
+    map.fitBounds(L.latLngBounds(points).pad(0.2), { maxZoom: 14 });
+    document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else {
+    const card = document.getElementById(slug);
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+/* ---------- comparison ---------- */
+function profileChart(r, title, xMax, yMax) {
+  const W = 230, H = 124, left = 34, right = 10, top = 16, bottom = 20;
+  const pw = W - left - right, ph = H - top - bottom;
+  const heights = r.m.profile_m;
+  const kms = heights.map((_, i) => (i === heights.length - 1 ? r.m.line_km : Math.min(i * 0.1, r.m.line_km)));
+  const x = (km) => left + (km / xMax) * pw;
+  const y = (m) => top + ph - (Math.max(0, m) / yMax) * ph;
+  const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0,
+    'aria-label': `${title}. Профиль высоты: от ${r.m.start_m} м до ${r.m.end_m} м, высшая точка ${r.m.top_m} м, длина ${num(r.m.line_km)} км.` });
+  for (const tick of [0, yMax / 2, yMax]) {
+    svg.append(s('line', { x1: left, x2: left + pw, y1: y(tick), y2: y(tick), stroke: tick === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1 }));
+    const label = s('text', { x: left - 5, y: y(tick) + 3.5, 'text-anchor': 'end' });
+    label.textContent = String(tick);
+    svg.append(label);
+  }
+  const step = xMax > 12 ? 5 : xMax > 5 ? 2 : 1;
+  for (let km = 0; km <= xMax + 0.001; km += step) {
+    const label = s('text', { x: x(km), y: H - 5, 'text-anchor': km === 0 ? 'start' : 'middle' });
+    label.textContent = km === 0 ? '0 км' : String(km);
+    svg.append(label);
+  }
+  const points = heights.map((m, i) => `${x(kms[i]).toFixed(1)},${y(m).toFixed(1)}`);
+  svg.append(s('path', { d: `M${x(0)},${y(0)} L${points.join(' L')} L${x(kms[kms.length - 1]).toFixed(1)},${y(0)} Z`, fill: 'var(--series)', 'fill-opacity': 0.1 }));
+  svg.append(s('path', { d: `M${points.join(' L')}`, fill: 'none', stroke: 'var(--series)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+  const endX = x(kms[kms.length - 1]), endY = y(heights[heights.length - 1]);
+  svg.append(s('circle', { cx: endX, cy: endY, r: 4, fill: 'var(--series)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+  const roomy = W - right - endX > 78;
+  const endLabel = s('text', roomy ? { x: endX + 8, y: endY + 3.5, 'text-anchor': 'start' }
+    : { x: Math.min(endX + 4, W - 2), y: Math.max(10, endY - 8), 'text-anchor': 'end' });
+  endLabel.textContent = `хижина ${r.m.end_m} м`;
+  svg.append(endLabel);
+
+  const hair = s('line', { y1: top, y2: top + ph, stroke: 'var(--axis)', 'stroke-width': 1, visibility: 'hidden' });
+  const mark = s('circle', { r: 4, fill: 'var(--series)', stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' });
+  svg.append(hair, mark);
+  const tipValue = h('b'), tipLabel = h('span');
+  const tip = h('div', { class: 'tip', hidden: '' }, tipValue, tipLabel);
+  let at = 0;
+  function show(i) {
+    at = Math.max(0, Math.min(heights.length - 1, i));
+    const px = x(kms[at]);
+    hair.setAttribute('x1', px); hair.setAttribute('x2', px); hair.setAttribute('visibility', 'visible');
+    mark.setAttribute('cx', px); mark.setAttribute('cy', y(heights[at])); mark.setAttribute('visibility', 'visible');
+    tipValue.textContent = `${heights[at]} м`;
+    tipLabel.textContent = `${num(kms[at])} км от начала`;
+    tip.hidden = false;
+    tip.style.left = px > W / 2 ? '' : `${px + 8}px`;
+    tip.style.right = px > W / 2 ? `${W - px + 8}px` : '';
+  }
+  function hide() {
+    hair.setAttribute('visibility', 'hidden'); mark.setAttribute('visibility', 'hidden'); tip.hidden = true;
+  }
+  svg.addEventListener('pointermove', (event) => {
+    const box = svg.getBoundingClientRect();
+    const km = ((event.clientX - box.left) / box.width * W - left) / pw * xMax;
+    let nearest = 0;
+    kms.forEach((value, i) => { if (Math.abs(value - km) < Math.abs(kms[nearest] - km)) nearest = i; });
+    show(nearest);
+  });
+  svg.addEventListener('pointerleave', hide);
+  svg.addEventListener('focus', () => show(at));
+  svg.addEventListener('blur', hide);
+  svg.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') { show(at + 1); event.preventDefault(); }
+    if (event.key === 'ArrowLeft') { show(at - 1); event.preventDefault(); }
+  });
+  return h('div', { class: 'chart' }, svg, tip);
+}
+function drawCompare() {
+  const host = document.getElementById('compare-table');
+  const picked = state.compare.map((key) => {
+    const [slug, i] = key.split('|');
+    const p = PLACES.find((x) => x.slug === slug);
+    return { key, p, r: p.routes[Number(i)] };
+  }).filter((c) => c.r && c.r.m);
+  if (!picked.length) {
+    host.replaceChildren(h('p', { class: 'empty' }, 'Отметьте «сравнить» у подходов в карточках.'));
+    return;
+  }
+  const xMax = Math.max(...picked.map((c) => c.r.m.line_km));
+  const yMax = Math.ceil(Math.max(...picked.map((c) => c.r.m.top_m)) / 200) * 200;
+  const row = (title, cell, numeric) => h('tr', null, h('th', { scope: 'row' }, title),
+    ...picked.map((c) => h('td', { class: numeric ? 'n' : '' }, cell(c))));
+  const head = h('tr', null, h('th', null), ...picked.map((c) => h('th', { scope: 'col' },
+    h('button', { class: 'x', type: 'button', title: 'Убрать из сравнения', 'aria-label': `Убрать из сравнения: ${c.p.name}, ${c.r.name}`,
+      onclick: () => { state.compare = state.compare.filter((k) => k !== c.key); drawList(); drawCompare(); drawMap(); } }, '×'),
+    c.p.name, h('small', null, c.r.name), c.p.felt ? h('small', null, `вы: «${c.p.felt}»`) : null)));
+  host.replaceChildren(h('table', null, h('thead', null, head), h('tbody', null,
+    row('Нам', (c) => fitTag(c.p)),
+    row('За рулём', (c) => `~${clock(driveMin(c.p, c.r))}`, true),
+    row('Пешком, владелец', (c) => (c.r.hours ? span(c.r.hours) : 'не указано'), true),
+    row('Пешком, оценка', (c) => `≈${num(c.r.m.walk_h)} ч`, true),
+    row('Длина, владелец', (c) => (c.r.km !== null ? `${num(c.r.km)} км` : 'не указано'), true),
+    row('Длина по линии', (c) => `≈${num(c.r.m.line_km)} км`, true),
+    row('Набор / спуск', (c) => `+${c.r.m.climb_m} / −${c.r.m.descent_m} м`, true),
+    row('Высоты', (c) => `старт ${c.r.m.start_m} м, верх ${c.r.m.top_m} м, хижина ${c.r.m.end_m} м`),
+    row('Профиль', (c) => profileChart(c.r, `${c.p.name}, ${c.r.name}`, xMax, yMax)),
+    row('Тропа', (c) => c.r.note),
+    row('Мест', (c) => String(c.p.hut.bunks), true),
+    row('Взрослый, NZD', (c) => Object.values(c.p.booking.adult_nzd).join('; ')),
+    row('Чего нет', (c) => c.p.hut.lacks),
+    row('Предупреждения', (c) => (c.p.alerts.length ? c.p.alerts.join(' ') : 'нет')))));
+}
+
+function draw() { drawList(); drawMap(); drawCompare(); }
+initMap();
+draw();
+</script>
+</body>
+</html>
