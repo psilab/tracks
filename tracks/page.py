@@ -1,8 +1,9 @@
-"""The page: `docs/index.html`, a map, filters and a side-by-side comparison of the cards.
+"""The page: `docs/index.html`, a map, filters and a side-by-side comparison.
 
-`python3 -m tracks page` writes it from the cards, `base/routes.json` and the hut positions of
-the base. Everything the page shows is inside the file; from the network it takes only the map
-library and the map tiles. `page.html` beside this module is the page with a gap for the data.
+`python3 -m tracks page` writes it from the cards, `base/routes.json`, the hut positions of the
+base, the grades of `base/doc-pages.json` and the day walks of `base/walks.json`. Everything
+the page shows is inside the file; from the network it takes only the map library and the map
+tiles. `page.html` beside this module is the page with a gap for the data.
 """
 
 import json
@@ -12,26 +13,37 @@ from . import cards as write_ups
 
 TEMPLATE = pathlib.Path(__file__).with_name("page.html")
 GAP = "/*DATA*/"
+WALK = ("url", "title", "park", "region", "intro", "grade", "grades", "grade_n", "time", "hours", "distance", "km",
+        "way", "day_h", "day_km", "alerts", "lat", "lon", "spot", "drive_min", "road_km", "boat", "mark")
 
 
-def document(cards, measured, huts, built):
-    """What the page needs, as one object."""
+def document(cards, measured, huts, built, pages, walks=None):
+    """What the page needs, as one object. `pages` maps a DOC page address to its row."""
     spots = {h["id"]: [h["lat"], h["lon"]] for h in huts}
     places = []
     for card in write_ups.ordered(cards, measured):
         rows = write_ups.figures(card, measured)
-        place = {key: value for key, value in card.items() if key not in ("routes", "point", "doc_id")}
+        place = {key: value for key, value in card.items() if key not in ("routes", "point", "doc_id", "loops")}
         place["point"] = spots[card["doc_id"]] if card["doc_id"] else card["point"]
         place["fit_label"] = write_ups.FIT[card["fit"]]
         place["status_label"] = write_ups.STATUS[card["status"]]
+        place["mark"] = write_ups.mark(card)
         place["routes"] = []
         for route in card["routes"]:
             row = rows.get(route["name"])
             shown = {key: value for key, value in route.items() if key != "path"}
-            shown["m"] = {key: value for key, value in row.items() if key not in ("place", "name")} if row else None
+            shown["grade"] = write_ups.grade(route, pages)
+            shown["m"] = {key: value for key, value in row.items() if key not in ("place", "name", "recipe")} if row else None
             place["routes"].append(shown)
+        place["loops"] = [{**entry, "m": write_ups.loop(entry, rows)} for entry in card.get("loops", [])]
         places.append(place)
-    return {"built": built, "places": places}
+    return {
+        "built": built,
+        "places": places,
+        "walks": [{key: row[key] for key in WALK} for row in (walks or {}).get("walks", [])],
+        "walks_built": (walks or {}).get("built"),
+        "pages_read": (walks or {}).get("pages_read"),
+    }
 
 
 def render(data, template=None):

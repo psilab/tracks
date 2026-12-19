@@ -2,7 +2,7 @@ import json
 import pathlib
 import unittest
 
-from tracks import cards, routes
+from tracks import base, cards, routes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -59,9 +59,19 @@ class Heights(unittest.TestCase):
         self.assertEqual(routes.walk_hours(5.8, 517), 3.0)
         self.assertEqual(routes.walk_hours(2.6, 215), 1.5)
 
-    def test_last_road(self):
-        self.assertEqual(routes.last_road_min(0.2), 0)
-        self.assertAlmostEqual(routes.last_road_min(5.0), 12.0)
+
+class Driving(unittest.TestCase):
+    def test_a_known_road_adds_nothing(self):
+        self.assertEqual(base.last_road_min(0.2), 0)
+
+    def test_an_unknown_stretch_is_driven_slowly_and_winds(self):
+        self.assertAlmostEqual(base.last_road_min(4.0), 4.0 * base.WINDING / base.MINOR_KMH * 60)
+
+    def test_mended_speeds(self):
+        crawl, highway, fast = 25 / 3.6, 80 / 3.6, 110 / 3.6
+        self.assertAlmostEqual(base.mended_s([crawl], [1000]), 1000 / (base.MINOR_KMH / 3.6))
+        self.assertAlmostEqual(base.mended_s([highway], [1000]), 1000 / (highway * base.ROUTER_SLOW))
+        self.assertAlmostEqual(base.mended_s([fast], [1000]), 1000 / (base.TOP_KMH / 3.6))
 
 
 class Built(unittest.TestCase):
@@ -90,6 +100,12 @@ class Built(unittest.TestCase):
 
     def test_the_origin_is_named_without_coordinates(self):
         self.assertNotIn("lat", json.dumps(self.doc["origin"]))
+
+    def test_the_drive_the_walkers_timed(self):
+        """The one real trip: the mended router must land within a tenth of it."""
+        check = json.loads((ROOT / "profile.json").read_text())["drive_check"]
+        row = next(r for r in self.doc["routes"] if r["place"] == check["place"] and r["name"] == check["route"])
+        self.assertAlmostEqual(row["drive_min"], check["real_min"], delta=check["real_min"] * 0.1)
 
 
 if __name__ == "__main__":

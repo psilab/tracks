@@ -10,7 +10,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 def built():
     measured = json.loads((ROOT / "base" / "routes.json").read_text())
     huts = json.loads((ROOT / "base" / "doc-huts.json").read_text())["huts"]
-    return page.document(cards.load(ROOT / "places"), measured["routes"], huts, measured["built"])
+    pages = {row["url"]: row for row in json.loads((ROOT / "base" / "doc-pages.json").read_text())["rows"]}
+    walks = json.loads((ROOT / "base" / "walks.json").read_text())
+    return page.document(cards.load(ROOT / "places"), measured["routes"], huts, measured["built"], pages, walks)
 
 
 class Document(unittest.TestCase):
@@ -30,6 +32,25 @@ class Document(unittest.TestCase):
         for r in routes:
             self.assertNotIn("path", r)
             self.assertIn("hours", r)
+            self.assertIn("grade", r)
+            if r["m"]:
+                self.assertNotIn("recipe", r["m"])
+
+    def test_doc_routes_carry_a_grade(self):
+        graded = [r for place in self.data["places"] for r in place["routes"] if r.get("page")]
+        self.assertTrue(graded)
+        for r in graded:
+            self.assertIn(r["grade"][0], (1, 2, 3, 4, 5), r["name"])
+
+    def test_loops_carry_both_legs(self):
+        loops = [loop for place in self.data["places"] for loop in place["loops"]]
+        self.assertTrue(loops)
+        for loop in loops:
+            self.assertEqual(set(loop["m"]), {"out", "back", "gap_km"})
+
+    def test_walks_are_on_the_page(self):
+        self.assertTrue(self.data["walks"])
+        self.assertEqual(set(self.data["walks"][0]), set(page.WALK))
 
 
 class Render(unittest.TestCase):

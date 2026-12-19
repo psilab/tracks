@@ -9,12 +9,39 @@ PLACES = ROOT / "places"
 
 
 MEASURED = json.loads((ROOT / "base" / "routes.json").read_text())["routes"]
+PAGES = {row["url"]: row for row in json.loads((ROOT / "base" / "doc-pages.json").read_text())["rows"]}
 
 
 class Helpers(unittest.TestCase):
     def test_clock(self):
         self.assertEqual(cards.clock(145), "2:25")
         self.assertEqual(cards.clock(48), "0:48")
+
+    def test_a_drive_is_shown_to_five_minutes(self):
+        self.assertEqual(cards.about(122), "~2:00")
+        self.assertEqual(cards.about(97), "~1:35")
+
+    def test_grade_comes_from_the_page_the_route_points_at(self):
+        pages = {"u": {"grade": "Grade 2: Moderate Grade 4: Advanced", "grade_n": 4}, "w": {"grade": "Wheelchair accessible short walk", "grade_n": None}}
+        self.assertEqual(cards.grade({"page": "u"}, pages), [4, "Advanced"])
+        self.assertIsNone(cards.grade({"page": "w"}, pages))
+        self.assertIsNone(cards.grade({"page": "elsewhere"}, pages))
+        self.assertIsNone(cards.grade({}, pages))
+        self.assertEqual(cards.grade_text({"page": "u"}, pages), "4, Advanced")
+
+    def test_what_the_walkers_said(self):
+        self.assertEqual(cards.mark({"score": 4, "felt": "легко"}), "4 из 10, «легко»")
+        self.assertEqual(cards.mark({"felt": "несложно"}), "«несложно»")
+        self.assertEqual(cards.mark({}), "")
+
+    def test_a_loop_goes_out_by_one_route_and_down_the_other(self):
+        rows = {"up": {"line_km": 6.0, "climb_m": 700, "descent_m": 100, "walk_h": 3.5, "start": [-37.0, 175.0]},
+                "down": {"line_km": 8.0, "climb_m": 650, "descent_m": 50, "walk_h": 4.0, "start": [-37.0, 175.01]}}
+        made = cards.loop({"out": "up", "back": "down"}, rows)
+        self.assertEqual(made["out"], {"line_km": 6.0, "climb_m": 700, "descent_m": 100, "walk_h": 3.5})
+        self.assertEqual((made["back"]["climb_m"], made["back"]["descent_m"], made["back"]["walk_h"]), (50, 650, 2.0))
+        self.assertAlmostEqual(made["gap_km"], 0.9, delta=0.1)
+        self.assertIsNone(cards.loop({"out": "up", "back": "unmeasured"}, rows))
 
     def test_span(self):
         self.assertEqual(cards.span([2.5, 3]), "2,5–3 ч")
@@ -55,8 +82,18 @@ class Files(unittest.TestCase):
                 self.assertIn(card["status"], cards.STATUS)
                 self.assertTrue(card["routes"])
                 self.assertTrue(card["doc_id"] or len(card["point"]) == 2)
+                names = [route["name"] for route in card["routes"]]
                 for route in card["routes"]:
                     self.assertIn("hours", route)
+                    if "page" in route:
+                        self.assertEqual(PAGES[route["page"]]["kind"], "track", "run: python3 -m tracks pages")
+                for entry in card.get("loops", []):
+                    self.assertIn(entry["out"], names)
+                    self.assertIn(entry["back"], names)
+                    self.assertTrue(entry["note"])
+                if card.get("score") is not None:
+                    self.assertTrue(card["status"].startswith("done"))
+                    self.assertTrue(0 <= card["score"] <= 10)
                 self.assertTrue(card["sources"])
                 self.assertTrue(card["booking"]["url"].startswith("https://"))
                 self.assertEqual((PLACES / f"{card['slug']}.json").exists(), True)
@@ -79,7 +116,7 @@ class Files(unittest.TestCase):
         self.assertEqual(cards.drive_min(card, MEASURED), card["drive"]["rough_min"])
 
     def test_the_page_is_up_to_date(self):
-        self.assertEqual((PLACES / "README.md").read_text(), cards.render(self.cards, MEASURED),
+        self.assertEqual((PLACES / "README.md").read_text(), cards.render(self.cards, MEASURED, PAGES),
                          "run: python3 -m tracks cards")
 
 

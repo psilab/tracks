@@ -4,20 +4,62 @@
 `python3 -m tracks cards` из файлов этой папки и из `base/routes.json`; править надо их,
 а не её. То же самое с картой и сравнением: [страница](../docs/index.html).
 
-Время за рулём примерное, до начала первого подхода. Колонка «Нам» и сравнения с меркой —
-оценка автора карточек; слова о тропах и хижинах взяты со страниц их владельцев.
+Время за рулём примерное, до начала первого подхода, с точностью до пяти минут. «Ступень DOC» —
+сложность трека по шкале DOC от 1 (Easiest) до 5 (Expert), как на странице трека. «Вы» — ваша
+собственная оценка пройденного. Колонка «Нам» и сравнения с меркой — оценка автора карточек;
+слова о тропах и хижинах взяты со страниц их владельцев.
 
-| Место | За рулём | Пешком | Набор | Мест | Взрослый, $ | Нам |
-|---|---|---|---|---|---|---|
-| [Waitawheta Hut](#waitawheta-hut) | ~2:17 | ≈3 ч\* | +207 м | 26 | от 28 | подходит |
-| [Peach Cove Hut](#peach-cove-hut) | ~2:39 | 1 ч | +215 / −223 м | 8 | от 28 | подходит |
-| [Te Rereatukahia Hut](#te-rereatukahia-hut) | ~2:46 | 3 ч | +552 м | 12 | 25 | подходит |
-| [Pinnacles Hut](#pinnacles-hut) | ~2:50 | 2,5–3 ч | +517 м | 80 | от 30 | подходит |
-| [Ngaro Te Kotare Hut](#ngaro-te-kotare-hut) | ~0:48 | 5 мин | — | 21 | от 20 | база без подхода |
-| [Crosbies Hut](#crosbies-hut) | ~1:53 | 5 ч | +911 / −370 м | 10 | от 28 | на грани |
-| [Pāhautea Hut](#pahautea-hut) | ~2:49 | ≈3 ч\* | +553 / −178 м | 20 | 15 | на грани |
+| Место | За рулём | Пешком | Набор | Ступень DOC | Кольцо | Мест | Взрослый, $ | Вы | Нам |
+|---|---|---|---|---|---|---|---|---|---|
+| [Crosbies Hut](#crosbies-hut) | ~1:35 | 5 ч | +911 / −370 м | 3, Intermediate | есть | 10 | от 28 | 4 из 10 | подходит |
+| [Waitawheta Hut](#waitawheta-hut) | ~1:55 | 3–4 ч | +207 м | 3, Intermediate | — | 26 | от 28 | — | подходит |
+| [Pinnacles Hut](#pinnacles-hut) | ~2:00 | 2,5–3 ч | +517 м | 3, Intermediate | есть | 80 | от 30 | «несложно» | подходит |
+| [Peach Cove Hut](#peach-cove-hut) | ~2:20 | 1 ч | +215 / −223 м | 2, Moderate | есть | 8 | от 28 | — | подходит |
+| [Te Rereatukahia Hut](#te-rereatukahia-hut) | ~2:20 | 3 ч | +552 м | 4, Advanced | — | 12 | 25 | — | подходит |
+| [Ngaro Te Kotare Hut](#ngaro-te-kotare-hut) | ~0:40 | 5 мин | — | — | — | 21 | от 20 | — | база без подхода |
+| [Pāhautea Hut](#pahautea-hut) | ~2:25 | 3,5–5,5 ч | +553 / −178 м | 4, Advanced | есть | 20 | 15 | 6 из 10, «сложнее и дольше, чем в описании трека» | на грани |
 
 \* Длина по линии трека из открытого набора DOC: линии упрощены, настоящая тропа длиннее. Набор высоты посчитан по той же линии и по модели рельефа LINZ, это порядок величины. Оценка времени моя: 4 км/ч по линии плюс час на каждые 350 м набора; там, где DOC даёт время, она расходится с ним до четверти в обе стороны.
+
+<a id="crosbies-hut"></a>
+
+## Crosbies Hut
+
+Coromandel Forest Park, хребет над Thames. Владелец: DOC. Статус: были. Ваша оценка: 4 из 10. Шли: вверх по Karaka Track, вниз по ней же до развилки и дальше по Waiotahi Track.
+
+**Подходит.** Вы здесь были и оценили поход на 4 из 10: вверх по Karaka Track, вниз по Waiotahi. В цифрах это самый длинный подход в списке, около 13 км и 900 метров набора в одну сторону, а дался он вам легче Pirongia. Ехать ближе всех: до начал троп в Thames около полутора часов. Karaka и Waiotahi складываются в кольцо.
+
+**Против мерки.** По вашей оценке легче Pirongia: 4 против 6 из 10, хотя тропа вдвое длиннее и набора больше на 40 %. Мой вывод: вам тяжелее даются не километры и не набор, а сама тропа — скалы, цепи, корни, грязь.
+
+**Дорога.** Шесть начал. Со стороны побережья Thames: Waiotahi Road, Karaka Road, Te Puru Creek Road, Waiomu Valley Road. Из долины Kauaeranga: кемпинг Booms Flat. С перевала дороги Tapu–Coroglen (машину на ночь оставлять не советуют).
+
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Waiotahi Track**<br>Waiotahi Road, Thames | ~1:35 | 13 | +911 / −370 м | 3, Intermediate | 5 ч до хижины (13 км); 6,6 км до развилки с Karaka Track | ≈6 ч\* | «Хорошо набитый», ровный подъём, только мелкие боковые ручьи, «хороший подход в любую погоду». |
+| **Te Puru Track**<br>Te Puru Creek Road | ~1:45 | 8,9 | +745 / −167 м | 3, Intermediate | 5 ч до хижины (8,9 км); 5,6 км до развилки | ≈4,5 ч\* | Круто до гребня, несколько переходов через ручей, бывает грязно. После сильного дождя не ходить. |
+| **Waiomu Valley Track**<br>конец асфальта Waiomu Valley Road | ~1:50 | 9,6 | +710 / −142 м | 4, Advanced | 5 ч до хижины | ≈4 ч\* | Первый час по обустроенной Kauri Grove Walk с мостами, дальше круто на гребень. |
+| **Tapu Summit to Crosbies Hut Track**<br>перевал дороги Tapu–Coroglen | ~2:05 | 9,2 | +449 / −291 м | 3, Intermediate | 4 ч | ≈3,5 ч\* | Наименьший набор высоты и ни одного брода, но бывает очень грязно; указатель с дороги плохо виден, парковка маленькая. |
+| **Booms Tramping Track**<br>кемпинг Booms Flat, долина Kauaeranga | ~2:00 | 9 | +609 / −108 м | 4, Advanced | времени до хижины DOC не даёт: 6 км до развилки с Karaka Track и ещё около 30 минут | ≈4 ч\* | «Трудный трек», местами круто, в сырость скользко и грязно. |
+| **Karaka Track**<br>Karaka Road, Thames | ~1:35 | 12,9 | +930 / −357 м | 4, Advanced | 5 ч; до развилки с Waiotahi Track около 2 ч 30 мин | ≈6 ч\* | Вдоль Karaka Stream с бродом без моста: после сильного дождя переходить нельзя. Дальше по гребню. DOC: тропа «неровная, заросшая и местами болотистая». |
+
+**Кольца.**
+
+- **Karaka Track туда, Waiotahi Track обратно** (так вы и шли): туда ≈12,9 км, +930 / −357 м, ≈6 ч\*; обратно ≈13,4 км, +370 / −911 м, ≈4,5 ч\*. Между началами троп 0,8 км по прямой. У владельца: DOC сам описывает это кольцо на странице Karaka Track: от Waiotahi Road обратно до Karaka Road 30 минут пешком по дороге. Верхняя часть общая: от развилки до хижины обе тропы идут вместе. На Karaka брод без моста.
+- **Te Puru Track туда, Waiomu Valley Track обратно**: туда ≈8,9 км, +745 / −167 м, ≈4,5 ч\*; обратно ≈8,7 км, +142 / −710 м, ≈2,5 ч\*. Между началами троп 2 км по прямой. Начала троп на соседних дорогах у побережья: между ними идти по шоссе или ставить вторую машину. На Te Puru несколько переходов через ручей.
+
+**Хижина.** Мест: 10. Хижина 2010 года с панорамой, туалет, вода из бака. Вода зависит от дождя. Плиты и света нет. С собой: горелку, посуду, свет, в сухой сезон воду на всё время.
+
+**Бронь.** Обязательна, по койкам: [забронировать](https://bookings.doc.govt.nz/Web/Default.aspx#!park/714/). Взрослый за ночь, NZD: 1 мая – 30 сентября: 28; 1 октября – 30 апреля: 32 в будни, 34 в выходные; 1 декабря – 29 февраля: 36 в будни, 38 в выходные. Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают.
+
+**Правила.** Собак в хижину нельзя, рядом есть будки.
+
+**Чего карточка не знает.**
+
+- Для Booms Tramping Track DOC не даёт времени до хижины: в таблице моя оценка.
+- Ночевали ли вы в хижине, не записано.
+- Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено из расчёта 40 км/ч. Это касается начала в Booms Flat.
+
+**Источники** (прочитаны 2026-12-20): [DOC, Crosbies Hut](https://www.doc.govt.nz/link/1e30356c4bb446feb46ff2f548ca0543.aspx), [DOC, Waiotahi Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiotahi-track/), [DOC, Te Puru Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/te-puru-track/), [DOC, Waiomu Valley Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiomu-track/), [DOC, Tapu Summit to Crosbies Hut Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/tapu-summit-to-crosbies-hut-track/), [DOC, Booms Tramping Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/booms-tramping-track/), [DOC, Karaka Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/).
 
 <a id="waitawheta-hut"></a>
 
@@ -25,15 +67,15 @@
 
 Kaimai Mamaku Conservation Park, долина Waitawheta, у Waihi. Владелец: DOC. Статус: в очереди.
 
-**Подходит.** Широкая и почти ровная тропа по старой узкоколейке вдоль ущелья к большой хижине: 9 км по линии и всего 200 метров набора, самая пологая из всех. По моей оценке около трёх часов; DOC времени до хижины не даёт. Главное условие: не идти, когда обещают сильный дождь, на тропе есть переход через реку.
+**Подходит.** Широкая и почти ровная тропа по старой узкоколейке вдоль ущелья к большой хижине: 9,5 км и всего 200 метров набора, самая пологая из всех. DOC даёт 3–4 часа в одну сторону и ступень 3 (Intermediate). Главное условие: не идти, когда обещают сильный дождь, на тропе есть переход через реку.
 
-**Против мерки.** В полтора раза длиннее Pinnacles, зато набора в два с половиной раза меньше (200 м против 500) и нет ступеней. Оценка моя.
+**Против мерки.** В полтора раза длиннее Pinnacles, зато набора в два с половиной раза меньше (200 м против 500) и нет ступеней. Ступень DOC та же, третья. Оценка моя.
 
 **Дорога.** Парковка в конце Franklin Road, около 11 км от Waihi. Дорога идёт по частной земле.
 
-| Подход | За рулём | Км | Набор | Время владельца | Оценка | Что за тропа |
-|---|---|---|---|---|---|---|
-| **Waitawheta Tramway**<br>парковка в конце Franklin Road | ~2:17 | ≈9,2\* | +207 м | DOC даёт только 1 – 1,5 ч до подвесного моста и вагонетки; время до хижины не указано | ≈3 ч\* | «Относительно ровная, широкая». На основной тропе один переход через реку (есть ли мост, не сказано), на обходной несколько мелких ручьёв. Велосипеды запрещены. |
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Waitawheta Tramway**<br>парковка в конце Franklin Road | ~1:55 | 9,5 | +207 м | 3, Intermediate | 3–4 ч в одну сторону; 19 км и 8 ч туда и обратно | ≈3 ч\* | «Относительно ровная, широкая». На основной тропе один переход через реку (есть ли мост, не сказано), на обходной несколько мелких ручьёв. Велосипеды запрещены. |
 
 **От хижины.** От хижины начинается North-South Track вглубь хребта; времени DOC не даёт. Переход к хижине Te Rereatukahia по Old North–South Track DOC называет маршрутом для опытных: не обслуживается, местами не размечен.
 
@@ -45,11 +87,45 @@ Kaimai Mamaku Conservation Park, долина Waitawheta, у Waihi. Владел
 
 **Чего карточка не знает.**
 
-- DOC не указывает на страницах этих треков ступень сложности по новой шкале.
-- DOC не даёт времени и расстояния до хижины: в таблице моя оценка.
 - Неясно, есть ли мост на переходе через реку.
 
-**Источники** (прочитаны 2026-12-19): [DOC, Waitawheta Hut](https://www.doc.govt.nz/link/14d229c2f4194f24afa5797b77115491.aspx), [DOC, Waitawheta Tramway](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/waitawheta-tramway/).
+**Источники** (прочитаны 2026-12-20): [DOC, Waitawheta Hut](https://www.doc.govt.nz/link/14d229c2f4194f24afa5797b77115491.aspx), [DOC, Waitawheta Tramway](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/waitawheta-tramway/).
+
+<a id="pinnacles-hut"></a>
+
+## Pinnacles Hut
+
+Coromandel Forest Park, Kauaeranga Valley. Владелец: DOC. Статус: были. Ваша оценка: «несложно».
+
+**Подходит.** Уже пройдена и служит меркой «несложно». Три часа по каменным ступеням и 500 метров набора до большой хижины со смотрителем, от неё 40 минут до вершины по лестницам. Ступень 3 (Intermediate) по шкале DOC, ехать два часа.
+
+**Против мерки.** Это сама мерка: «несложно» (ваши слова). В цифрах: 6 км и 500 м набора за 2,5–3 часа, ступень 3 из 5.
+
+**Дорога.** Парковка в конце Kauaeranga Valley Road: от Thames 13 км до визит-центра, дальше 9 км грунтовой дороги. В сильный дождь дорогу и тропу заливает.
+
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Webb Creek Track**<br>парковка в конце дороги | ~2:00 | 6 | +517 м | 3, Intermediate | 2 ч 30 мин – 3 ч в одну сторону | ≈3 ч\* | Каменные ступени, местами очень скользко, есть ручьи без мостов. Кроссовки DOC называет неподходящими. |
+| **Billygoat Track**<br>Hydro Camp | ~2:00 | ≈8,6\* | +726 / −294 м | 3, Intermediate | отдельно не указано; кольцо Webb Creek + Billygoat 7 – 8 ч 30 мин | ≈4 ч\* | В конце брод через Kauaeranga River без моста и без обхода. В дождь идти только по Webb Creek. |
+
+**Кольца.**
+
+- **Webb Creek Track туда, Billygoat Track обратно**: туда ≈5,8 км, +517 / −90 м, ≈3 ч\*; обратно ≈8,6 км, +294 / −726 м, ≈3 ч\*. Между началами троп 0,3 км по прямой. У владельца: 7 – 8 ч 30 мин на всё кольцо; туда и обратно по Webb Creek 6 – 7 ч 30 мин. Billygoat кончается бродом через Kauaeranga River без моста и без обхода: в дождь и после него возвращаться по Webb Creek. Обе тропы начинаются от парковки в конце дороги.
+
+**От хижины.** Вершина Pinnacles: 1 км, 40 мин в одну сторону. Круче и открытее тропы к хижине, лестницы и обрывы; в ветер и дождь не ходить.
+
+**Хижина.** Мест: 80. Газовые плиты, печь, барбекю, солнечный свет, холодный душ, постоянный смотритель. Воды мало, и она бывает не всегда. С собой: посуду и приборы, по 3 литра воды на человека. Заселение с 14:00, выселение до 9:00.
+
+**Бронь.** Обязательна, по койкам: [забронировать](https://bookings.doc.govt.nz/Web/Default.aspx#!park/728/). Взрослый за ночь, NZD: 1 мая – 30 сентября: 30; 1 октября – 30 апреля: 34 в будни, 36 в выходные; 1 декабря – 29 февраля: 38 в будни, 40 в выходные. Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают только с 1 мая по 30 сентября.
+
+**Правила.** Собаки запрещены. На парковках воруют: вещи можно оставить в визит-центре.
+
+**Чего карточка не знает.**
+
+- Каким путём вы спускались, не записано.
+- Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено из расчёта 40 км/ч. С вашими двумя часами итог сходится.
+
+**Источники** (прочитаны 2026-12-20): [DOC, Pinnacles Hut](https://www.doc.govt.nz/link/57eaa8e0a7bf418cabcd237bf943816e.aspx), [DOC, Kauaeranga Kauri Trail](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/).
 
 <a id="peach-cove-hut"></a>
 
@@ -59,14 +135,18 @@ Bream Head Scenic Reserve, Whangārei Heads, Northland. Владелец: DOC. �
 
 **Подходит.** Самая короткая ночёвка в списке: час ходьбы до бухты с пляжем. Тропа переваливает гребень высотой 250 метров и спускается к морю, так что и туда, и обратно выходит по 200 с лишним метров набора по узким ступеням. Хижина простая: без печки и без плиты, воды может не хватить.
 
-**Против мерки.** Втрое короче Pinnacles и вдвое меньше набора (220 м против 500), по крутизне похоже. Оценка моя, по описанию DOC и по линии трека.
+**Против мерки.** Втрое короче Pinnacles и вдвое меньше набора (220 м против 500), по крутизне похоже. DOC ставит ступень 2 (Moderate) против 3 у Pinnacles. Оценка моя, по описанию DOC и по линии трека.
 
 **Дорога.** Парковка Peach Cove на Ocean Beach Road, примерно 4 км по дороге, указатель справа. Ставить машину сразу за въездом: дальше частный проезд.
 
-| Подход | За рулём | Км | Набор | Время владельца | Оценка | Что за тропа |
-|---|---|---|---|---|---|---|
-| **Peach Cove Track**<br>парковка Peach Cove | ~2:39 | ≈2,6\* | +215 / −223 м | 1 ч до хижины; весь трек DOC называет «3 часа туда и обратно» | ≈1,5 ч\* | Несколько крутых подъёмов, много крутых узких ступеней, корни, после дождя скользко, у скальных выходов обрывы. Тропа переваливает гребень Bream Head и спускается к бухте. |
-| **Te Whara Track**<br>парковка Ocean Beach или Urquharts Bay | ~2:41 | 7,5 | +439 / −421 м | 3 ч до хижины; весь трек 5–6 ч в одну сторону | ≈2,5 ч\* | Перепад ±456 м, много лестниц, лазание по корням, обрывы. Не кольцо: нужна вторая машина или возвращение по дороге. |
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Peach Cove Track**<br>парковка Peach Cove | ~2:20 | 2,85 | +215 / −223 м | 2, Moderate | 1 ч до хижины; весь трек 5,7 км и 3 ч туда и обратно | ≈1,5 ч\* | Несколько крутых подъёмов, много крутых узких ступеней, корни, после дождя скользко, у скальных выходов обрывы. Тропа переваливает гребень Bream Head и спускается к бухте. |
+| **Te Whara Track**<br>парковка Ocean Beach или Urquharts Bay | ~2:20 | 7,5 | +439 / −421 м | 3, Intermediate | 3 ч до хижины; весь трек 5–6 ч в одну сторону | ≈2,5 ч\* | Перепад ±456 м, много лестниц, лазание по корням, обрывы, после дождя очень скользко. Сам трек не кольцо: он идёт от Ocean Beach до Urquharts Bay. |
+
+**Кольца.**
+
+- **Peach Cove Track туда, Te Whara Track обратно**: туда ≈2,6 км, +215 / −223 м, ≈1,5 ч\*; обратно ≈4,6 км, +421 / −439 м, ≈2,5 ч\*. Между началами троп 0,6 км по прямой. У владельца: DOC называет возврат через Ocean Beach кольцом: около 3 ч, от пляжа до парковки Peach Cove 10 минут по дороге. Гребень Te Whara заметно тяжелее самой Peach Cove Track и годится только для сухого дня.
 
 **От хижины.** Гребень Te Whara / Bream Head: 7,5 км, 5–6 ч в одну сторону, только в сухой день.
 
@@ -78,9 +158,9 @@ Bream Head Scenic Reserve, Whangārei Heads, Northland. Владелец: DOC. �
 
 **Чего карточка не знает.**
 
-- DOC не указывает на страницах этих треков ступень сложности по новой шкале.
+- Длину подхода до хижины DOC отдельно не называет: 2,85 км — половина от 5,7 км туда и обратно.
 
-**Источники** (прочитаны 2026-12-19): [DOC, Peach Cove Hut](https://www.doc.govt.nz/link/9a059aeadb084bba9eab4cd4fd0bd178.aspx), [DOC, Peach Cove Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/whangarei-heads-area/things-to-do/peach-cove-track/), [DOC, Te Whara Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/whangarei-heads-area/things-to-do/te-whara-track/).
+**Источники** (прочитаны 2026-12-20): [DOC, Peach Cove Hut](https://www.doc.govt.nz/link/9a059aeadb084bba9eab4cd4fd0bd178.aspx), [DOC, Peach Cove Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/whangarei-heads-area/things-to-do/peach-cove-track/), [DOC, Te Whara Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/whangarei-heads-area/things-to-do/te-whara-track/).
 
 <a id="te-rereatukahia-hut"></a>
 
@@ -88,15 +168,15 @@ Bream Head Scenic Reserve, Whangārei Heads, Northland. Владелец: DOC. �
 
 Kaimai Mamaku Conservation Park, со стороны Katikati. Владелец: DOC, за хижиной следят волонтёры Kaimai Ridgeway Trust. Статус: в очереди.
 
-**Подходит.** Три часа и 550 метров набора на хребет Kaimai к небольшой хижине: в цифрах почти точь-в-точь Pinnacles, только тропа менее обустроена и на ней есть переход через реку. Подход открыт; на первом участке, Wharawhara Tramway Track, оползень, и DOC просит не ходить туда в плохую погоду.
+**Подходит.** Три часа и 550 метров набора на хребет Kaimai к небольшой хижине: в цифрах почти точь-в-точь Pinnacles, но DOC ставит ступень 4 (Advanced) против третьей: тропа менее обустроена, на ней есть переход через реку. Подход открыт; на первом участке, Wharawhara Tramway Track, оползень, и DOC просит не ходить туда в плохую погоду.
 
-**Против мерки.** По времени и набору как Pinnacles (3 часа, 550 м против 500). Тропа менее обустроена. Оценка моя.
+**Против мерки.** По времени и набору как Pinnacles (3 часа, 550 м против 500), по ступени DOC как Karaka и Tirohanga, которые вы прошли на 4 и на 6 из 10. Оценка моя.
 
 **Дорога.** Парковка в конце Wharawhara Road, около 12 км к югу от Katikati, съезд с SH2.
 
-| Подход | За рулём | Км | Набор | Время владельца | Оценка | Что за тропа |
-|---|---|---|---|---|---|---|
-| **Te Rereatukahia Hut Track**<br>парковка в конце Wharawhara Road | ~2:46 | 8,5 | +552 м | около 3 ч в одну сторону | ≈3 ч\* | Первые 15 минут по Wharawhara Tramway Track с переходом через Wharawhara Stream, потом ровный подъём. Есть переход через реку (про мост не сказано). DOC советует топокарту. |
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Te Rereatukahia Hut Track**<br>парковка в конце Wharawhara Road | ~2:20 | 8,5 | +552 м | 4, Advanced | около 3 ч до хижины (8,5 км); в сводке страницы на весь трек 3–6 ч и 9,5–15 км | ≈3 ч\* | Первые 15 минут по Wharawhara Tramway Track с переходом через Wharawhara Stream, потом ровный подъём. Есть переход через реку (про мост не сказано). DOC советует топокарту. |
 
 **От хижины.** От хижины выход на North-South Track; времени DOC не даёт. Переход к хижине Waitawheta по Old North–South Track DOC называет маршрутом для опытных: не обслуживается, местами не размечен, закладывать до четырёх лишних часов.
 
@@ -110,44 +190,11 @@ Kaimai Mamaku Conservation Park, со стороны Katikati. Владелец:
 
 **Чего карточка не знает.**
 
-- DOC не указывает на страницах этих треков ступень сложности по новой шкале.
 - DOC пишет 8,5 км в одну сторону, а линия трека в его же наборе данных — 5,1 км. Линии упрощены, но не настолько; расхождение не объяснено.
 - Дату предупреждения о закрытиях я не увидел.
 - Страница волонтёров с описанием хижины не открылась (отказ сервера): про воду, туалет и матрасы неизвестно.
 
-**Источники** (прочитаны 2026-12-19): [DOC, Te Rereatukahia Hut](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/huts/te-rereatukahia-hut/), [DOC, Te Rereatukahia Hut Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/te-rereatukahia-hut-track/).
-
-<a id="pinnacles-hut"></a>
-
-## Pinnacles Hut
-
-Coromandel Forest Park, Kauaeranga Valley. Владелец: DOC. Статус: были.
-
-**Подходит.** Уже пройдена и служит меркой «несложно». Три часа по каменным ступеням и 500 метров набора до большой хижины со смотрителем, от неё 40 минут до вершины по лестницам.
-
-**Против мерки.** Это сама мерка: «несложно» (ваша оценка). В цифрах: около 6 км и 500 м набора за 2,5–3 часа.
-
-**Дорога.** Парковка в конце Kauaeranga Valley Road: от Thames 13 км до визит-центра, дальше 9 км грунтовой дороги. В сильный дождь дорогу и тропу заливает.
-
-| Подход | За рулём | Км | Набор | Время владельца | Оценка | Что за тропа |
-|---|---|---|---|---|---|---|
-| **Webb Creek Track**<br>парковка в конце дороги | ~2:50 | 6 | +517 м | 2 ч 30 мин – 3 ч в одну сторону | ≈3 ч\* | Каменные ступени, местами очень скользко, есть ручьи без мостов. Кроссовки DOC называет неподходящими. |
-| **Billygoat Track (обратно, кольцом)**<br>Hydro Camp | ~2:49 | ≈8,6\* | +726 / −294 м | кольцо целиком 7 – 8 ч 30 мин | ≈4 ч\* | В конце брод через Kauaeranga River без моста и без обхода. В дождь идти только по Webb Creek. |
-
-**От хижины.** Вершина Pinnacles: 1 км, 40 мин в одну сторону. Круче и открытее тропы к хижине, лестницы и обрывы; в ветер и дождь не ходить.
-
-**Хижина.** Мест: 80. Газовые плиты, печь, барбекю, солнечный свет, холодный душ, постоянный смотритель. Воды мало, и она бывает не всегда. С собой: посуду и приборы, по 3 литра воды на человека. Заселение с 14:00, выселение до 9:00.
-
-**Бронь.** Обязательна, по койкам: [забронировать](https://bookings.doc.govt.nz/Web/Default.aspx#!park/728/). Взрослый за ночь, NZD: 1 мая – 30 сентября: 30; 1 октября – 30 апреля: 34 в будни, 36 в выходные; 1 декабря – 29 февраля: 38 в будни, 40 в выходные. Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают только с 1 мая по 30 сентября.
-
-**Правила.** Собаки запрещены. На парковках воруют: вещи можно оставить в визит-центре.
-
-**Чего карточка не знает.**
-
-- DOC не указывает на страницах этих треков ступень сложности по новой шкале.
-- Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено по прямой, со скоростью 25 км/ч.
-
-**Источники** (прочитаны 2026-12-19): [DOC, Pinnacles Hut](https://www.doc.govt.nz/link/57eaa8e0a7bf418cabcd237bf943816e.aspx), [DOC, Kauaeranga Kauri Trail](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/).
+**Источники** (прочитаны 2026-12-20): [DOC, Te Rereatukahia Hut](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/huts/te-rereatukahia-hut/), [DOC, Te Rereatukahia Hut Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/te-rereatukahia-hut-track/).
 
 <a id="ngaro-te-kotare-hut"></a>
 
@@ -161,9 +208,9 @@ Waitākere Ranges, Anawhata Road, Auckland. Владелец: Auckland Tramping 
 
 **Дорога.** Piha Road, затем Anawhata Road и грунтовый подъезд через запертые ворота к закрытой парковке. Как открыть ворота, клуб сообщает после оплаты.
 
-| Подход | За рулём | Км | Набор | Время владельца | Оценка | Что за тропа |
-|---|---|---|---|---|---|---|
-| **от парковки**<br>закрытая парковка клуба | ~0:48 | — | — | 5 минут | — | Короткая дорожка от машины. |
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **от парковки**<br>закрытая парковка клуба | ~0:40 | — | — | — | 5 минут | — | Короткая дорожка от машины. |
 
 **От хижины.** Тропы вокруг: статус каждой смотреть у Auckland Council, многие закрыты.
 
@@ -179,64 +226,32 @@ Waitākere Ranges, Anawhata Road, Auckland. Владелец: Auckland Tramping 
 
 - Не сказано про воду и туалет.
 - Какие тропы от хижины сейчас открыты, не проверено.
-- Время в дороге примерное: до ближайшей к хижине точки на дороге.
+- Время в дороге посчитано до ворот клуба на Anawhata Road, не до самой хижины.
 
-**Источники** (прочитаны 2026-12-19): [Auckland Tramping Club, Book our hut](https://www.aucktramping.org.nz/about-atc/book-our-hut), [OpenStreetMap, положение хижины](https://www.openstreetmap.org/way/516005243).
-
-<a id="crosbies-hut"></a>
-
-## Crosbies Hut
-
-Coromandel Forest Park, хребет над Thames. Владелец: DOC. Статус: были.
-
-**На грани.** Вы здесь уже были. В цифрах это самый тяжёлый подход в списке: 5 часов и 700–900 метров набора любым треком, у которого DOC указывает время, против 3 часов и 500 метров на Pinnacles. Зато ехать ближе всех: до начала Waiotahi Track в Thames меньше двух часов. Меньше всего набора с перевала Tapu–Coroglen, но машину там на ночь оставлять не советуют.
-
-**Против мерки.** Длиннее и тяжелее Pinnacles: 5 часов против 3, набора в полтора раза больше. Оценка моя, по цифрам; как далось вам и каким треком вы шли, не записано.
-
-**Дорога.** Шесть начал. Со стороны побережья Thames: Waiotahi Road, Karaka Road, Te Puru Creek Road, Waiomu Valley Road. Из долины Kauaeranga: кемпинг Booms Flat. С перевала дороги Tapu–Coroglen (машину на ночь оставлять не советуют).
-
-| Подход | За рулём | Км | Набор | Время владельца | Оценка | Что за тропа |
-|---|---|---|---|---|---|---|
-| **Waiotahi Track**<br>Waiotahi Road, Thames | ~1:53 | 13 | +911 / −370 м | 5 ч до хижины | ≈6 ч\* | «Хорошо набитый», ровный подъём, только мелкие боковые ручьи, «хороший подход в любую погоду». |
-| **Te Puru Track**<br>Te Puru Creek Road | ~2:05 | 8,9 | +745 / −167 м | 5 ч до хижины | ≈4,5 ч\* | Круто до гребня, несколько переходов через ручей, бывает грязно. После сильного дождя не ходить. |
-| **Waiomu Valley Track**<br>конец асфальта Waiomu Valley Road | ~2:08 | 9,6 | +710 / −142 м | 5 ч до хижины | ≈4 ч\* | Первый час по обустроенной Kauri Grove Walk с мостами, дальше круто на гребень. |
-| **Tapu Summit to Crosbies Hut Track**<br>перевал дороги Tapu–Coroglen | ~2:27 | ≈9\* | +449 / −291 м | не указано | ≈3,5 ч\* | Наименьший набор высоты и ни одного брода, но бывает очень грязно; указатель с дороги плохо виден, парковка маленькая. |
-| **Booms Tramping Track**<br>кемпинг Booms Flat, долина Kauaeranga | ~2:45 | ≈8,8\* | +609 / −108 м | не указано целиком: 6 км до развилки с Karaka Track плюс около 30 минут | ≈4 ч\* | «Трудный трек», местами круто, в сырость скользко и грязно. |
-| **Karaka Track**<br>Karaka Road, Thames | ~1:53 | ≈12,9\* | +930 / −357 м | 2 ч 30 мин до развилки с Waiotahi; дальше не указано | ≈6 ч\* | Неровный, заросший, болотистый, брод через Karaka Stream без моста. DOC: «для опытных». |
-
-**Хижина.** Мест: 10. Хижина 2010 года с панорамой, туалет, вода из бака. Вода зависит от дождя. Плиты и света нет. С собой: горелку, посуду, свет, в сухой сезон воду на всё время.
-
-**Бронь.** Обязательна, по койкам: [забронировать](https://bookings.doc.govt.nz/Web/Default.aspx#!park/714/). Взрослый за ночь, NZD: 1 мая – 30 сентября: 28; 1 октября – 30 апреля: 32 в будни, 34 в выходные; 1 декабря – 29 февраля: 36 в будни, 38 в выходные. Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают.
-
-**Правила.** Собак в хижину нельзя, рядом есть будки.
-
-**Чего карточка не знает.**
-
-- DOC не указывает на страницах этих треков ступень сложности по новой шкале.
-- Для трёх подходов из шести DOC не даёт времени до хижины: в таблице моя оценка.
-- Каким треком вы шли и как далось, не записано.
-- Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено по прямой, со скоростью 25 км/ч. Это касается начала в Booms Flat.
-
-**Источники** (прочитаны 2026-12-19): [DOC, Crosbies Hut](https://www.doc.govt.nz/link/1e30356c4bb446feb46ff2f548ca0543.aspx), [DOC, Waiotahi Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiotahi-track/), [DOC, Te Puru Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/te-puru-track/), [DOC, Waiomu Valley Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiomu-track/), [DOC, Tapu Summit to Crosbies Hut Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/tapu-summit-to-crosbies-hut-track/), [DOC, Booms Tramping Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/booms-tramping-track/), [DOC, Karaka Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/).
+**Источники** (прочитаны 2026-12-20): [Auckland Tramping Club, Book our hut](https://www.aucktramping.org.nz/about-atc/book-our-hut), [OpenStreetMap, положение хижины](https://www.openstreetmap.org/way/516005243).
 
 <a id="pahautea-hut"></a>
 
 ## Pāhautea Hut
 
-Pirongia Forest Park, у вершины Mt Pirongia, Waikato. Владелец: DOC. Статус: на горе были; ночевали ли в хижине, неизвестно.
+Pirongia Forest Park, у вершины Mt Pirongia, Waikato. Владелец: DOC. Статус: на горе были; ночевали ли в хижине, неизвестно. Ваша оценка: 6 из 10, «сложнее и дольше, чем в описании трека». Шли: Tirohanga Track.
 
-**На грани.** На Pirongia вы уже были и назвали её «посложнее». Ночёвка в хижине делит гору на два дня. Hihikiwi — самый короткий подход по словам DOC: настилы и ступени без цепей, 550 метров набора, но ехать до него почти три часа. Tirohanga ближе на полчаса езды, зато 660 метров набора и цепи на скалах.
+**На грани.** На Pirongia вы были: шли по Tirohanga Track и оценили на 6 из 10, тяжелее и дольше, чем обещает описание. Все четыре трека к хижине DOC относит к ступени 4 (Advanced). На Tirohanga и Mahaukura цепи и лазание по скалам; Hihikiwi идёт по настилам и ступеням без цепей, но ехать до него на 25 минут дольше. Ночёвка в хижине делит гору на два дня.
 
-**Против мерки.** Это сама мерка «посложнее» (ваша оценка); каким треком вы шли, я не знаю. В цифрах Hihikiwi по набору как Pinnacles (550 м против 500), Tirohanga на треть больше, Mahaukura почти вдвое.
+**Против мерки.** Ваша самая тяжёлая мерка: 6 из 10 по Tirohanga. В цифрах она вдвое короче Crosbies и ниже по набору (6,5 км и 660 м против 13 км и 900 м), а далась тяжелее: дело в тропе. Hihikiwi по описанию DOC мягче. Вывод мой.
 
 **Дорога.** Три открытых начала: Corcoran Road (Tirohanga), Grey Road (Mahaukura), Pirongia West Road (Hihikiwi).
 
-| Подход | За рулём | Км | Набор | Время владельца | Оценка | Что за тропа |
-|---|---|---|---|---|---|---|
-| **Hihikiwi Track**<br>Pirongia West Road, около 7 км от съезда с Te Rauamoa Road | ~2:49 | ≈5,1\* | +553 / −178 м | не указано; DOC называет его «самым коротким треком к хижине и вершине» | ≈3 ч\* | Сначала круто, потом ровный подъём, местами грязь, настил и ступени до самой хижины. Цепей нет. |
-| **Tirohanga Track**<br>парковка в конце Corcoran Road | ~2:22 | ≈5,2\* | +661 / −109 м | не указано; кольцо Tirohanga + Mahaukura 17 км, 8–11 ч | ≈3 ч\* | Ступени, потом тропа по скале: неровно, цепи на трудных местах, обрывы, бывает очень грязно. |
-| **Mahaukura Track**<br>парковка Grey Road | ~2:20 | ≈7,5\* | +969 / −275 м | не указано | ≈4,5 ч\* | Неровно, крутые спуски, цепи на трудных местах, грязь. |
-| **Bell Track, закрыт**<br>парковка Kaniwhaniwha, Limeworks Loop Road | ~2:15 | ≈16,8\* | +933 / −118 м | не указано | ≈7 ч\* | Закрыт с февраля 2026 года. Без цепей, после середины грязно. |
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Hihikiwi Track**<br>Pirongia West Road, около 7 км от съезда с Te Rauamoa Road | ~2:25 | 5,6 | +553 / −178 м | 4, Advanced | 4–6 ч до вершины, хижина в 30 минутах до неё; до смотровой площадки Hihikiwi 3–4 ч (4,8 км), от неё до хижины 800 м по настилу | ≈3 ч\* | Сначала круто, потом ровный подъём, местами грязь, настил и ступени до самой хижины. Цепей нет. |
+| **Tirohanga Track**<br>парковка в конце Corcoran Road | ~2:00 | 6,5 | +661 / −109 м | 4, Advanced | 3–5 ч в одну сторону; хижина в 30 минутах за вершиной | ≈3 ч\* | Ступени, потом тропа по скале до Ruapane (723 м), спуск и снова подъём к вершине. Цепи на трудных местах, обрывы, бывает очень грязно. |
+| **Mahaukura Track**<br>парковка Grey Road | ~2:00 | 9 | +969 / −275 м | 4, Advanced | 4–6 ч в одну сторону | ≈4,5 ч\* | Неровно, крутые спуски, цепи на трудных местах, грязь. |
+| **Bell Track, закрыт**<br>парковка Kaniwhaniwha, Limeworks Loop Road | ~1:55 | ≈16,8\* | +933 / −118 м | 4, Advanced | 6–10 ч | ≈7 ч\* | Закрыт с февраля 2026 года. Без цепей, после середины грязно. |
+
+**Кольца.**
+
+- **Tirohanga Track туда, Mahaukura Track обратно**: туда ≈5,2 км, +661 / −109 м, ≈3 ч\*; обратно ≈7,5 км, +275 / −969 м, ≈2,5 ч\*. Между началами троп 2,5 км по прямой. У владельца: 8–11 ч и 17 км на круг от парковки Grey Road: через Mangakara Nature Walk и Link Track на Ruapane, дальше по Tirohanga, обратно по Mahaukura. DOC называет это направление более лёгким. Мои цифры посчитаны от Corcoran Road: связку Mangakara – Link Track от Grey Road я не мерил. На обоих треках цепи.
 
 **От хижины.** Вершина Pirongia: 30 минут от хижины.
 
@@ -250,9 +265,8 @@ Pirongia Forest Park, у вершины Mt Pirongia, Waikato. Владелец: 
 
 **Чего карточка не знает.**
 
-- DOC не указывает на страницах этих треков ступень сложности по новой шкале.
-- DOC не даёт времени и длины ни одного трека до хижины целиком: в таблице моя оценка.
-- На Pirongia моя оценка времени, скорее всего, занижена: на кольцо Tirohanga + Mahaukura DOC даёт 8–11 часов, по моему правилу вышло бы около семи. Тропы здесь грязные и с корнями.
-- Неизвестно, каким треком вы поднимались и ночевали ли в хижине.
+- На Pirongia моя оценка времени занижена: вы сами шли дольше, чем написано у DOC, а моё правило даёт ещё меньше. Тропы здесь грязные, с корнями и скалами.
+- Ночевали ли вы в хижине, не записано.
+- Кольцо DOC начинается от Grey Road через Mangakara Nature Walk и Link Track; этот участок не измерен.
 
-**Источники** (прочитаны 2026-12-19): [DOC, Pāhautea Hut](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/pahautea-hut/), [DOC, Hihikiwi Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/hihikiwi-track/), [DOC, Tirohanga Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/tirohanga-track/), [DOC, Mahaukura Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/mahaukura-track/), [DOC, Bell Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/bell-track/).
+**Источники** (прочитаны 2026-12-20): [DOC, Pāhautea Hut](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/pahautea-hut/), [DOC, Hihikiwi Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/hihikiwi-track/), [DOC, Tirohanga Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/tirohanga-track/), [DOC, Mahaukura Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/mahaukura-track/), [DOC, Bell Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/bell-track/).

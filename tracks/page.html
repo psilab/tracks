@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Куда пойти: хижины с бронью</title>
+<title>Куда пойти: хижины и прогулки</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
@@ -26,23 +26,33 @@
 body { margin: 0; background: var(--plane); color: var(--ink);
        font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: inherit; }
-header, #filters, .layout, #compare, footer { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+header, .filters, .layout, #compare, footer { max-width: 1360px; margin: 0 auto; padding: 0 16px; }
 header { padding-top: 20px; }
 h1 { font-size: 22px; margin: 0 0 2px; }
 h2 { font-size: 17px; margin: 0; }
 h3 { font-size: 15px; margin: 28px 0 8px; }
 .sub, .meta, .note, footer { color: var(--ink2); }
 .sub { margin: 0; }
+[hidden] { display: none !important; }
 
-#filters { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+.tabs { display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--border); }
+.tab { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 8px 14px; cursor: pointer; color: var(--ink2); font-size: 15px; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--series); font-weight: 600; }
+.tab small { font-weight: 400; color: var(--ink2); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding-top: 14px; padding-bottom: 14px; }
 .group { display: flex; align-items: center; gap: 6px; }
 .group > span { color: var(--ink2); }
-button, select { font: inherit; color: inherit; }
+button, select, input { font: inherit; color: inherit; }
 .chip { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
 .chip[aria-pressed="false"] { background: transparent; color: var(--ink2); text-decoration: line-through; }
-select { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 3px 6px; }
+.chip.plain[aria-pressed="false"] { text-decoration: none; }
+.chip.plain[aria-pressed="true"] { border-color: var(--series); }
+select, input[type="search"] { border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 3px 6px; }
+input[type="search"] { width: 170px; }
 
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.layout.wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 #map { position: sticky; top: 12px; height: calc(100vh - 24px); min-height: 420px; border-radius: 10px;
        border: 1px solid var(--border); background: var(--surface); z-index: 0; }
 @media (max-width: 900px) {
@@ -52,16 +62,22 @@ select { border: 1px solid var(--border); background: var(--surface); border-rad
 #list { display: flex; flex-direction: column; gap: 12px; }
 .empty { padding: 24px; text-align: center; color: var(--ink2); }
 
-.place { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.place, .sheet { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
 .place.active { outline: 2px solid var(--series); outline-offset: -1px; }
 .top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
 .top h2 { margin-right: auto; }
 .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; white-space: nowrap; }
+.tag.you { border: 1px solid var(--border); border-radius: 999px; padding: 0 8px; white-space: normal; }
 .dot { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%;
        font-size: 12px; font-weight: 700; line-height: 1; color: #ffffff; background: var(--plain); }
 .dot.yes { background: var(--good); }
 .dot.edge { background: var(--warn); color: #0b0b0b; }
 .dot.no { background: var(--critical); }
+.grade { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.grade.none { color: var(--ink2); }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 5px; height: 12px; border-radius: 1px; background: var(--grid); }
+.pips i.on { background: var(--ink2); }
 .meta { font-size: 13px; margin: 2px 0 8px; }
 .verdict { margin: 0 0 10px; }
 .figures { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 10px; }
@@ -70,10 +86,11 @@ select { border: 1px solid var(--border); background: var(--surface); border-rad
 .figures span { font-size: 12px; color: var(--ink2); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { border: 1px solid var(--border); background: transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer; text-decoration: none; }
-.btn:hover, .chip:hover { background: var(--wash); }
+.btn:hover, .chip:hover, .tab:hover { background: var(--wash); }
 .more { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 4px; }
 .more p { margin: 8px 0; }
 .more ul { margin: 4px 0 8px; padding-left: 20px; }
+.more li { margin-bottom: 4px; }
 .alert { border-left: 3px solid var(--critical); padding-left: 10px; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
@@ -82,8 +99,22 @@ th { font-weight: 600; color: var(--ink2); font-size: 13px; }
 td.n, th.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
 tr.off td { opacity: 0.45; }
 .routes td:first-child { min-width: 150px; }
-.routes small { color: var(--ink2); display: block; }
+.routes tr.figs td { border-bottom: 0; padding-bottom: 2px; }
+.routes tr.about td { padding-top: 0; color: var(--ink2); }
+.routes tr.about label { color: var(--ink); margin-top: 4px; }
+td small, .routes small { color: var(--ink2); display: block; }
 label.pick { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; cursor: pointer; }
+
+.sheet { padding: 4px 16px 10px; }
+.walks th button { border: 0; background: transparent; padding: 0; cursor: pointer; font-weight: 600; color: var(--ink2); font-size: 13px; }
+.walks th button[aria-sort] { color: var(--ink); }
+.walks tbody tr.row { cursor: pointer; }
+.walks tbody tr.row:hover td { background: var(--wash); }
+.walks tr.active td { background: var(--wash); }
+.walks tr.intro td { color: var(--ink2); padding-top: 0; }
+.walks td:first-child { min-width: 190px; }
+.walks td span.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.warn { white-space: nowrap; }
 
 #compare { padding-top: 8px; padding-bottom: 8px; }
 #compare .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 16px 12px; }
@@ -102,33 +133,73 @@ label.pick { display: inline-flex; gap: 5px; align-items: center; white-space: n
 .note { font-size: 13px; margin: 10px 0 0; }
 footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
 .pin { border: 0; background: transparent; }
-.pin .dot { width: 24px; height: 24px; font-size: 14px; box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0, 0, 0, 0.4); }
+.pin .dot { width: 24px; height: 24px; font-size: 14px; box-shadow: 0 0 0 2px #ffffff, 0 1px 4px rgba(0, 0, 0, 0.4); }
+.pin .walk { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+             font-size: 11px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 2px #ffffff, 0 1px 3px rgba(0, 0, 0, 0.4); }
+.pin .walk.active { box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px #191919; }
+.legend { background: #ffffff; color: #191919; border-radius: 6px; padding: 5px 8px; font-size: 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+          display: flex; align-items: center; gap: 5px; }
+.legend i { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%;
+            font-style: normal; font-size: 10px; font-weight: 700; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Куда пойти: хижины с бронью</h1>
+  <h1>Куда пойти</h1>
   <p class="sub" id="sub"></p>
+  <div class="tabs" role="tablist" aria-label="Что показывать">
+    <button class="tab" type="button" role="tab" id="tab-huts" aria-controls="panel-huts">Хижины с ночёвкой <small id="count-huts"></small></button>
+    <button class="tab" type="button" role="tab" id="tab-walks" aria-controls="panel-walks">Прогулки на день <small id="count-walks"></small></button>
+  </div>
 </header>
 
-<section id="filters" aria-label="Отбор">
+<section class="filters" id="filters-huts" aria-label="Отбор хижин">
   <div class="group" id="f-fit"><span>Нам:</span></div>
   <div class="group" id="f-status"><span>Статус:</span></div>
+  <div class="group"><button class="chip plain" type="button" id="f-loop" aria-pressed="false">только с кольцом</button></div>
   <label class="group"><span>За рулём до</span>
     <select id="f-drive"><option value="">любое</option><option value="120">2:00</option><option value="150">2:30</option><option value="180">3:00</option></select></label>
   <label class="group"><span>Пешком до</span>
     <select id="f-walk"><option value="">любое</option><option value="2">2 ч</option><option value="3">3 ч</option><option value="4">4 ч</option><option value="5">5 ч</option></select></label>
   <label class="group"><span>Набор до</span>
     <select id="f-climb"><option value="">любой</option><option value="300">300 м</option><option value="600">600 м</option><option value="800">800 м</option></select></label>
+  <label class="group"><span>Ступень DOC до</span>
+    <select id="f-grade"><option value="">любая</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+</section>
+
+<section class="filters" id="filters-walks" aria-label="Отбор прогулок" hidden>
+  <label class="group"><span>За рулём до</span>
+    <select id="w-drive"><option value="60">1:00</option><option value="90">1:30</option><option value="120" selected>2:00</option><option value="150">2:30</option><option value="180">3:00</option><option value="">любое</option></select></label>
+  <label class="group"><span>Ступень DOC до</span>
+    <select id="w-grade"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="">любая</option></select></label>
+  <label class="group"><span>На день от</span>
+    <select id="w-min"><option value="">любое</option><option value="1">1 ч</option><option value="2">2 ч</option><option value="3">3 ч</option><option value="4">4 ч</option><option value="6">6 ч</option></select></label>
+  <label class="group"><span>до</span>
+    <select id="w-max"><option value="">любое</option><option value="2">2 ч</option><option value="3">3 ч</option><option value="4">4 ч</option><option value="6">6 ч</option><option value="8">8 ч</option></select></label>
+  <div class="group" id="w-way"><span>Как идти:</span></div>
+  <div class="group"><button class="chip" type="button" id="w-far" aria-pressed="true">острова</button></div>
+  <label class="group"><span>Регион</span><select id="w-region"><option value="">все</option></select></label>
+  <label class="group"><span>Найти</span><input type="search" id="w-find" placeholder="название или парк"></label>
 </section>
 
 <div class="layout">
-  <div id="list"></div>
-  <div id="map" role="region" aria-label="Карта хижин и подходов"></div>
+  <div>
+    <div id="panel-huts" role="tabpanel" aria-labelledby="tab-huts"><div id="list"></div></div>
+    <div id="panel-walks" role="tabpanel" aria-labelledby="tab-walks" hidden>
+      <div class="sheet">
+        <div class="scroll" id="walk-table"></div>
+        <p class="note">Каждая строка — страница трека на сайте DOC: ступень, время и длина взяты с неё. «На день» — время DOC, удвоенное,
+          когда DOC даёт его в одну сторону; если DOC не сказал, в одну ли сторону время, оно показано как есть. Время за рулём грубое:
+          до ближайшей дороги от точки, на которой стоит карта на странице трека, а не до парковки. Предупреждения — только их число
+          на день чтения; сами тексты на странице DOC.</p>
+      </div>
+    </div>
+  </div>
+  <div id="map" role="region" aria-label="Карта"></div>
 </div>
 
 <section id="compare">
-  <h3>Сравнение подходов</h3>
+  <h3>Сравнение подходов к хижинам</h3>
   <div class="card">
     <div class="scroll" id="compare-table"></div>
     <p class="note">Профили высот нарисованы в одном масштабе: по горизонтали километры от начала тропы, по вертикали метры над морем.
@@ -138,10 +209,11 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
 </section>
 
 <footer>
-  <p>Слова о тропах и хижинах взяты со страниц их владельцев, ссылки стоят в каждой карточке. Оценки «нам» и сравнения с меркой — автора карточек.
-    Время за рулём считается от дома и примерное.</p>
-  <p>Данные: DOC Huts и DOC Tracks, Department of Conservation, CC BY 4.0. Высоты: NZ 8m Digital Elevation Model, Toitū Te Whenua LINZ, CC BY 4.0,
-    через Open Topo Data. Дороги: OSRM по данным OpenStreetMap, ODbL.</p>
+  <p>Слова о тропах и хижинах взяты со страниц их владельцев, ссылки стоят в каждой карточке. Ступень — сложность трека по шкале DOC
+    от 1 (Easy) до 5 (Expert). Оценки «нам» и сравнения с меркой — автора карточек; «вы» — ваши собственные слова о пройденном.
+    Время за рулём считается от дома, примерное, показано с точностью до пяти минут.</p>
+  <p>Данные: сайт и наборы DOC Huts и DOC Tracks, Department of Conservation, CC BY 4.0. Высоты: NZ 8m Digital Elevation Model,
+    Toitū Te Whenua LINZ, CC BY 4.0, через Open Topo Data. Дороги: OSRM по данным OpenStreetMap, ODbL.</p>
 </footer>
 
 <script id="data" type="application/json">/*DATA*/</script>
@@ -151,9 +223,14 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
 'use strict';
 const DATA = JSON.parse(document.getElementById('data').textContent);
 const PLACES = DATA.places;
+const WALKS = DATA.walks || [];
 const SVG = 'http://www.w3.org/2000/svg';
 const GLYPH = { yes: '✓', edge: '!', base: '⌂', no: '×' };
 const GROUPS = { want: 'в очереди', done: 'были', 'done-mountain': 'были' };
+const GRADE_NAMES = { 1: 'Easy', 2: 'Moderate', 3: 'Intermediate', 4: 'Advanced', 5: 'Expert' };
+const GRADE_FILL = { 1: '#84b9f3', 2: '#519ced', 3: '#257de0', 4: '#1b64be', 5: '#0e3d7e' };
+const GRADE_INK = { 1: '#0b0b0b', 2: '#0b0b0b', 3: '#ffffff', 4: '#ffffff', 5: '#ffffff' };
+const WAYS = { loop: 'кольцо', return: 'туда и обратно', 'one way': 'в одну сторону', none: 'не сказано' };
 
 /* ---------- small helpers ---------- */
 function h(tag, props, ...kids) {
@@ -175,25 +252,46 @@ function s(tag, attrs) {
 }
 const num = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 const clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const about = (m) => `~${clock(5 * Math.round(m / 5))}`;
 const span = ([a, b]) => (b < 1 ? `${Math.round(b * 60)} мин` : a === b ? `${num(a)} ч` : `${num(a)}–${num(b)} ч`);
 const driveMin = (p, r) => (r.m ? r.m.drive_min : p.drive.rough_min);
 const walkHours = (r) => (r.hours ? r.hours[1] : r.m ? r.m.walk_h : null);
 const walkText = (r) => (r.hours ? span(r.hours) : r.m ? `≈${num(r.m.walk_h)} ч` : '—');
 const climbText = (r) => (!r.m ? '—' : r.m.descent_m >= 100 ? `+${r.m.climb_m} / −${r.m.descent_m} м` : `+${r.m.climb_m} м`);
 const kmText = (r) => (r.km !== null ? `${num(r.km)} км` : r.m ? `≈${num(r.m.line_km)} км` : '—');
+const legText = (m) => `≈${num(m.line_km)} км, +${m.climb_m} / −${m.descent_m} м, ≈${num(m.walk_h)} ч`;
 const keyOf = (p, i) => `${p.slug}|${i}`;
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
+function gradeChip(levels, words) {
+  if (!levels || !levels.length) {
+    return h('span', { class: 'grade none', title: words || 'DOC не указал ступень' }, !words ? '—' : /wheelchair/i.test(words) ? 'для колясок' : 'без ступени');
+  }
+  const low = levels[0], high = levels[levels.length - 1];
+  const pips = h('span', { class: 'pips', 'aria-hidden': 'true' }, ...[1, 2, 3, 4, 5].map((i) => h('i', { class: i <= high ? 'on' : '' })));
+  return h('span', { class: 'grade', title: `Ступень DOC: ${words || high}` }, pips, `${low < high ? `${low}–` : ''}${high} · ${GRADE_NAMES[high]}`);
+}
+const routeGrade = (r) => gradeChip(r.grade ? [r.grade[0]] : [], r.grade ? `Grade ${r.grade[0]}: ${r.grade[1]}` : null);
+
 /* ---------- state ---------- */
 const state = {
+  tab: 'huts',
   fit: new Set(PLACES.map((p) => p.fit)),
   status: new Set(Object.values(GROUPS)),
-  drive: null, walk: null, climb: null,
+  loop: false, drive: null, walk: null, climb: null, grade: null,
   open: new Set(),
   active: null,
   compare: [],
+  w: { drive: 120, grade: 4, min: null, max: null, way: new Set(Object.keys(WAYS)), far: true, region: '', find: '',
+       sort: 'drive', down: false, active: null },
 };
-for (const p of PLACES) if (p.felt && p.status === 'done') state.compare.push(keyOf(p, 0));
+function walkedRoute(p) {
+  if (!p.walked) return 0;
+  let best = 0, at = Infinity;
+  p.routes.forEach((r, i) => { const found = p.walked.indexOf(r.name); if (found >= 0 && found < at) { at = found; best = i; } });
+  return best;
+}
+for (const p of PLACES) if (p.mark && GROUPS[p.status] === 'были') state.compare.push(keyOf(p, walkedRoute(p)));
 for (const p of PLACES) if (p.fit === 'yes' && p.status === 'want') state.compare.push(keyOf(p, 0));
 
 function routePasses(p, r) {
@@ -201,9 +299,11 @@ function routePasses(p, r) {
   if (state.drive !== null && driveMin(p, r) > state.drive) return false;
   if (state.walk !== null && (walkHours(r) === null || walkHours(r) > state.walk)) return false;
   if (state.climb !== null && r.m && r.m.climb_m > state.climb) return false;
+  if (state.grade !== null && r.grade && r.grade[0] > state.grade) return false;
   return true;
 }
 function placePasses(p) {
+  if (state.loop && !p.loops.length) return false;
   return state.fit.has(p.fit) && state.status.has(GROUPS[p.status]) && p.routes.some((r) => routePasses(p, r));
 }
 function bestRoute(p) {
@@ -211,30 +311,49 @@ function bestRoute(p) {
 }
 
 /* ---------- filters ---------- */
-function chips(host, values, set, label) {
+function chips(host, values, set, label, redraw) {
   for (const value of values) {
     host.append(h('button', {
       class: 'chip', type: 'button', 'aria-pressed': 'true',
       onclick: (event) => {
         if (set.has(value)) set.delete(value); else set.add(value);
         event.currentTarget.setAttribute('aria-pressed', String(set.has(value)));
-        draw();
+        redraw();
       },
     }, label(value)));
   }
 }
-const fitLabels = {};
-for (const p of PLACES) fitLabels[p.fit] = p.fit_label;
-chips(document.getElementById('f-fit'), Object.keys(fitLabels), state.fit, (v) => fitLabels[v]);
-chips(document.getElementById('f-status'), [...new Set(Object.values(GROUPS))], state.status, (v) => v);
-for (const [id, field] of [['f-drive', 'drive'], ['f-walk', 'walk'], ['f-climb', 'climb']]) {
-  document.getElementById(id).addEventListener('change', (event) => {
-    state[field] = event.target.value === '' ? null : Number(event.target.value);
-    draw();
+function toggle(id, read, write, redraw) {
+  document.getElementById(id).addEventListener('click', (event) => {
+    write(!read());
+    event.currentTarget.setAttribute('aria-pressed', String(read()));
+    redraw();
   });
 }
+function picker(id, write, redraw) {
+  document.getElementById(id).addEventListener('change', (event) => {
+    write(event.target.value === '' ? null : Number(event.target.value));
+    redraw();
+  });
+}
+const fitLabels = {};
+for (const p of PLACES) fitLabels[p.fit] = p.fit_label;
+chips(document.getElementById('f-fit'), Object.keys(fitLabels), state.fit, (v) => fitLabels[v], draw);
+chips(document.getElementById('f-status'), [...new Set(Object.values(GROUPS))], state.status, (v) => v, draw);
+toggle('f-loop', () => state.loop, (v) => { state.loop = v; }, draw);
+for (const field of ['drive', 'walk', 'climb', 'grade']) picker(`f-${field}`, (v) => { state[field] = v; }, draw);
 
-/* ---------- list ---------- */
+chips(document.getElementById('w-way'), Object.keys(WAYS), state.w.way, (v) => WAYS[v], drawWalks);
+toggle('w-far', () => state.w.far, (v) => { state.w.far = v; }, drawWalks);
+for (const field of ['drive', 'grade', 'min', 'max']) picker(`w-${field}`, (v) => { state.w[field] = v; }, drawWalks);
+const regionName = (slug) => slug.split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join(' ');
+for (const region of [...new Set(WALKS.map((w) => w.region))].sort()) {
+  document.getElementById('w-region').append(h('option', { value: region }, regionName(region)));
+}
+document.getElementById('w-region').addEventListener('change', (event) => { state.w.region = event.target.value; drawWalks(); });
+document.getElementById('w-find').addEventListener('input', (event) => { state.w.find = event.target.value.trim().toLowerCase(); drawWalks(); });
+
+/* ---------- huts: list ---------- */
 function fitTag(p) {
   return h('span', { class: 'tag' }, h('span', { class: `dot ${p.fit}`, 'aria-hidden': 'true' }, GLYPH[p.fit]), p.fit_label);
 }
@@ -253,25 +372,36 @@ function routesTable(p) {
         drawCompare(); drawMap();
       },
     });
-    body.append(h('tr', { class: routePasses(p, r) ? '' : 'off' },
-      h('td', null, h('b', null, r.name), r.closed ? h('small', null, 'закрыт') : null, h('small', null, r.from),
-        r.m && !r.closed ? h('label', { class: 'pick' }, pick, 'сравнить') : null),
-      h('td', { class: 'n' }, `~${clock(driveMin(p, r))}`),
+    const off = routePasses(p, r) ? '' : ' off';
+    body.append(h('tr', { class: `figs${off}` },
+      h('td', null, h('b', null, r.name), r.closed ? h('small', null, 'закрыт') : null, h('small', null, r.from)),
+      h('td', { class: 'n' }, about(driveMin(p, r))),
       h('td', { class: 'n' }, kmText(r)),
       h('td', { class: 'n' }, climbText(r)),
-      h('td', { class: 'n' }, walkText(r)),
-      h('td', null, r.note, r.hours ? null : h('small', null, `Время у владельца: ${r.time}.`))));
+      h('td', { class: 'n' }, routeGrade(r)),
+      h('td', { class: 'n' }, walkText(r))),
+      h('tr', { class: `about${off}` }, h('td', { colspan: 6 }, r.note, h('small', null, `Время у владельца: ${r.time}.`),
+        r.m && !r.closed ? h('label', { class: 'pick' }, pick, 'сравнить этот подход') : null)));
   });
   return h('div', { class: 'scroll' }, h('table', { class: 'routes' },
-    h('thead', null, h('tr', null, ...['Подход', 'За рулём', 'Длина', 'Набор', 'Пешком', 'Что за тропа'].map((t) => h('th', null, t)))),
+    h('thead', null, h('tr', null, ...['Подход', 'За рулём', 'Длина', 'Набор', 'Ступень DOC', 'Пешком'].map((t) => h('th', null, t)))),
     body));
+}
+function loopsList(p) {
+  return h('ul', null, ...p.loops.map((loop) => h('li', null,
+    h('b', null, `${loop.out} туда, ${loop.back} обратно`), loop.walked ? ' (так вы и шли)' : '',
+    loop.m ? `: туда ${legText(loop.m.out)}; обратно ${legText(loop.m.back)}. Между началами троп ${num(loop.m.gap_km)} км по прямой. ` : '. ',
+    loop.owner ? `У владельца: ${loop.owner}. ` : '', loop.note)));
 }
 function details(p) {
   const prices = Object.entries(p.booking.adult_nzd).map(([label, price]) => `${label}: ${price}`).join('; ');
   return h('div', { class: 'more' },
+    p.walked ? h('p', null, h('b', null, 'Как вы шли. '), `${p.walked[0].toUpperCase()}${p.walked.slice(1)}.`) : null,
     h('p', null, h('b', null, 'Против мерки. '), p.versus),
     h('p', null, h('b', null, 'Дорога. '), p.drive.start),
     routesTable(p),
+    p.loops.length ? h('p', null, h('b', null, 'Кольца')) : null,
+    p.loops.length ? loopsList(p) : null,
     p.side_trips.length ? h('p', null, h('b', null, 'От хижины. '), p.side_trips.join(' ')) : null,
     h('p', null, h('b', null, 'Хижина. '), `Мест: ${p.hut.bunks}. ${p.hut.has} ${p.hut.lacks} С собой: ${p.hut.bring[0].toLowerCase()}${p.hut.bring.slice(1)}${p.hut.note ? ' ' + p.hut.note : ''}`),
     h('p', null, h('b', null, 'Бронь. '), `Обязательна, ${p.booking.by}. Взрослый за ночь, NZD: ${prices}. ${p.booking.note}`),
@@ -288,16 +418,18 @@ function placeCard(p) {
   return h('article', { class: `place${state.active === p.slug ? ' active' : ''}`, id: p.slug },
     h('div', { class: 'top' },
       h('h2', null, p.name),
-      p.felt ? h('span', { class: 'tag' }, `вы: «${p.felt}»`) : null,
+      p.mark ? h('span', { class: 'tag you' }, `вы: ${p.mark}`) : null,
+      p.loops.length ? h('span', { class: 'tag' }, '↻ есть кольцо') : null,
       h('span', { class: 'tag' }, GROUPS[p.status]),
       fitTag(p)),
     h('p', { class: 'meta' }, `${p.area}. ${p.owner}.`),
     h('p', { class: 'verdict' }, p.verdict),
     h('div', { class: 'figures' },
-      figure(`~${clock(driveMin(p, r))}`, 'за рулём'),
+      figure(about(driveMin(p, r)), 'за рулём'),
       figure(walkText(r), 'пешком в одну сторону'),
       figure(climbText(r), 'набор'),
       figure(kmText(r), 'длина'),
+      r.grade ? figure(`${r.grade[0]} · ${r.grade[1]}`, 'ступень DOC') : null,
       figure(String(p.hut.bunks), 'мест')),
     h('p', { class: 'meta' }, `Цифры для подхода: ${r.name}.`),
     h('div', { class: 'actions' },
@@ -313,13 +445,76 @@ function drawList() {
   const host = document.getElementById('list');
   const shown = PLACES.filter(placePasses);
   host.replaceChildren(...(shown.length ? shown.map(placeCard) : [h('p', { class: 'empty' }, 'Под такой отбор ничего не подходит.')]));
-  document.getElementById('sub').textContent =
-    `Показано ${shown.length} из ${PLACES.length}. Собрано ${DATA.built}. Время за рулём от дома, примерное.`;
+  document.getElementById('count-huts').textContent = `· ${shown.length} из ${PLACES.length}`;
+}
+
+/* ---------- walks: list ---------- */
+const wayOf = (w) => w.way || 'none';
+const offRoad = (w) => w.boat || w.drive_min === null;
+function walkPasses(w) {
+  const f = state.w;
+  if (w.boat) { if (!f.far) return false; } else if (f.drive !== null && (w.drive_min === null || w.drive_min > f.drive)) return false;
+  if (f.grade !== null && w.grade_n !== null && w.grade_n > f.grade) return false;
+  if ((f.min !== null || f.max !== null) && !w.day_h) return false;
+  if (f.min !== null && w.day_h[1] < f.min) return false;
+  if (f.max !== null && w.day_h[1] > f.max) return false;
+  if (!f.way.has(wayOf(w))) return false;
+  if (f.region && w.region !== f.region) return false;
+  if (f.find && !`${w.title} ${w.park}`.toLowerCase().includes(f.find)) return false;
+  return true;
+}
+const SORTS = {
+  title: (w) => w.title.toLowerCase(),
+  grade: (w) => (w.grade_n === null ? 0 : w.grade_n),
+  day: (w) => (w.day_h ? w.day_h[1] : Infinity),
+  drive: (w) => (offRoad(w) ? Infinity : w.drive_min),
+};
+function driveCell(w) {
+  if (w.boat) return h('td', { class: 'n' }, 'по воде', h('small', null, 'остров или паром'));
+  if (w.drive_min === null) return h('td', { class: 'n' }, '—', h('small', null, 'место не указано'));
+  return h('td', { class: 'n' }, about(w.drive_min),
+    w.spot === 'park' ? h('small', null, 'до парка') : w.road_km > 2 ? h('small', null, `и ${num(w.road_km)} км от дороги`) : null);
+}
+function walkRows(w) {
+  const active = state.w.active === w.url;
+  const rows = [h('tr', { class: `row${active ? ' active' : ''}`, onclick: (event) => {
+    if (event.target.closest('a')) return;
+    state.w.active = active ? null : w.url;
+    drawWalks();
+    if (!active && map && w.lat !== null) map.setView([w.lat, w.lon], Math.max(map.getZoom(), 11), { animate: false });
+  } },
+    h('td', null, h('a', { href: w.url, target: '_blank', rel: 'noopener' }, w.title), h('small', null, w.park),
+      w.mark ? h('small', null, `вы: ${[w.mark.score !== undefined ? `${w.mark.score} из 10` : null, w.mark.felt ? `«${w.mark.felt}»` : null].filter(Boolean).join(', ')}`) : null),
+    h('td', { class: 'n' }, gradeChip(w.grades, w.grade)),
+    h('td', null, h('span', { class: 'n' }, w.day_h ? span(w.day_h) : '—'),
+      h('small', null, [w.way ? WAYS[w.way] : null, w.time ? `DOC: ${w.time}` : null].filter(Boolean).join(' · '))),
+    h('td', { class: 'n' }, w.day_km !== null ? `${num(w.day_km)} км` : '—'),
+    driveCell(w),
+    h('td', { class: 'n' }, w.alerts ? h('span', { class: 'warn', title: `Предупреждений на странице DOC: ${w.alerts}` }, `⚠ ${w.alerts}`) : ''))];
+  if (active && w.intro) rows.push(h('tr', { class: 'intro active' }, h('td', { colspan: 6 }, w.intro)));
+  return rows;
+}
+function drawWalks() {
+  const f = state.w;
+  const shown = WALKS.filter(walkPasses);
+  const key = SORTS[f.sort];
+  shown.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * (f.down ? -1 : 1) || a.title.localeCompare(b.title); });
+  const head = (label, sort) => h('th', null, !sort ? label : h('button', {
+    type: 'button', 'aria-sort': f.sort === sort ? (f.down ? 'descending' : 'ascending') : null,
+    onclick: () => { f.down = f.sort === sort ? !f.down : false; f.sort = sort; drawWalks(); },
+  }, `${label}${f.sort === sort ? (f.down ? ' ↓' : ' ↑') : ''}`));
+  const table = h('table', { class: 'walks' },
+    h('thead', null, h('tr', null, head('Трек', 'title'), head('Ступень DOC', 'grade'), head('На день', 'day'), head('Длина'),
+      head('За рулём', 'drive'), head('⚠'))),
+    h('tbody', null, ...shown.flatMap(walkRows)));
+  document.getElementById('walk-table').replaceChildren(shown.length ? table : h('p', { class: 'empty' }, 'Под такой отбор ничего не подходит.'));
+  document.getElementById('count-walks').textContent = `· ${shown.length} из ${WALKS.length}`;
+  drawWalkPins(shown);
 }
 
 /* ---------- map ---------- */
 let map = null;
-const drawn = { pins: new Map(), lines: new Map() };
+const drawn = { pins: new Map(), lines: new Map(), walks: new Map(), walkLayer: null, legend: null };
 function initMap() {
   if (typeof L === 'undefined') {
     document.getElementById('map').append(h('p', { class: 'empty' }, 'Карта не загрузилась: нет доступа к библиотеке карт.'));
@@ -352,12 +547,18 @@ function initMap() {
       drawn.lines.set(keyOf(p, i), line);
     });
   }
+  drawn.walkLayer = L.layerGroup();
+  drawn.legend = L.control({ position: 'bottomleft' });
+  drawn.legend.onAdd = () => h('div', { class: 'legend' }, 'Ступень DOC',
+    ...[1, 2, 3, 4, 5].map((n) => h('i', { style: `background:${GRADE_FILL[n]};color:${GRADE_INK[n]}` }, String(n))),
+    h('i', { style: 'background:#8a8a8a;color:#ffffff' }, '·'), 'нет');
   map.fitBounds(L.latLngBounds(PLACES.map((p) => p.point)).pad(0.15));
 }
 function drawMap() {
   if (!map) return;
+  const huts = state.tab === 'huts';
   for (const p of PLACES) {
-    const on = placePasses(p);
+    const on = huts && placePasses(p);
     const pin = drawn.pins.get(p.slug);
     if (on) pin.addTo(map); else pin.remove();
     p.routes.forEach((r, i) => {
@@ -370,6 +571,29 @@ function drawMap() {
       line.setStyle({ weight: picked ? 5 : active ? 4 : 3, opacity: picked || active ? 1 : routePasses(p, r) ? 0.7 : 0.3 });
       line.addTo(map);
     });
+  }
+  if (huts) { drawn.walkLayer.remove(); drawn.legend.remove(); } else { drawn.walkLayer.addTo(map); drawn.legend.addTo(map); }
+}
+function drawWalkPins(shown) {
+  if (!map) return;
+  drawn.walkLayer.clearLayers();
+  for (const w of shown) {
+    if (w.lat === null) continue;
+    const n = w.grade_n;
+    const active = state.w.active === w.url;
+    const pin = L.marker([w.lat, w.lon], {
+      title: w.title, alt: w.title, zIndexOffset: active ? 1000 : 0,
+      icon: L.divIcon({ className: 'pin', iconSize: [20, 20], iconAnchor: [10, 10],
+        html: `<span class="walk${active ? ' active' : ''}" style="background:${n ? GRADE_FILL[n] : '#8a8a8a'};color:${n ? GRADE_INK[n] : '#ffffff'}">${n || '·'}</span>` }),
+    });
+    pin.bindTooltip(`${w.title}${w.day_h ? `: ${span(w.day_h)}` : ''}`, { direction: 'top', offset: [0, -10] });
+    pin.on('click', () => {
+      state.w.active = w.url;
+      drawWalks();
+      const row = document.querySelector('.walks tr.row.active');
+      if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    drawn.walkLayer.addLayer(pin);
   }
 }
 function focusPlace(slug, moveMap) {
@@ -473,10 +697,12 @@ function drawCompare() {
   const head = h('tr', null, h('th', null), ...picked.map((c) => h('th', { scope: 'col' },
     h('button', { class: 'x', type: 'button', title: 'Убрать из сравнения', 'aria-label': `Убрать из сравнения: ${c.p.name}, ${c.r.name}`,
       onclick: () => { state.compare = state.compare.filter((k) => k !== c.key); drawList(); drawCompare(); drawMap(); } }, '×'),
-    c.p.name, h('small', null, c.r.name), c.p.felt ? h('small', null, `вы: «${c.p.felt}»`) : null)));
+    c.p.name, h('small', null, c.r.name))));
   host.replaceChildren(h('table', null, h('thead', null, head), h('tbody', null,
     row('Нам', (c) => fitTag(c.p)),
-    row('За рулём', (c) => `~${clock(driveMin(c.p, c.r))}`, true),
+    row('Вы', (c) => c.p.mark || (GROUPS[c.p.status] === 'были' ? 'были, без оценки' : 'не были')),
+    row('Ступень DOC', (c) => routeGrade(c.r), true),
+    row('За рулём', (c) => about(driveMin(c.p, c.r)), true),
     row('Пешком, владелец', (c) => (c.r.hours ? span(c.r.hours) : 'не указано'), true),
     row('Пешком, оценка', (c) => `≈${num(c.r.m.walk_h)} ч`, true),
     row('Длина, владелец', (c) => (c.r.km !== null ? `${num(c.r.km)} км` : 'не указано'), true),
@@ -485,15 +711,46 @@ function drawCompare() {
     row('Высоты', (c) => `старт ${c.r.m.start_m} м, верх ${c.r.m.top_m} м, хижина ${c.r.m.end_m} м`),
     row('Профиль', (c) => profileChart(c.r, `${c.p.name}, ${c.r.name}`, xMax, yMax)),
     row('Тропа', (c) => c.r.note),
+    row('Кольцо', (c) => (c.p.loops.length ? c.p.loops.map((loop) => `${loop.out} + ${loop.back}`).join('; ') : 'нет')),
     row('Мест', (c) => String(c.p.hut.bunks), true),
     row('Взрослый, NZD', (c) => Object.values(c.p.booking.adult_nzd).join('; ')),
     row('Чего нет', (c) => c.p.hut.lacks),
     row('Предупреждения', (c) => (c.p.alerts.length ? c.p.alerts.join(' ') : 'нет')))));
 }
 
+/* ---------- tabs ---------- */
+function showTab(tab, fit) {
+  state.tab = tab === 'walks' && WALKS.length ? 'walks' : 'huts';
+  for (const name of ['huts', 'walks']) {
+    const on = state.tab === name;
+    document.getElementById(`tab-${name}`).setAttribute('aria-selected', String(on));
+    document.getElementById(`panel-${name}`).hidden = !on;
+    document.getElementById(`filters-${name}`).hidden = !on;
+  }
+  document.getElementById('compare').hidden = state.tab !== 'huts';
+  document.querySelector('.layout').classList.toggle('wide', state.tab === 'walks');
+  if (map) map.invalidateSize();
+  document.getElementById('sub').textContent = state.tab === 'huts'
+    ? `Хижины, которые можно забронировать, в пределах трёх часов езды. Собрано ${DATA.built}. Время за рулём от дома, примерное.`
+    : `Треки DOC на день. Страницы DOC прочитаны ${DATA.pages_read}. Время за рулём от дома, грубое.`;
+  history.replaceState(null, '', state.tab === 'walks' ? '#walks' : location.pathname + location.search);
+  drawMap();
+  if (state.tab === 'walks') drawWalks();
+  if (fit && map) {
+    const points = state.tab === 'huts' ? PLACES.filter(placePasses).map((p) => p.point)
+      : WALKS.filter(walkPasses).filter((w) => w.lat !== null).map((w) => [w.lat, w.lon]);
+    if (points.length) map.fitBounds(L.latLngBounds(points).pad(0.15), { animate: false });
+  }
+}
+document.getElementById('tab-huts').addEventListener('click', () => showTab('huts', true));
+document.getElementById('tab-walks').addEventListener('click', () => showTab('walks', true));
+if (!WALKS.length) document.getElementById('tab-walks').hidden = true;
+
 function draw() { drawList(); drawMap(); drawCompare(); }
 initMap();
 draw();
+document.getElementById('count-walks').textContent = `· ${WALKS.filter(walkPasses).length} из ${WALKS.length}`;
+showTab(location.hash === '#walks' ? 'walks' : 'huts', location.hash === '#walks');
 </script>
 </body>
 </html>

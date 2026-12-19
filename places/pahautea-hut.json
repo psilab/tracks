@@ -6,18 +6,18 @@
  "area": "Pirongia Forest Park, у вершины Mt Pirongia, Waikato",
  "status": "done-mountain",
  "fit": "edge",
- "verdict": "На Pirongia вы уже были и назвали её «посложнее». Ночёвка в хижине делит гору на два дня. Hihikiwi — самый короткий подход по словам DOC: настилы и ступени без цепей, 550 метров набора, но ехать до него почти три часа. Tirohanga ближе на полчаса езды, зато 660 метров набора и цепи на скалах.",
- "versus": "Это сама мерка «посложнее» (ваша оценка); каким треком вы шли, я не знаю. В цифрах Hihikiwi по набору как Pinnacles (550 м против 500), Tirohanga на треть больше, Mahaukura почти вдвое.",
+ "verdict": "На Pirongia вы были: шли по Tirohanga Track и оценили на 6 из 10, тяжелее и дольше, чем обещает описание. Все четыре трека к хижине DOC относит к ступени 4 (Advanced). На Tirohanga и Mahaukura цепи и лазание по скалам; Hihikiwi идёт по настилам и ступеням без цепей, но ехать до него на 25 минут дольше. Ночёвка в хижине делит гору на два дня.",
+ "versus": "Ваша самая тяжёлая мерка: 6 из 10 по Tirohanga. В цифрах она вдвое короче Crosbies и ниже по набору (6,5 км и 660 м против 13 км и 900 м), а далась тяжелее: дело в тропе. Hihikiwi по описанию DOC мягче. Вывод мой.",
  "drive": {
-  "rough_min": 178,
+  "rough_min": 155,
   "start": "Три открытых начала: Corcoran Road (Tirohanga), Grey Road (Mahaukura), Pirongia West Road (Hihikiwi)."
  },
  "routes": [
   {
    "name": "Hihikiwi Track",
    "from": "Pirongia West Road, около 7 км от съезда с Te Rauamoa Road",
-   "km": null,
-   "time": "не указано; DOC называет его «самым коротким треком к хижине и вершине»",
+   "km": 5.6,
+   "time": "4–6 ч до вершины, хижина в 30 минутах до неё; до смотровой площадки Hihikiwi 3–4 ч (4,8 км), от неё до хижины 800 м по настилу",
    "note": "Сначала круто, потом ровный подъём, местами грязь, настил и ступени до самой хижины. Цепей нет.",
    "path": {
     "start": [
@@ -28,14 +28,18 @@
      "MPIRONGA-TK10"
     ]
    },
-   "hours": null
+   "hours": [
+    3.5,
+    5.5
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/hihikiwi-track/"
   },
   {
    "name": "Tirohanga Track",
    "from": "парковка в конце Corcoran Road",
-   "km": null,
-   "time": "не указано; кольцо Tirohanga + Mahaukura 17 км, 8–11 ч",
-   "note": "Ступени, потом тропа по скале: неровно, цепи на трудных местах, обрывы, бывает очень грязно.",
+   "km": 6.5,
+   "time": "3–5 ч в одну сторону; хижина в 30 минутах за вершиной",
+   "note": "Ступени, потом тропа по скале до Ruapane (723 м), спуск и снова подъём к вершине. Цепи на трудных местах, обрывы, бывает очень грязно.",
    "path": {
     "start": [
      -37.96421,
@@ -46,13 +50,17 @@
      "PIRONGFP-TK07"
     ]
    },
-   "hours": null
+   "hours": [
+    3,
+    5
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/tirohanga-track/"
   },
   {
    "name": "Mahaukura Track",
    "from": "парковка Grey Road",
-   "km": null,
-   "time": "не указано",
+   "km": 9,
+   "time": "4–6 ч в одну сторону",
    "note": "Неровно, крутые спуски, цепи на трудных местах, грязь.",
    "path": {
     "start": [
@@ -64,13 +72,17 @@
      "PIRONGFP-TK07"
     ]
    },
-   "hours": null
+   "hours": [
+    4,
+    6
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/mahaukura-track/"
   },
   {
    "name": "Bell Track",
    "from": "парковка Kaniwhaniwha, Limeworks Loop Road",
    "km": null,
-   "time": "не указано",
+   "time": "6–10 ч",
    "note": "Закрыт с февраля 2026 года. Без цепей, после середины грязно.",
    "path": {
     "start": [
@@ -82,8 +94,12 @@
      "KANIWHAN-TK02"
     ]
    },
-   "hours": null,
-   "closed": true
+   "hours": [
+    6,
+    10
+   ],
+   "closed": true,
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/bell-track/"
   }
  ],
  "side_trips": [
@@ -110,10 +126,9 @@
  ],
  "rules": "Костры запрещены. DOC пишет: нужна хорошая физическая форма.",
  "gaps": [
-  "DOC не указывает на страницах этих треков ступень сложности по новой шкале.",
-  "DOC не даёт времени и длины ни одного трека до хижины целиком: в таблице моя оценка.",
-  "На Pirongia моя оценка времени, скорее всего, занижена: на кольцо Tirohanga + Mahaukura DOC даёт 8–11 часов, по моему правилу вышло бы около семи. Тропы здесь грязные и с корнями.",
-  "Неизвестно, каким треком вы поднимались и ночевали ли в хижине."
+  "На Pirongia моя оценка времени занижена: вы сами шли дольше, чем написано у DOC, а моё правило даёт ещё меньше. Тропы здесь грязные, с корнями и скалами.",
+  "Ночевали ли вы в хижине, не записано.",
+  "Кольцо DOC начинается от Grey Road через Mangakara Nature Walk и Link Track; этот участок не измерен."
  ],
  "sources": [
   {
@@ -137,6 +152,17 @@
    "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/bell-track/"
   }
  ],
- "checked": "2026-12-19",
- "felt": "посложнее (про гору)"
+ "checked": "2026-12-20",
+ "felt": "сложнее и дольше, чем в описании трека",
+ "score": 6,
+ "walked": "Tirohanga Track",
+ "loops": [
+  {
+   "out": "Tirohanga Track",
+   "back": "Mahaukura Track",
+   "walked": false,
+   "owner": "8–11 ч и 17 км на круг от парковки Grey Road: через Mangakara Nature Walk и Link Track на Ruapane, дальше по Tirohanga, обратно по Mahaukura. DOC называет это направление более лёгким",
+   "note": "Мои цифры посчитаны от Corcoran Road: связку Mangakara – Link Track от Grey Road я не мерил. На обоих треках цепи."
+  }
+ ]
 }

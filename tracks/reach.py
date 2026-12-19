@@ -1,8 +1,9 @@
 """Which huts of the base pass the profile: enough road time, a bed, a booking.
 
-`base/doc-bookable.json` is kept by hand. It lists the DOC huts that DOC's own hut search returns
-with its Bookable box ticked, for the regions named in the file, on the date in `checked`. A hut
-of those regions that is missing from it takes no bookings. A hut of any other region is simply
+`base/doc-bookable.json` is kept by hand. It lists the DOC huts whose own pages say "Bookings
+required" (see `doc.py`), under the page's title and the id of DOC's huts dataset, for the
+regions named in the file, on the date in `checked`; a test holds it to the pages. A hut of
+those regions that is missing from it takes no bookings. A hut of any other region is simply
 unchecked, so widen `regions` before trusting the list further afield. `boat` marks a hut the
 router puts on a road though it stands on an island.
 """

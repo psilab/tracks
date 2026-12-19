@@ -14,9 +14,9 @@ What a row is worth:
   a ridge with a 700 m climb, not for telling 450 m from 500 m.
 - `start_m`, `end_m`, `top_m` are heights at the start, at the hut and at the highest point.
 - `profile_m` is the height every `PROFILE_STEP_M` along the line, for drawing.
-- `drive_min` and `drive_km` are to the road point nearest the start; `park_km` is how far that
-  point is from the start. Above `KNOWN_ROAD_KM` the router did not know the last road, and
-  `drive_min` then includes a guess for it at `LAST_ROAD_KMH` in a straight line.
+- `drive_min` and `drive_km` are the mended drive to the start (`base.drive_to()` says what is
+  mended and against what it was checked); `park_km` is how far the router's last road point
+  is from the start, and a stretch it does not know is guessed and included.
 - `walk_h` is a guess at the walking time one way: `WALK_KMH` along the line plus an hour for
   every `CLIMB_M_PER_H` of climb. On the seven routes where DOC states a time it lands within a
   quarter of it, in both directions. It is there so that routes DOC gives no time for can be
@@ -26,6 +26,7 @@ What a row is worth:
 """
 
 import heapq
+import json
 import time
 import urllib.parse
 
@@ -46,8 +47,7 @@ HEIGHTS_BATCH = 100  # the public service takes 100 points a call, a call a seco
 HEIGHTS_PAUSE_S = 1.2  # and 1000 calls a day
 WALK_KMH = 4.0
 CLIMB_M_PER_H = 350.0
-KNOWN_ROAD_KM = 0.3
-LAST_ROAD_KMH = 25.0  # straight-line speed over a road the router does not know
+ROUTER_PAUSE_S = 1.5
 
 
 def metres(a, b):
@@ -218,42 +218,55 @@ def fetch_heights(points):
     return known
 
 
-def last_road_min(park_km):
-    """Minutes to add for the stretch between the router's last road point and the start."""
-    return 0 if park_km <= KNOWN_ROAD_KM else park_km / LAST_ROAD_KMH * 60
-
-
 def drive(origin, rows):
-    """Add `drive_min`, `drive_km` and `park_km` to each row, from its `start`. One call."""
-    points = ";".join([f"{origin['lon']},{origin['lat']}"] + [f"{r['start'][1]},{r['start'][0]}" for r in rows])
-    table = base.get_json(f"{base.ROUTER_URL}{points}?sources=0&annotations=duration,distance")
-    if table.get("code") != "Ok":
-        raise RuntimeError(f"router: {table.get('code')} {table.get('message', '')}")
-    answers = zip(rows, table["durations"][0][1:], table["distances"][0][1:], table["destinations"][1:])
-    for row, seconds, far, snapped in answers:
-        row["park_km"] = round(snapped["distance"] / 1000, 1)
-        row["drive_min"] = None if seconds is None else round(seconds / 60 + last_road_min(row["park_km"]))
-        row["drive_km"] = None if far is None else round(far / 1000 + row["park_km"])
+    """Add `drive_min`, `drive_km` and `park_km` to each row: a call for every different start."""
+    seen = {}
+    for row in rows:
+        start = tuple(row["start"])
+        if start not in seen:
+            if seen:
+                time.sleep(ROUTER_PAUSE_S)
+            seen[start] = base.drive_to(origin, start)
+        row.update(seen[start])
 
 
-def build(cards, huts, who, today):
-    """The whole routes document: every card route that has a `path`."""
+def recipe(slug, route):
+    """What a measured line depends on. A row whose recipe is unchanged is not measured again."""
+    return [slug, route["name"], route["path"]["start"], route["path"]["segments"], route["path"].get("end")]
+
+
+def build(cards, huts, who, today, known=None):
+    """The whole routes document: every card route that has a `path`.
+
+    A route ends at the card's hut, or at `path.end` ([lat, lon]) when the card is not about a
+    DOC hut. `known` is the previous document: lines and heights of unchanged routes are taken
+    from it, and only the driving is asked for again.
+    """
     spots = {h["id"]: (h["lat"], h["lon"]) for h in huts}
+    old = {json.dumps(row.get("recipe")): row for row in (known or {}).get("routes", [])}
     wanted = [(card, route) for card in cards for route in card["routes"] if route.get("path")]
-    pieces = fetch_pieces({i for _, route in wanted for i in route["path"]["segments"]})
-    lines = []
-    for card, route in wanted:
+    fresh = [(card, route) for card, route in wanted if json.dumps(recipe(card["slug"], route)) not in old]
+    pieces = fetch_pieces({i for _, route in fresh for i in route["path"]["segments"]}) if fresh else {}
+    lines = {}
+    for card, route in fresh:
         chosen = [line for i in route["path"]["segments"] for line in pieces[i]]
+        end = tuple(route["path"]["end"]) if route["path"].get("end") else spots[card["doc_id"]]
         try:
-            lines.append(shortest(chosen, tuple(route["path"]["start"]), spots[card["doc_id"]]))
+            lines[(card["slug"], route["name"])] = shortest(chosen, tuple(route["path"]["start"]), end)
         except ValueError as problem:
             raise ValueError(f"{card['slug']}, {route['name']}: {problem}") from None
-    heights = fetch_heights([(round(lat, 5), round(lon, 5)) for line in lines for lat, lon in line])
+    heights = fetch_heights([(round(lat, 5), round(lon, 5)) for line in lines.values() for lat, lon in line]) if lines else {}
     rows = []
-    for (card, route), line in zip(wanted, lines):
-        along = [heights[(round(lat, 5), round(lon, 5))] for lat, lon in line]
-        rows.append({"place": card["slug"], "name": route["name"], "start": route["path"]["start"],
-                     **measure(line, along), "line": thin(line)})
+    for card, route in wanted:
+        made = recipe(card["slug"], route)
+        line = lines.get((card["slug"], route["name"]))
+        if line is None:
+            row = {k: v for k, v in old[json.dumps(made)].items() if k not in ("drive_min", "drive_km", "park_km")}
+        else:
+            along = [heights[(round(lat, 5), round(lon, 5))] for lat, lon in line]
+            row = {"place": card["slug"], "name": route["name"], "start": route["path"]["start"],
+                   **measure(line, along), "line": thin(line), "recipe": made}
+        rows.append(row)
     drive(who["origin"], rows)
     return {
         "built": today,

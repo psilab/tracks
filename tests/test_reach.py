@@ -39,6 +39,14 @@ class Files(unittest.TestCase):
         missing = [entry["name"] for entry in listed if entry["id"] not in base_ids]
         self.assertEqual(missing, [])
 
+    def test_the_bookable_list_agrees_with_docs_hut_pages(self):
+        listed = json.loads((ROOT / "base" / "doc-bookable.json").read_text())
+        regions = {name.lower().replace(" ", "-") for name in listed["regions"]}
+        pages = json.loads((ROOT / "base" / "doc-pages.json").read_text())["rows"]
+        on_pages = {row["title"] for row in pages if row["kind"] == "hut" and row["region"] in regions
+                    and row["booking"] == "Bookings required"}
+        self.assertEqual({entry["name"] for entry in listed["huts"]}, on_pages)
+
 
 if __name__ == "__main__":
     unittest.main()

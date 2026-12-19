@@ -6,10 +6,10 @@
  "area": "Kaimai Mamaku Conservation Park, со стороны Katikati",
  "status": "want",
  "fit": "yes",
- "verdict": "Три часа и 550 метров набора на хребет Kaimai к небольшой хижине: в цифрах почти точь-в-точь Pinnacles, только тропа менее обустроена и на ней есть переход через реку. Подход открыт; на первом участке, Wharawhara Tramway Track, оползень, и DOC просит не ходить туда в плохую погоду.",
- "versus": "По времени и набору как Pinnacles (3 часа, 550 м против 500). Тропа менее обустроена. Оценка моя.",
+ "verdict": "Три часа и 550 метров набора на хребет Kaimai к небольшой хижине: в цифрах почти точь-в-точь Pinnacles, но DOC ставит ступень 4 (Advanced) против третьей: тропа менее обустроена, на ней есть переход через реку. Подход открыт; на первом участке, Wharawhara Tramway Track, оползень, и DOC просит не ходить туда в плохую погоду.",
+ "versus": "По времени и набору как Pinnacles (3 часа, 550 м против 500), по ступени DOC как Karaka и Tirohanga, которые вы прошли на 4 и на 6 из 10. Оценка моя.",
  "drive": {
-  "rough_min": 170,
+  "rough_min": 148,
   "start": "Парковка в конце Wharawhara Road, около 12 км к югу от Katikati, съезд с SH2."
  },
  "routes": [
@@ -17,7 +17,7 @@
    "name": "Te Rereatukahia Hut Track",
    "from": "парковка в конце Wharawhara Road",
    "km": 8.5,
-   "time": "около 3 ч в одну сторону",
+   "time": "около 3 ч до хижины (8,5 км); в сводке страницы на весь трек 3–6 ч и 9,5–15 км",
    "note": "Первые 15 минут по Wharawhara Tramway Track с переходом через Wharawhara Stream, потом ровный подъём. Есть переход через реку (про мост не сказано). DOC советует топокарту.",
    "path": {
     "start": [
@@ -32,7 +32,8 @@
    "hours": [
     3,
     3
-   ]
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/te-rereatukahia-hut-track/"
   }
  ],
  "side_trips": [
@@ -60,7 +61,6 @@
  ],
  "rules": "Костры в парке без разрешения запрещены.",
  "gaps": [
-  "DOC не указывает на страницах этих треков ступень сложности по новой шкале.",
   "DOC пишет 8,5 км в одну сторону, а линия трека в его же наборе данных — 5,1 км. Линии упрощены, но не настолько; расхождение не объяснено.",
   "Дату предупреждения о закрытиях я не увидел.",
   "Страница волонтёров с описанием хижины не открылась (отказ сервера): про воду, туалет и матрасы неизвестно."
@@ -75,5 +75,5 @@
    "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/te-rereatukahia-hut-track/"
   }
  ],
- "checked": "2026-12-19"
+ "checked": "2026-12-20"
 }

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19",
+ "built": "2026-12-20",
  "origin": "home area",
  "sources": {
   "huts": "DOC Huts, Department of Conservation, CC BY 4.0",
@@ -16,7 +16,7 @@
    "lat": -36.80055,
    "lon": 174.84247,
    "straight_km": 13,
-   "drive_min": 21,
+   "drive_min": 18,
    "drive_km": 18,
    "road_km": 3.8,
    "ferry": false
@@ -31,7 +31,7 @@
    "lat": -36.80055,
    "lon": 174.84247,
    "straight_km": 13,
-   "drive_min": 21,
+   "drive_min": 18,
    "drive_km": 18,
    "road_km": 3.8,
    "ferry": false
@@ -46,7 +46,7 @@
    "lat": -37.3548,
    "lon": 175.1838,
    "straight_km": 81,
-   "drive_min": 77,
+   "drive_min": 67,
    "drive_km": 96,
    "road_km": 0.4,
    "ferry": false
@@ -61,7 +61,7 @@
    "lat": -37.33472,
    "lon": 175.11952,
    "straight_km": 76,
-   "drive_min": 86,
+   "drive_min": 74,
    "drive_km": 92,
    "road_km": 1.1,
    "ferry": false
@@ -76,7 +76,7 @@
    "lat": -37.33765,
    "lon": 175.13626,
    "straight_km": 77,
-   "drive_min": 86,
+   "drive_min": 74,
    "drive_km": 92,
    "road_km": 2.0,
    "ferry": false
@@ -97,7 +97,7 @@
    "lat": -35.85045,
    "lon": 174.11047,
    "straight_km": 112,
-   "drive_min": 136,
+   "drive_min": 119,
    "drive_km": 153,
    "road_km": 1.3,
    "ferry": false
@@ -120,29 +120,9 @@
    "lat": -37.04202,
    "lon": 175.71266,
    "straight_km": 93,
-   "drive_min": 145,
+   "drive_min": 126,
    "drive_km": 161,
    "road_km": 4.2,
-   "ferry": false
-  },
-  {
-   "id": "KAIMAMBC-HS01-HT01",
-   "name": "Daly Clearing Hut",
-   "category": "Standard Hut",
-   "open": true,
-   "bunks": 16,
-   "facilities": [
-    "Mattresses",
-    "Toilets - non-flush",
-    "Water from tap - not treated",
-    "Water boil before use"
-   ],
-   "lat": -37.48461,
-   "lon": 175.76293,
-   "straight_km": 124,
-   "drive_min": 150,
-   "drive_km": 161,
-   "road_km": 1.5,
    "ferry": false
   },
   {
@@ -161,9 +141,29 @@
    "lat": -37.04602,
    "lon": 175.60197,
    "straight_km": 84,
-   "drive_min": 151,
+   "drive_min": 131,
    "drive_km": 146,
    "road_km": 6.1,
+   "ferry": false
+  },
+  {
+   "id": "KAIMAMBC-HS01-HT01",
+   "name": "Daly Clearing Hut",
+   "category": "Standard Hut",
+   "open": true,
+   "bunks": 16,
+   "facilities": [
+    "Mattresses",
+    "Toilets - non-flush",
+    "Water from tap - not treated",
+    "Water boil before use"
+   ],
+   "lat": -37.48461,
+   "lon": 175.76293,
+   "straight_km": 124,
+   "drive_min": 131,
+   "drive_km": 161,
+   "road_km": 1.5,
    "ferry": false
   },
   {
@@ -182,7 +182,7 @@
    "lat": -35.8573,
    "lon": 174.56622,
    "straight_km": 97,
-   "drive_min": 160,
+   "drive_min": 139,
    "drive_km": 177,
    "road_km": 1.4,
    "ferry": false
@@ -202,24 +202,9 @@
    "lat": -37.58605,
    "lon": 175.83068,
    "straight_km": 136,
-   "drive_min": 170,
+   "drive_min": 148,
    "drive_km": 192,
    "road_km": 3.0,
-   "ferry": false
-  },
-  {
-   "id": "MPIRONGA-HS02-HT02",
-   "name": "Pahautea Hut 20 Bunk",
-   "category": "Standard Hut",
-   "open": true,
-   "bunks": 20,
-   "facilities": [],
-   "lat": -37.99338,
-   "lon": 175.09188,
-   "straight_km": 145,
-   "drive_min": 178,
-   "drive_km": 199,
-   "road_km": 3.9,
    "ferry": false
   },
   {
@@ -237,9 +222,24 @@
    "lat": -37.7881,
    "lon": 175.89567,
    "straight_km": 157,
-   "drive_min": 178,
+   "drive_min": 154,
    "drive_km": 199,
    "road_km": 1.2,
+   "ferry": false
+  },
+  {
+   "id": "MPIRONGA-HS02-HT02",
+   "name": "Pahautea Hut 20 Bunk",
+   "category": "Standard Hut",
+   "open": true,
+   "bunks": 20,
+   "facilities": [],
+   "lat": -37.99338,
+   "lon": 175.09188,
+   "straight_km": 145,
+   "drive_min": 155,
+   "drive_km": 199,
+   "road_km": 3.9,
    "ferry": false
   },
   {
@@ -258,7 +258,7 @@
    "lat": -37.52622,
    "lon": 175.80619,
    "straight_km": 130,
-   "drive_min": 179,
+   "drive_min": 156,
    "drive_km": 187,
    "road_km": 4.9,
    "ferry": false
@@ -279,7 +279,7 @@
    "lat": -37.62203,
    "lon": 175.84076,
    "straight_km": 140,
-   "drive_min": 181,
+   "drive_min": 158,
    "drive_km": 181,
    "road_km": 1.9,
    "ferry": false
@@ -298,7 +298,7 @@
    "lat": -37.81754,
    "lon": 175.92836,
    "straight_km": 161,
-   "drive_min": 183,
+   "drive_min": 159,
    "drive_km": 204,
    "road_km": 1.5,
    "ferry": false
@@ -318,7 +318,7 @@
    "lat": -37.66505,
    "lon": 175.86121,
    "straight_km": 144,
-   "drive_min": 198,
+   "drive_min": 172,
    "drive_km": 184,
    "road_km": 1.8,
    "ferry": false
@@ -339,7 +339,7 @@
    "lat": -35.17265,
    "lon": 174.33097,
    "straight_km": 176,
-   "drive_min": 212,
+   "drive_min": 184,
    "drive_km": 220,
    "road_km": 8.5,
    "ferry": false
@@ -362,7 +362,7 @@
    "lat": -35.21125,
    "lon": 173.79398,
    "straight_km": 188,
-   "drive_min": 217,
+   "drive_min": 189,
    "drive_km": 243,
    "road_km": 0.0,
    "ferry": false
@@ -381,7 +381,7 @@
    "lat": -35.51206,
    "lon": 173.47281,
    "straight_km": 176,
-   "drive_min": 219,
+   "drive_min": 190,
    "drive_km": 255,
    "road_km": 1.8,
    "ferry": false
@@ -400,7 +400,7 @@
    "lat": -37.77736,
    "lon": 175.91568,
    "straight_km": 157,
-   "drive_min": 220,
+   "drive_min": 192,
    "drive_km": 217,
    "road_km": 2.5,
    "ferry": false
@@ -421,7 +421,7 @@
    "lat": -38.69503,
    "lon": 175.60089,
    "straight_km": 232,
-   "drive_min": 232,
+   "drive_min": 202,
    "drive_km": 293,
    "road_km": 5.1,
    "ferry": false
@@ -441,7 +441,7 @@
    "lat": -35.00701,
    "lon": 173.93732,
    "straight_km": 204,
-   "drive_min": 236,
+   "drive_min": 205,
    "drive_km": 260,
    "road_km": 3.0,
    "ferry": false
@@ -461,7 +461,7 @@
    "lat": -38.37657,
    "lon": 175.45132,
    "straight_km": 195,
-   "drive_min": 240,
+   "drive_min": 209,
    "drive_km": 240,
    "road_km": 0.0,
    "ferry": false
@@ -481,7 +481,7 @@
    "lat": -35.0123,
    "lon": 173.73092,
    "straight_km": 210,
-   "drive_min": 259,
+   "drive_min": 226,
    "drive_km": 285,
    "road_km": 2.4,
    "ferry": false
@@ -502,7 +502,7 @@
    "lat": -38.43139,
    "lon": 174.77751,
    "straight_km": 191,
-   "drive_min": 264,
+   "drive_min": 229,
    "drive_km": 278,
    "road_km": 4.8,
    "ferry": false
@@ -522,24 +522,9 @@
    "lat": -38.36257,
    "lon": 176.87884,
    "straight_km": 262,
-   "drive_min": 273,
+   "drive_min": 238,
    "drive_km": 327,
    "road_km": 4.2,
-   "ferry": false
-  },
-  {
-   "id": "NTARANBC-HS01-HT01",
-   "name": "Rerekapa Hut",
-   "category": "Basic/Bivvy Hut",
-   "open": true,
-   "bunks": 16,
-   "facilities": [],
-   "lat": -38.93431,
-   "lon": 174.72104,
-   "straight_km": 247,
-   "drive_min": 277,
-   "drive_km": 335,
-   "road_km": 2.6,
    "ferry": false
   },
   {
@@ -560,9 +545,24 @@
    "lat": -39.15868,
    "lon": 175.6892,
    "straight_km": 284,
-   "drive_min": 277,
+   "drive_min": 240,
    "drive_km": 363,
    "road_km": 6.4,
+   "ferry": false
+  },
+  {
+   "id": "NTARANBC-HS01-HT01",
+   "name": "Rerekapa Hut",
+   "category": "Basic/Bivvy Hut",
+   "open": true,
+   "bunks": 16,
+   "facilities": [],
+   "lat": -38.93431,
+   "lon": 174.72104,
+   "straight_km": 247,
+   "drive_min": 241,
+   "drive_km": 335,
+   "road_km": 2.6,
    "ferry": false
   },
   {
@@ -581,7 +581,7 @@
    "lat": -39.05795,
    "lon": 176.11168,
    "straight_km": 287,
-   "drive_min": 281,
+   "drive_min": 244,
    "drive_km": 343,
    "road_km": 8.1,
    "ferry": false
@@ -604,7 +604,7 @@
    "lat": -39.20949,
    "lon": 175.67988,
    "straight_km": 289,
-   "drive_min": 281,
+   "drive_min": 244,
    "drive_km": 369,
    "road_km": 4.8,
    "ferry": false
@@ -624,7 +624,7 @@
    "lat": -38.52638,
    "lon": 176.78851,
    "straight_km": 270,
-   "drive_min": 282,
+   "drive_min": 246,
    "drive_km": 328,
    "road_km": 0.7,
    "ferry": false
@@ -645,30 +645,9 @@
    "lat": -38.58316,
    "lon": 175.62878,
    "straight_km": 222,
-   "drive_min": 284,
+   "drive_min": 247,
    "drive_km": 288,
    "road_km": 1.8,
-   "ferry": false
-  },
-  {
-   "id": "WHIRNKBC-HS07-HT07",
-   "name": "Skips Hut (Whangatawhia)",
-   "category": "Standard Hut",
-   "open": true,
-   "bunks": 9,
-   "facilities": [
-    "Heating",
-    "Mattresses",
-    "Toilets - non-flush",
-    "Water from tap - not treated",
-    "Water boil before use"
-   ],
-   "lat": -38.72058,
-   "lon": 176.80021,
-   "straight_km": 287,
-   "drive_min": 287,
-   "drive_km": 343,
-   "road_km": 5.0,
    "ferry": false
   },
   {
@@ -687,9 +666,30 @@
    "lat": -39.23758,
    "lon": 175.51787,
    "straight_km": 288,
-   "drive_min": 287,
+   "drive_min": 249,
    "drive_km": 362,
    "road_km": 2.2,
+   "ferry": false
+  },
+  {
+   "id": "WHIRNKBC-HS07-HT07",
+   "name": "Skips Hut (Whangatawhia)",
+   "category": "Standard Hut",
+   "open": true,
+   "bunks": 9,
+   "facilities": [
+    "Heating",
+    "Mattresses",
+    "Toilets - non-flush",
+    "Water from tap - not treated",
+    "Water boil before use"
+   ],
+   "lat": -38.72058,
+   "lon": 176.80021,
+   "straight_km": 287,
+   "drive_min": 250,
+   "drive_km": 343,
+   "road_km": 5.0,
    "ferry": false
   },
   {
@@ -708,7 +708,7 @@
    "lat": -38.7528,
    "lon": 176.78932,
    "straight_km": 289,
-   "drive_min": 287,
+   "drive_min": 250,
    "drive_km": 343,
    "road_km": 8.7,
    "ferry": false
@@ -731,7 +731,7 @@
    "lat": -39.14467,
    "lon": 175.59669,
    "straight_km": 280,
-   "drive_min": 290,
+   "drive_min": 252,
    "drive_km": 375,
    "road_km": 1.3,
    "ferry": false
@@ -752,7 +752,7 @@
    "lat": -38.74938,
    "lon": 175.518,
    "straight_km": 236,
-   "drive_min": 293,
+   "drive_min": 255,
    "drive_km": 304,
    "road_km": 3.6,
    "ferry": false
@@ -773,7 +773,7 @@
    "lat": -39.12394,
    "lon": 175.95829,
    "straight_km": 288,
-   "drive_min": 310,
+   "drive_min": 270,
    "drive_km": 359,
    "road_km": 8.6,
    "ferry": false
@@ -794,7 +794,7 @@
    "lat": -39.33277,
    "lon": 175.52217,
    "straight_km": 299,
-   "drive_min": 310,
+   "drive_min": 270,
    "drive_km": 391,
    "road_km": 2.1,
    "ferry": false
@@ -815,7 +815,7 @@
    "lat": -38.73125,
    "lon": 176.87381,
    "straight_km": 292,
-   "drive_min": 314,
+   "drive_min": 273,
    "drive_km": 355,
    "road_km": 4.6,
    "ferry": false
@@ -837,7 +837,7 @@
    "lat": -39.29733,
    "lon": 175.50203,
    "straight_km": 294,
-   "drive_min": 314,
+   "drive_min": 273,
    "drive_km": 394,
    "road_km": 1.9,
    "ferry": false
@@ -858,7 +858,7 @@
    "lat": -39.3318,
    "lon": 175.52491,
    "straight_km": 299,
-   "drive_min": 314,
+   "drive_min": 273,
    "drive_km": 394,
    "road_km": 2.2,
    "ferry": false
@@ -879,7 +879,7 @@
    "lat": -38.74787,
    "lon": 176.72363,
    "straight_km": 285,
-   "drive_min": 318,
+   "drive_min": 277,
    "drive_km": 345,
    "road_km": 6.0,
    "ferry": false
@@ -894,7 +894,7 @@
    "lat": -39.23517,
    "lon": 174.03744,
    "straight_km": 287,
-   "drive_min": 319,
+   "drive_min": 277,
    "drive_km": 397,
    "road_km": 3.6,
    "ferry": false
@@ -915,7 +915,7 @@
    "lat": -39.01668,
    "lon": 175.44765,
    "straight_km": 263,
-   "drive_min": 321,
+   "drive_min": 279,
    "drive_km": 328,
    "road_km": 2.8,
    "ferry": false
@@ -937,7 +937,7 @@
    "lat": -39.26541,
    "lon": 174.04593,
    "straight_km": 290,
-   "drive_min": 321,
+   "drive_min": 279,
    "drive_km": 402,
    "road_km": 4.2,
    "ferry": false
@@ -958,7 +958,7 @@
    "lat": -39.28163,
    "lon": 174.09905,
    "straight_km": 291,
-   "drive_min": 323,
+   "drive_min": 281,
    "drive_km": 403,
    "road_km": 1.2,
    "ferry": false
@@ -978,7 +978,7 @@
    "lat": -38.89417,
    "lon": 176.5955,
    "straight_km": 291,
-   "drive_min": 329,
+   "drive_min": 286,
    "drive_km": 363,
    "road_km": 5.0,
    "ferry": false
@@ -997,7 +997,7 @@
    "lat": -38.27175,
    "lon": 177.43525,
    "straight_km": 293,
-   "drive_min": 329,
+   "drive_min": 286,
    "drive_km": 420,
    "road_km": 4.6,
    "ferry": false
@@ -1018,7 +1018,7 @@
    "lat": -38.75563,
    "lon": 176.6891,
    "straight_km": 284,
-   "drive_min": 330,
+   "drive_min": 287,
    "drive_km": 347,
    "road_km": 5.7,
    "ferry": false
@@ -1039,7 +1039,7 @@
    "lat": -38.77076,
    "lon": 176.65303,
    "straight_km": 283,
-   "drive_min": 334,
+   "drive_min": 290,
    "drive_km": 361,
    "road_km": 4.4,
    "ferry": false
@@ -1057,7 +1057,7 @@
    "lat": -38.16773,
    "lon": 177.40299,
    "straight_km": 285,
-   "drive_min": 334,
+   "drive_min": 290,
    "drive_km": 390,
    "road_km": 4.2,
    "ferry": false
@@ -1077,29 +1077,9 @@
    "lat": -39.30845,
    "lon": 174.06633,
    "straight_km": 294,
-   "drive_min": 336,
+   "drive_min": 292,
    "drive_km": 422,
    "road_km": 2.8,
-   "ferry": false
-  },
-  {
-   "id": "EGMONTBC-HS07-HT07",
-   "name": "Kahui Hut",
-   "category": "Standard Hut",
-   "open": true,
-   "bunks": 6,
-   "facilities": [
-    "Mattresses",
-    "Toilets - non-flush",
-    "Water from tap - not treated",
-    "Water boil before use"
-   ],
-   "lat": -39.29424,
-   "lon": 174.01457,
-   "straight_km": 294,
-   "drive_min": 341,
-   "drive_km": 424,
-   "road_km": 5.5,
    "ferry": false
   },
   {
@@ -1118,9 +1098,29 @@
    "lat": -39.30011,
    "lon": 175.62378,
    "straight_km": 297,
-   "drive_min": 341,
+   "drive_min": 296,
    "drive_km": 392,
    "road_km": 2.6,
+   "ferry": false
+  },
+  {
+   "id": "EGMONTBC-HS07-HT07",
+   "name": "Kahui Hut",
+   "category": "Standard Hut",
+   "open": true,
+   "bunks": 6,
+   "facilities": [
+    "Mattresses",
+    "Toilets - non-flush",
+    "Water from tap - not treated",
+    "Water boil before use"
+   ],
+   "lat": -39.29424,
+   "lon": 174.01457,
+   "straight_km": 294,
+   "drive_min": 297,
+   "drive_km": 424,
+   "road_km": 5.5,
    "ferry": false
   },
   {
@@ -1138,7 +1138,7 @@
    "lat": -39.28247,
    "lon": 175.58865,
    "straight_km": 295,
-   "drive_min": 342,
+   "drive_min": 297,
    "drive_km": 392,
    "road_km": 2.0,
    "ferry": false
@@ -1159,7 +1159,7 @@
    "lat": -39.31874,
    "lon": 174.1104,
    "straight_km": 295,
-   "drive_min": 346,
+   "drive_min": 301,
    "drive_km": 428,
    "road_km": 0.7,
    "ferry": false
@@ -1180,7 +1180,7 @@
    "lat": -39.28521,
    "lon": 174.77771,
    "straight_km": 286,
-   "drive_min": 348,
+   "drive_min": 302,
    "drive_km": 426,
    "road_km": 1.7,
    "ferry": false
@@ -1201,7 +1201,7 @@
    "lat": -38.39245,
    "lon": 177.14882,
    "straight_km": 282,
-   "drive_min": 349,
+   "drive_min": 304,
    "drive_km": 386,
    "road_km": 2.8,
    "ferry": false
@@ -1224,7 +1224,7 @@
    "lat": -39.2334,
    "lon": 174.91347,
    "straight_km": 280,
-   "drive_min": 351,
+   "drive_min": 305,
    "drive_km": 391,
    "road_km": 7.4,
    "ferry": false
@@ -1245,9 +1245,30 @@
    "lat": -38.81251,
    "lon": 176.67296,
    "straight_km": 288,
-   "drive_min": 353,
+   "drive_min": 307,
    "drive_km": 367,
    "road_km": 3.2,
+   "ferry": false
+  },
+  {
+   "id": "MOTUCYTR-HS01-HT01",
+   "name": "Pakihi Hut",
+   "category": "Standard Hut",
+   "open": true,
+   "bunks": 6,
+   "facilities": [
+    "Heating",
+    "Mattresses",
+    "Toilets - non-flush",
+    "Water from tap - not treated",
+    "Water boil before use"
+   ],
+   "lat": -38.16978,
+   "lon": 177.4671,
+   "straight_km": 289,
+   "drive_min": 308,
+   "drive_km": 419,
+   "road_km": 3.5,
    "ferry": false
   },
   {
@@ -1266,7 +1287,7 @@
    "lat": -38.42065,
    "lon": 177.10834,
    "straight_km": 281,
-   "drive_min": 355,
+   "drive_min": 309,
    "drive_km": 387,
    "road_km": 2.9,
    "ferry": false
@@ -1287,7 +1308,7 @@
    "lat": -38.45956,
    "lon": 177.1,
    "straight_km": 284,
-   "drive_min": 355,
+   "drive_min": 309,
    "drive_km": 387,
    "road_km": 7.2,
    "ferry": false
@@ -1308,30 +1329,9 @@
    "lat": -38.46761,
    "lon": 177.13519,
    "straight_km": 287,
-   "drive_min": 355,
+   "drive_min": 309,
    "drive_km": 387,
    "road_km": 8.2,
-   "ferry": false
-  },
-  {
-   "id": "MOTUCYTR-HS01-HT01",
-   "name": "Pakihi Hut",
-   "category": "Standard Hut",
-   "open": true,
-   "bunks": 6,
-   "facilities": [
-    "Heating",
-    "Mattresses",
-    "Toilets - non-flush",
-    "Water from tap - not treated",
-    "Water boil before use"
-   ],
-   "lat": -38.16978,
-   "lon": 177.4671,
-   "straight_km": 289,
-   "drive_min": 355,
-   "drive_km": 419,
-   "road_km": 3.5,
    "ferry": false
   },
   {
@@ -1350,7 +1350,7 @@
    "lat": -38.33389,
    "lon": 177.32755,
    "straight_km": 290,
-   "drive_min": 357,
+   "drive_min": 310,
    "drive_km": 422,
    "road_km": 0.9,
    "ferry": false
@@ -1371,7 +1371,7 @@
    "lat": -38.43377,
    "lon": 177.26257,
    "straight_km": 293,
-   "drive_min": 358,
+   "drive_min": 311,
    "drive_km": 456,
    "road_km": 5.9,
    "ferry": false
@@ -1392,7 +1392,7 @@
    "lat": -38.35544,
    "lon": 177.2904,
    "straight_km": 289,
-   "drive_min": 360,
+   "drive_min": 313,
    "drive_km": 423,
    "road_km": 3.1,
    "ferry": false
@@ -1413,7 +1413,7 @@
    "lat": -39.07546,
    "lon": 176.26476,
    "straight_km": 294,
-   "drive_min": 363,
+   "drive_min": 316,
    "drive_km": 349,
    "road_km": 0.9,
    "ferry": false
@@ -1434,7 +1434,7 @@
    "lat": -39.15536,
    "lon": 176.16857,
    "straight_km": 298,
-   "drive_min": 363,
+   "drive_min": 316,
    "drive_km": 349,
    "road_km": 12.9,
    "ferry": false
@@ -1455,7 +1455,7 @@
    "lat": -39.3252,
    "lon": 174.0037,
    "straight_km": 297,
-   "drive_min": 365,
+   "drive_min": 318,
    "drive_km": 433,
    "road_km": 3.6,
    "ferry": false
@@ -1476,7 +1476,7 @@
    "lat": -38.83975,
    "lon": 176.72006,
    "straight_km": 293,
-   "drive_min": 370,
+   "drive_min": 322,
    "drive_km": 370,
    "road_km": 6.1,
    "ferry": false
@@ -1497,7 +1497,7 @@
    "lat": -38.47821,
    "lon": 177.24873,
    "straight_km": 295,
-   "drive_min": 371,
+   "drive_min": 322,
    "drive_km": 457,
    "road_km": 8.9,
    "ferry": false
@@ -1518,7 +1518,7 @@
    "lat": -38.4797,
    "lon": 177.27684,
    "straight_km": 297,
-   "drive_min": 371,
+   "drive_min": 322,
    "drive_km": 457,
    "road_km": 6.7,
    "ferry": false
@@ -1539,7 +1539,7 @@
    "lat": -38.52782,
    "lon": 177.16723,
    "straight_km": 293,
-   "drive_min": 381,
+   "drive_min": 331,
    "drive_km": 392,
    "road_km": 5.9,
    "ferry": false
@@ -1560,7 +1560,7 @@
    "lat": -38.52125,
    "lon": 177.20414,
    "straight_km": 295,
-   "drive_min": 381,
+   "drive_min": 331,
    "drive_km": 392,
    "road_km": 9.2,
    "ferry": false
@@ -1581,7 +1581,7 @@
    "lat": -38.39769,
    "lon": 177.28663,
    "straight_km": 292,
-   "drive_min": 385,
+   "drive_min": 335,
    "drive_km": 460,
    "road_km": 3.3,
    "ferry": false
@@ -1602,7 +1602,7 @@
    "lat": -39.36933,
    "lon": 174.78975,
    "straight_km": 295,
-   "drive_min": 385,
+   "drive_min": 335,
    "drive_km": 430,
    "road_km": 8.3,
    "ferry": false
@@ -1625,7 +1625,7 @@
    "lat": -39.33739,
    "lon": 174.99312,
    "straight_km": 292,
-   "drive_min": 390,
+   "drive_min": 339,
    "drive_km": 413,
    "road_km": 8.1,
    "ferry": false
@@ -1646,7 +1646,7 @@
    "lat": -39.34955,
    "lon": 174.97656,
    "straight_km": 293,
-   "drive_min": 390,
+   "drive_min": 339,
    "drive_km": 413,
    "road_km": 9.6,
    "ferry": false
@@ -1667,7 +1667,7 @@
    "lat": -38.0132,
    "lon": 177.67809,
    "straight_km": 296,
-   "drive_min": 450,
+   "drive_min": 392,
    "drive_km": 420,
    "road_km": 5.4,
    "ferry": false
@@ -1688,7 +1688,7 @@
    "lat": -39.37088,
    "lon": 174.9084,
    "straight_km": 295,
-   "drive_min": 480,
+   "drive_min": 417,
    "drive_km": 536,
    "road_km": 13.2,
    "ferry": false
@@ -1709,7 +1709,7 @@
    "lat": -38.76809,
    "lon": 176.84707,
    "straight_km": 293,
-   "drive_min": 525,
+   "drive_min": 456,
    "drive_km": 520,
    "road_km": 6.9,
    "ferry": false
@@ -1730,7 +1730,7 @@
    "lat": -38.81028,
    "lon": 176.85609,
    "straight_km": 298,
-   "drive_min": 525,
+   "drive_min": 456,
    "drive_km": 520,
    "road_km": 2.2,
    "ferry": false
@@ -1751,7 +1751,7 @@
    "lat": -38.80659,
    "lon": 176.77278,
    "straight_km": 293,
-   "drive_min": 528,
+   "drive_min": 459,
    "drive_km": 521,
    "road_km": 7.3,
    "ferry": false
@@ -1769,7 +1769,7 @@
    "lat": -38.86689,
    "lon": 176.76646,
    "straight_km": 298,
-   "drive_min": 545,
+   "drive_min": 474,
    "drive_km": 524,
    "road_km": 6.2,
    "ferry": false
@@ -1791,7 +1791,7 @@
    "lat": -36.19332,
    "lon": 175.41295,
    "straight_km": 83,
-   "drive_min": 2504,
+   "drive_min": 2177,
    "drive_km": 134,
    "road_km": 2.4,
    "ferry": true
@@ -1814,7 +1814,7 @@
    "lat": -36.18333,
    "lon": 175.37773,
    "straight_km": 82,
-   "drive_min": 2537,
+   "drive_min": 2206,
    "drive_km": 156,
    "road_km": 0.0,
    "ferry": true

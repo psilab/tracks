@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-19",
- "source": "DOC, Find a hut to stay in, searched with the Bookable box ticked, one region at a time: https://www.doc.govt.nz/parks-and-recreation/places-to-stay/stay-in-a-hut/",
+ "checked": "2026-12-20",
+ "source": "DOC hut pages that say Bookings required (base/doc-pages.json), joined by hand to the ids of DOC's huts dataset; name is the title of the hut's page",
  "regions": ["Northland", "Auckland", "Coromandel", "Waikato", "Bay of Plenty"],
  "huts": [
   {"id": "BREAMHDT-HS01-HT01", "name": "Peach Cove Hut", "region": "Northland"},

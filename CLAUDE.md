@@ -8,8 +8,12 @@ A personal catalogue of places to walk to in New Zealand, for two people who liv
 `profile.json` is the source of truth for the limits; code and write-ups read it instead of
 repeating numbers. In short: two walkers with little experience who keep to signposted times,
 at most 3 hours of driving for an overnight trip and 2 hours for a day walk, huts only, and only
-huts that can be booked, whoever owns them. Their three finished tracks in `yardstick` are how
-difficulty is explained to them: "easier than Pinnacles", "like Pirongia".
+huts that can be booked, whoever owns them. They prefer a round trip to going back the same
+way, unless it is much harder. Their finished tracks in `yardstick` are how difficulty is
+explained to them: "easier than Crosbies", "like Pirongia". Two of those carry their own score
+out of ten, and the scores say something the figures do not: the shorter, lower track over rock
+and chains felt harder to them than the long one on a plain path. Weigh the ground under foot
+above kilometres and climb when judging `fit`.
 
 ## The repository is public
 
@@ -25,6 +29,9 @@ difficulty is explained to them: "easier than Pinnacles", "like Pirongia".
 
 - DOC's open datasets and LINZ's height model (both CC BY 4.0) and OpenStreetMap-derived data
   (ODbL), with the attribution kept in `README.md` and in each built file's `sources`.
+- DOC's website: its content is Crown copyright under CC BY 4.0, and its robots file leaves the
+  track and hut pages open. It closes `/api/`, which is where the pages' scripts fetch alert
+  texts from, so a program never reads alerts; a person-driven browser does (see the cards).
 - Facts about a hut that its owner publishes (DOC page, club site), with a link.
 - Nothing copied from Hut Bagger (hutbagger.co.nz). It is a one-person site built from its
   members' contributions, and its terms say nothing about reuse, which is not consent. It may
@@ -38,31 +45,49 @@ difficulty is explained to them: "easier than Pinnacles", "like Pirongia".
 
 ## The base
 
-`python3 -m tracks base` rebuilds `base/doc-huts.json`; the docstring of `tracks/base.py` says
-what each field is worth. Two things to remember when reading it:
+Four machine-made files in `base/`; the docstring of the module that builds each says what its
+fields are worth.
 
-- `drive_min` is to the nearest road point, not to the trailhead. Treat it as a sieve with a
-  margin (look up to about 3.5 hours), then put the real driving time in the place's card.
-- The dataset has no booking flag, and DOC's hut category is not one either. Booking comes
-  from `base/doc-bookable.json`, kept by hand; `tracks/reach.py` says how to read it. To refresh
-  or widen it, open DOC's hut search in a browser (the page is drawn by script), tick Bookable,
-  pick one region, switch to List view and press Load more until every result shows. Match huts
-  to the base by `id`, because DOC's site and dataset spell names differently (Pinnacles Hut is
-  "Pinnacles Main Hut", Puketī Forest Hut is "Puketi Trampers Hut").
+- `doc-huts.json`, by `python3 -m tracks base` (`tracks/base.py`): DOC's huts with a rough
+  drive. `drive_min` is to the nearest road point, not to the trailhead. Treat it as a sieve
+  with a margin, then put the real driving time in the place's card.
+- `doc-pages.json`, by `python3 -m tracks pages` (`tracks/doc.py`): what DOC's own track and
+  hut pages say: grade, time, length, which way, whether a hut must be booked. The facts sit
+  in the page's HTML inside `<template>` parts and attributes; a reader that keeps only the
+  visible text (a web-fetch summary, for one) misses them and will report that DOC gives no
+  grade. Do not believe it: look at the HTML. `pages` reads only what the file lacks;
+  `pages all` adds every region of the country; `--fresh` reads everything again. It pauses
+  between pages, so the whole country takes about two hours: run it with `--out` to a scratch
+  file and move the result in when it is done.
+- `routes.json`, by `python3 -m tracks routes` (`tracks/routes.py`): the card routes, measured.
+- `walks.json`, by `python3 -m tracks walks` (`tracks/walks.py`): day walks from the pages,
+  with a rough drive to each. Rebuild it after `pages`; a test fails when it is older.
 
-The public router asks for at most one call a second and takes 100 points a call. A rebuild is
-two calls. Do not loop it.
+Driving times. The public router drives slower than people do. `base.drive_to()` mends its
+per-stretch speeds and was set against the one trip whose real time the walkers gave (two
+hours to the end of the Kauaeranga Valley road); `profile.json` keeps that trip as
+`drive_check` and a test holds the measured route to it. One trip is thin evidence: when the
+walkers report another real driving time, add it and re-tune `ROUTER_SLOW` and `MINOR_KMH`
+against both. The router asks for at most one call a second: a rebuild of the base or the
+walks is a few calls, of the routes one call a trailhead. Do not loop any of them.
+
+Booking. DOC's dataset has no booking flag; the hut's page says "Bookings required" or "not
+required". `base/doc-bookable.json` joins the pages to the dataset by hand, because the two
+spell names differently (Pinnacles Hut is "Pinnacles Main Hut", Puketī Forest Hut is "Puketi
+Trampers Hut"): it lists dataset ids under the page's title, for the regions it names. A test
+compares it with the pages. To widen it, add the region, then add every hut of that region
+whose page says "Bookings required".
 
 ## The cards
 
-`places/<slug>.json`, one a place; the docstring of `tracks/cards.py` is the field reference.
-Three built files follow from the cards, and a test fails when any of them is stale. After a
-card changes, run what applies, in this order:
+`places/<slug>.json`, one a place with a night in a hut; the docstring of `tracks/cards.py` is
+the field reference. Day walks have no cards. Three built files follow from the cards, and a
+test fails when any of them is stale. After a card changes, run what applies, in this order:
 
-1. `python3 -m tracks routes`, only when a route's `path` changed: it rebuilds
-   `base/routes.json` (see the docstring of `tracks/routes.py` for what the figures are worth).
-   That is one call to DOC, about forty to the height service (100 points a call, a call a
-   second, 1000 calls a day) and one to the router. Do not loop it.
+1. `python3 -m tracks routes`, only when a route's `path` or name changed: it rebuilds
+   `base/routes.json`. Routes whose recipe is unchanged keep their line and heights; only new
+   ones go to DOC and to the height service (100 points a call, a call a second, 1000 calls a
+   day). The drive is asked again for every trailhead.
 2. `python3 -m tracks cards` for `places/README.md`.
 3. `python3 -m tracks page` for `docs/index.html`, from the template `tracks/page.html`. Never
    edit the built page by hand.
@@ -72,16 +97,28 @@ a box around it) and pick the ones the owner's page describes, and the end of th
 as `start`. The dataset's own category and open/closed flag disagree with DOC's pages: do not
 copy them into a card.
 
-- A fact comes from a page the hut's owner publishes and is listed in `sources`. DOC draws its
-  "Tracks to this hut" list and its alerts by script: take the track addresses from the hut
-  page in a browser, then the track pages read as plain pages.
-- What the pages do not say goes into `gaps` in plain words. An unread alert is a gap and an
-  alert at once. To read a DOC alert, open the hut page in a browser, scroll the red bar into
-  view and click it: its text is not in the page until then.
-- The owner's time goes into `hours`; a guess never does. The guess lives in `base/routes.json`
-  and is shown with "≈".
+- A fact comes from a page the hut's owner publishes and is listed in `sources`. For a DOC hut
+  the tracks to it are the `tracks` of its row in `base/doc-pages.json`. Give each route the
+  `page` of its track: the grade shown beside the route is read from that page's row, never
+  typed into the card.
+- `km` and `hours` are the owner's figures to the hut. The summary at the top of a DOC track
+  page is sometimes for another stretch (to a junction, to a summit beyond the hut, there and
+  back): read the page's text for the figure to the hut, and say in `time` what the summary
+  covers. A guess never goes into `hours`; it lives in `base/routes.json` and is shown with "≈".
+- Alerts: open the hut page in a browser, scroll the red bar into view and click it: its text
+  is not in the page until then. An unread alert is a gap and an alert at once.
+- Two routes to one hut that start near each other make a loop: add it to `loops`, with how
+  the two ends meet in the owner's words when the owner describes the circuit.
+- What the pages do not say goes into `gaps` in plain words.
 - `fit` and `versus` are judgment against `profile.json`; say whose estimate it is.
+- `score`, `felt` and `walked` are the walkers' own words; never fill them in for them.
 - A hut enters only if a stranger can book it. Member-only and locked huts get no card.
+
+## The page
+
+Wide screens and the dark theme are what the walkers use; do not spend time on phones or on
+the light theme. Check a change in a real browser before committing: serve `docs/` on
+127.0.0.1 and look at both tabs. A hash alone does not reload the page; change the query.
 
 ## Routine
 

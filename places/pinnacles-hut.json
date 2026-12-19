@@ -6,10 +6,10 @@
  "area": "Coromandel Forest Park, Kauaeranga Valley",
  "status": "done",
  "fit": "yes",
- "verdict": "Уже пройдена и служит меркой «несложно». Три часа по каменным ступеням и 500 метров набора до большой хижины со смотрителем, от неё 40 минут до вершины по лестницам.",
- "versus": "Это сама мерка: «несложно» (ваша оценка). В цифрах: около 6 км и 500 м набора за 2,5–3 часа.",
+ "verdict": "Уже пройдена и служит меркой «несложно». Три часа по каменным ступеням и 500 метров набора до большой хижины со смотрителем, от неё 40 минут до вершины по лестницам. Ступень 3 (Intermediate) по шкале DOC, ехать два часа.",
+ "versus": "Это сама мерка: «несложно» (ваши слова). В цифрах: 6 км и 500 м набора за 2,5–3 часа, ступень 3 из 5.",
  "drive": {
-  "rough_min": 145,
+  "rough_min": 126,
   "start": "Парковка в конце Kauaeranga Valley Road: от Thames 13 км до визит-центра, дальше 9 км грунтовой дороги. В сильный дождь дорогу и тропу заливает."
  },
  "routes": [
@@ -32,13 +32,14 @@
    "hours": [
     2.5,
     3
-   ]
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/"
   },
   {
-   "name": "Billygoat Track (обратно, кольцом)",
+   "name": "Billygoat Track",
    "from": "Hydro Camp",
    "km": null,
-   "time": "кольцо целиком 7 – 8 ч 30 мин",
+   "time": "отдельно не указано; кольцо Webb Creek + Billygoat 7 – 8 ч 30 мин",
    "note": "В конце брод через Kauaeranga River без моста и без обхода. В дождь идти только по Webb Creek.",
    "path": {
     "start": [
@@ -50,7 +51,8 @@
      "KAUAERKT-TK03"
     ]
    },
-   "hours": null
+   "hours": null,
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/"
   }
  ],
  "side_trips": [
@@ -77,8 +79,8 @@
  "alerts": [],
  "rules": "Собаки запрещены. На парковках воруют: вещи можно оставить в визит-центре.",
  "gaps": [
-  "DOC не указывает на страницах этих треков ступень сложности по новой шкале.",
-  "Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено по прямой, со скоростью 25 км/ч."
+  "Каким путём вы спускались, не записано.",
+  "Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено из расчёта 40 км/ч. С вашими двумя часами итог сходится."
  ],
  "sources": [
   {
@@ -90,6 +92,15 @@
    "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/"
   }
  ],
- "checked": "2026-12-19",
- "felt": "несложно"
+ "checked": "2026-12-20",
+ "felt": "несложно",
+ "loops": [
+  {
+   "out": "Webb Creek Track",
+   "back": "Billygoat Track",
+   "walked": false,
+   "owner": "7 – 8 ч 30 мин на всё кольцо; туда и обратно по Webb Creek 6 – 7 ч 30 мин",
+   "note": "Billygoat кончается бродом через Kauaeranga River без моста и без обхода: в дождь и после него возвращаться по Webb Creek. Обе тропы начинаются от парковки в конце дороги."
+  }
+ ]
 }

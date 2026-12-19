@@ -4,9 +4,17 @@
   "drive_max_min": { "day_walk": 120, "one_night": 180 },
   "sleep": { "huts": true, "tents": false, "booking_only": true },
   "pace": "as signposted",
+  "prefer": { "loops": "a round trip over there-and-back, unless it is much harder" },
   "yardstick": [
-    { "track": "Pinnacles", "felt": "easy" },
-    { "track": "Kepler Track", "felt": "not very hard" },
-    { "track": "Mt Pirongia", "felt": "harder" }
-  ]
+    { "track": "Pinnacles Hut", "place": "pinnacles-hut", "felt": "несложно",
+      "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/"] },
+    { "track": "Kepler Track", "felt": "не сильно сложно, очень понравилось" },
+    { "track": "Crosbies Hut: up Karaka Track, down Karaka and Waiotahi Tracks", "place": "crosbies-hut", "score": 4,
+      "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/",
+                "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiotahi-track/"] },
+    { "track": "Mt Pirongia by Tirohanga Track", "place": "pahautea-hut", "score": 6,
+      "felt": "сложнее и дольше, чем в описании трека",
+      "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/tirohanga-track/"] }
+  ],
+  "drive_check": { "place": "pinnacles-hut", "route": "Webb Creek Track", "real_min": 120 }
 }

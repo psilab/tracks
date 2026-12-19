@@ -5,11 +5,11 @@
  "owner": "DOC",
  "area": "Coromandel Forest Park, хребет над Thames",
  "status": "done",
- "fit": "edge",
- "verdict": "Вы здесь уже были. В цифрах это самый тяжёлый подход в списке: 5 часов и 700–900 метров набора любым треком, у которого DOC указывает время, против 3 часов и 500 метров на Pinnacles. Зато ехать ближе всех: до начала Waiotahi Track в Thames меньше двух часов. Меньше всего набора с перевала Tapu–Coroglen, но машину там на ночь оставлять не советуют.",
- "versus": "Длиннее и тяжелее Pinnacles: 5 часов против 3, набора в полтора раза больше. Оценка моя, по цифрам; как далось вам и каким треком вы шли, не записано.",
+ "fit": "yes",
+ "verdict": "Вы здесь были и оценили поход на 4 из 10: вверх по Karaka Track, вниз по Waiotahi. В цифрах это самый длинный подход в списке, около 13 км и 900 метров набора в одну сторону, а дался он вам легче Pirongia. Ехать ближе всех: до начал троп в Thames около полутора часов. Karaka и Waiotahi складываются в кольцо.",
+ "versus": "По вашей оценке легче Pirongia: 4 против 6 из 10, хотя тропа вдвое длиннее и набора больше на 40 %. Мой вывод: вам тяжелее даются не километры и не набор, а сама тропа — скалы, цепи, корни, грязь.",
  "drive": {
-  "rough_min": 151,
+  "rough_min": 131,
   "start": "Шесть начал. Со стороны побережья Thames: Waiotahi Road, Karaka Road, Te Puru Creek Road, Waiomu Valley Road. Из долины Kauaeranga: кемпинг Booms Flat. С перевала дороги Tapu–Coroglen (машину на ночь оставлять не советуют)."
  },
  "routes": [
@@ -17,7 +17,7 @@
    "name": "Waiotahi Track",
    "from": "Waiotahi Road, Thames",
    "km": 13,
-   "time": "5 ч до хижины",
+   "time": "5 ч до хижины (13 км); 6,6 км до развилки с Karaka Track",
    "note": "«Хорошо набитый», ровный подъём, только мелкие боковые ручьи, «хороший подход в любую погоду».",
    "path": {
     "start": [
@@ -33,13 +33,14 @@
    "hours": [
     5,
     5
-   ]
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiotahi-track/"
   },
   {
    "name": "Te Puru Track",
    "from": "Te Puru Creek Road",
    "km": 8.9,
-   "time": "5 ч до хижины",
+   "time": "5 ч до хижины (8,9 км); 5,6 км до развилки",
    "note": "Круто до гребня, несколько переходов через ручей, бывает грязно. После сильного дождя не ходить.",
    "path": {
     "start": [
@@ -55,7 +56,8 @@
    "hours": [
     5,
     5
-   ]
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/te-puru-track/"
   },
   {
    "name": "Waiomu Valley Track",
@@ -78,13 +80,14 @@
    "hours": [
     5,
     5
-   ]
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiomu-track/"
   },
   {
    "name": "Tapu Summit to Crosbies Hut Track",
    "from": "перевал дороги Tapu–Coroglen",
-   "km": null,
-   "time": "не указано",
+   "km": 9.2,
+   "time": "4 ч",
    "note": "Наименьший набор высоты и ни одного брода, но бывает очень грязно; указатель с дороги плохо виден, парковка маленькая.",
    "path": {
     "start": [
@@ -96,13 +99,17 @@
      "THAMESCO-TK17"
     ]
    },
-   "hours": null
+   "hours": [
+    4,
+    4
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/tapu-summit-to-crosbies-hut-track/"
   },
   {
    "name": "Booms Tramping Track",
    "from": "кемпинг Booms Flat, долина Kauaeranga",
-   "km": null,
-   "time": "не указано целиком: 6 км до развилки с Karaka Track плюс около 30 минут",
+   "km": 9,
+   "time": "времени до хижины DOC не даёт: 6 км до развилки с Karaka Track и ещё около 30 минут",
    "note": "«Трудный трек», местами круто, в сырость скользко и грязно.",
    "path": {
     "start": [
@@ -115,14 +122,15 @@
      "THAMESCO-TK17"
     ]
    },
-   "hours": null
+   "hours": null,
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/booms-tramping-track/"
   },
   {
    "name": "Karaka Track",
    "from": "Karaka Road, Thames",
-   "km": null,
-   "time": "2 ч 30 мин до развилки с Waiotahi; дальше не указано",
-   "note": "Неровный, заросший, болотистый, брод через Karaka Stream без моста. DOC: «для опытных».",
+   "km": 12.9,
+   "time": "5 ч; до развилки с Waiotahi Track около 2 ч 30 мин",
+   "note": "Вдоль Karaka Stream с бродом без моста: после сильного дождя переходить нельзя. Дальше по гребню. DOC: тропа «неровная, заросшая и местами болотистая».",
    "path": {
     "start": [
      -37.13193,
@@ -133,7 +141,11 @@
      "THAMESCO-TK17"
     ]
    },
-   "hours": null
+   "hours": [
+    5,
+    5
+   ],
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/"
   }
  ],
  "side_trips": [],
@@ -158,10 +170,9 @@
  "alerts": [],
  "rules": "Собак в хижину нельзя, рядом есть будки.",
  "gaps": [
-  "DOC не указывает на страницах этих треков ступень сложности по новой шкале.",
-  "Для трёх подходов из шести DOC не даёт времени до хижины: в таблице моя оценка.",
-  "Каким треком вы шли и как далось, не записано.",
-  "Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено по прямой, со скоростью 25 км/ч. Это касается начала в Booms Flat."
+  "Для Booms Tramping Track DOC не даёт времени до хижины: в таблице моя оценка.",
+  "Ночевали ли вы в хижине, не записано.",
+  "Маршрутизатор не знает последних километров дороги по долине Kauaeranga; время на них прибавлено из расчёта 40 км/ч. Это касается начала в Booms Flat."
  ],
  "sources": [
   {
@@ -193,5 +204,23 @@
    "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/"
   }
  ],
- "checked": "2026-12-19"
+ "checked": "2026-12-20",
+ "score": 4,
+ "walked": "вверх по Karaka Track, вниз по ней же до развилки и дальше по Waiotahi Track",
+ "loops": [
+  {
+   "out": "Karaka Track",
+   "back": "Waiotahi Track",
+   "walked": true,
+   "owner": "DOC сам описывает это кольцо на странице Karaka Track: от Waiotahi Road обратно до Karaka Road 30 минут пешком по дороге",
+   "note": "Верхняя часть общая: от развилки до хижины обе тропы идут вместе. На Karaka брод без моста."
+  },
+  {
+   "out": "Te Puru Track",
+   "back": "Waiomu Valley Track",
+   "walked": false,
+   "owner": null,
+   "note": "Начала троп на соседних дорогах у побережья: между ними идти по шоссе или ставить вторую машину. На Te Puru несколько переходов через ручей."
+  }
+ ]
 }
