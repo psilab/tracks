@@ -1,6 +1,7 @@
 import json
 import pathlib
 import unittest
+from unittest import mock
 
 from tracks import base, cards, routes
 
@@ -72,6 +73,19 @@ class Driving(unittest.TestCase):
         self.assertAlmostEqual(base.mended_s([crawl], [1000]), 1000 / (base.MINOR_KMH / 3.6))
         self.assertAlmostEqual(base.mended_s([highway], [1000]), 1000 / (highway * base.ROUTER_SLOW))
         self.assertAlmostEqual(base.mended_s([fast], [1000]), 1000 / (base.TOP_KMH / 3.6))
+
+    def test_the_drive_goes_to_the_car_park_when_the_walk_starts_elsewhere(self):
+        asked = []
+
+        def answer(origin, point):
+            asked.append(tuple(point))
+            return {"drive_min": 100, "drive_km": 90, "park_km": 0.0}
+
+        rows = [{"start": [-35.2, 174.3], "car": [-35.23, 174.26]}, {"start": [-35.23, 174.26]}]
+        with mock.patch.object(base, "drive_to", answer), mock.patch.object(routes.time, "sleep"):
+            routes.drive({"lat": -36.85, "lon": 174.76}, rows)
+        self.assertEqual(asked, [(-35.23, 174.26)])
+        self.assertEqual([row["drive_min"] for row in rows], [100, 100])
 
 
 class Built(unittest.TestCase):

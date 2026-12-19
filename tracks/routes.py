@@ -219,10 +219,14 @@ def fetch_heights(points):
 
 
 def drive(origin, rows):
-    """Add `drive_min`, `drive_km` and `park_km` to each row: a call for every different start."""
+    """Add `drive_min`, `drive_km` and `park_km` to each row: a call for every different car park.
+
+    The car park is the row's `car` when it has one (the walk starts at a boat landing), and
+    the start of the walk otherwise.
+    """
     seen = {}
     for row in rows:
-        start = tuple(row["start"])
+        start = tuple(row.get("car") or row["start"])
         if start not in seen:
             if seen:
                 time.sleep(ROUTER_PAUSE_S)
@@ -239,7 +243,8 @@ def build(cards, huts, who, today, known=None):
     """The whole routes document: every card route that has a `path`.
 
     A route ends at the card's hut, or at `path.end` ([lat, lon]) when the card is not about a
-    DOC hut. `known` is the previous document: lines and heights of unchanged routes are taken
+    DOC hut. `path.car` ([lat, lon]) is where the car is left when that is not where the walk
+    starts. `known` is the previous document: lines and heights of unchanged routes are taken
     from it, and only the driving is asked for again.
     """
     spots = {h["id"]: (h["lat"], h["lon"]) for h in huts}
@@ -261,11 +266,13 @@ def build(cards, huts, who, today, known=None):
         made = recipe(card["slug"], route)
         line = lines.get((card["slug"], route["name"]))
         if line is None:
-            row = {k: v for k, v in old[json.dumps(made)].items() if k not in ("drive_min", "drive_km", "park_km")}
+            row = {k: v for k, v in old[json.dumps(made)].items() if k not in ("drive_min", "drive_km", "park_km", "car")}
         else:
             along = [heights[(round(lat, 5), round(lon, 5))] for lat, lon in line]
             row = {"place": card["slug"], "name": route["name"], "start": route["path"]["start"],
                    **measure(line, along), "line": thin(line), "recipe": made}
+        if route["path"].get("car"):
+            row["car"] = route["path"]["car"]
         rows.append(row)
     drive(who["origin"], rows)
     return {

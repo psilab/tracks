@@ -22,8 +22,10 @@ Fields of a card:
   null when the owner gives none), `note`, `closed` (true while the owner has it shut),
   `page` (the address of DOC's page about the track, which is where its grade is read from;
   absent when there is none), and optionally `path`: where the walk starts and which pieces
-  of DOC's tracks dataset lead to the hut (`start` [lat, lon], `segments`).
-  A null `km` and a null `hours` are facts about the source.
+  of DOC's tracks dataset lead to the hut (`start` [lat, lon], `segments`, and `car` [lat, lon]
+  when the car stays somewhere else, as it does when a boat takes the walkers to the start).
+  A null `km` and a null `hours` are facts about the source. Ways in that are far longer than
+  the others may be named together in `drive.start` instead of getting a row each.
 - `loops`: round trips made of two of the card's routes, because the walkers prefer a loop to
   going back the same way: `out` and `back` (route names), `note` (how the two ends meet and
   what to mind), `owner` (the owner's own figures for the circuit, in words, or null) and
@@ -132,8 +134,10 @@ def number(value):
 
 
 def span(pair):
-    """[2.5, 3] -> "2,5–3 ч", [5, 5] -> "5 ч", anything under an hour in minutes."""
+    """[2.5, 3] -> "2,5–3 ч", [5, 5] -> "5 ч", under an hour in minutes, [0, 0] -> "у дороги"."""
     low, high = pair
+    if high == 0:
+        return "у дороги"
     if high < 1:
         return f"{round(high * 60)} мин"
     return f"{number(low)} ч" if low == high else f"{number(low)}–{number(high)} ч"
@@ -242,7 +246,7 @@ def render(cards, measured, pages):
              "`python3 -m tracks cards` из файлов этой папки и из `base/routes.json`; править надо их,",
              "а не её. То же самое с картой и сравнением: [страница](../docs/index.html).", "",
              "Время за рулём примерное, до начала первого подхода, с точностью до пяти минут. «Ступень DOC» —",
-             "сложность трека по шкале DOC от 1 (Easiest) до 5 (Expert), как на странице трека. «Вы» — ваша",
+             "сложность трека по шкале DOC от 1 (Easy) до 5 (Expert), как на странице трека. «Вы» — ваша",
              "собственная оценка пройденного. Колонка «Нам» и сравнения с меркой — оценка автора карточек;",
              "слова о тропах и хижинах взяты со страниц их владельцев.", ""]
     lines += summary(cards, measured, pages) + ["", STAR, ""]

@@ -47,6 +47,7 @@ class Helpers(unittest.TestCase):
         self.assertEqual(cards.span([2.5, 3]), "2,5–3 ч")
         self.assertEqual(cards.span([5, 5]), "5 ч")
         self.assertEqual(cards.span([0.08, 0.08]), "5 мин")
+        self.assertEqual(cards.span([0, 0]), "у дороги")
 
     def test_rise_names_a_real_descent(self):
         self.assertEqual(cards.rise({"climb_m": 517, "descent_m": 90}), "+517 м")

@@ -253,7 +253,7 @@ function s(tag, attrs) {
 const num = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 const clock = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 const about = (m) => `~${clock(5 * Math.round(m / 5))}`;
-const span = ([a, b]) => (b < 1 ? `${Math.round(b * 60)} мин` : a === b ? `${num(a)} ч` : `${num(a)}–${num(b)} ч`);
+const span = ([a, b]) => (b === 0 ? 'у дороги' : b < 1 ? `${Math.round(b * 60)} мин` : a === b ? `${num(a)} ч` : `${num(a)}–${num(b)} ч`);
 const driveMin = (p, r) => (r.m ? r.m.drive_min : p.drive.rough_min);
 const walkHours = (r) => (r.hours ? r.hours[1] : r.m ? r.m.walk_h : null);
 const walkText = (r) => (r.hours ? span(r.hours) : r.m ? `≈${num(r.m.walk_h)} ч` : '—');

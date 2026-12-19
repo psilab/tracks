@@ -5,7 +5,7 @@
 а не её. То же самое с картой и сравнением: [страница](../docs/index.html).
 
 Время за рулём примерное, до начала первого подхода, с точностью до пяти минут. «Ступень DOC» —
-сложность трека по шкале DOC от 1 (Easiest) до 5 (Expert), как на странице трека. «Вы» — ваша
+сложность трека по шкале DOC от 1 (Easy) до 5 (Expert), как на странице трека. «Вы» — ваша
 собственная оценка пройденного. Колонка «Нам» и сравнения с меркой — оценка автора карточек;
 слова о тропах и хижинах взяты со страниц их владельцев.
 
@@ -14,10 +14,13 @@
 | [Crosbies Hut](#crosbies-hut) | ~1:35 | 5 ч | +911 / −370 м | 3, Intermediate | есть | 10 | от 28 | 4 из 10 | подходит |
 | [Waitawheta Hut](#waitawheta-hut) | ~1:55 | 3–4 ч | +207 м | 3, Intermediate | — | 26 | от 28 | — | подходит |
 | [Pinnacles Hut](#pinnacles-hut) | ~2:00 | 2,5–3 ч | +517 м | 3, Intermediate | есть | 80 | от 30 | «несложно» | подходит |
+| [Te Whare Okioki](#te-whare-okioki) | ~2:15 | 3 ч | +436 м | 4, Advanced | — | 12 | 25 | — | подходит |
 | [Peach Cove Hut](#peach-cove-hut) | ~2:20 | 1 ч | +215 / −223 м | 2, Moderate | есть | 8 | от 28 | — | подходит |
 | [Te Rereatukahia Hut](#te-rereatukahia-hut) | ~2:20 | 3 ч | +552 м | 4, Advanced | — | 12 | 25 | — | подходит |
 | [Ngaro Te Kotare Hut](#ngaro-te-kotare-hut) | ~0:40 | 5 мин | — | — | — | 21 | от 20 | — | база без подхода |
+| [Puketī Forest Hut](#puketi-forest-hut) | ~3:05 | у дороги | — | — | — | 18 | от 25 | — | база без подхода |
 | [Pāhautea Hut](#pahautea-hut) | ~2:25 | 3,5–5,5 ч | +553 / −178 м | 4, Advanced | есть | 20 | 15 | 6 из 10, «сложнее и дольше, чем в описании трека» | на грани |
+| [Cape Brett Hut](#cape-brett-hut) | ~3:00 | 8 ч | — | 4, Advanced | — | 23 | от 28 | — | на грани |
 
 \* Длина по линии трека из открытого набора DOC: линии упрощены, настоящая тропа длиннее. Набор высоты посчитан по той же линии и по модели рельефа LINZ, это порядок величины. Оценка времени моя: 4 км/ч по линии плюс час на каждые 350 м набора; там, где DOC даёт время, она расходится с ним до четверти в обе стороны.
 
@@ -127,6 +130,41 @@ Coromandel Forest Park, Kauaeranga Valley. Владелец: DOC. Статус: 
 
 **Источники** (прочитаны 2026-12-20): [DOC, Pinnacles Hut](https://www.doc.govt.nz/link/57eaa8e0a7bf418cabcd237bf943816e.aspx), [DOC, Kauaeranga Kauri Trail](https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/).
 
+<a id="te-whare-okioki"></a>
+
+## Te Whare Okioki
+
+Kaimai Mamaku Conservation Park, гребень Kaimai между Matamata и Tauranga. Владелец: DOC; построили в 2019 году и содержат волонтёры Kaimai Ridgeway Trust. Статус: в очереди.
+
+**Подходит.** Новая хижина на гребне Kaimai. От конца Te Tuhi Road три часа: около 7 км и 440 метров набора, почти весь набор — один крутой подъём по западному уступу на первых двух с половиной километрах, дальше ровно по гребню. DOC ставит ступень 4 (Advanced): тропа грубая, после дождя грязная, ручьи в ливень не перейти. За рулём до начала тропы 2 часа 15 минут. Можно зайти и мимо водопада Wairere, но это пять часов.
+
+**Против мерки.** По времени и набору чуть легче Pinnacles и Te Rereatukahia (3 часа, 440 м против 500–550), по ступени DOC — как Karaka и Tirohanga, которые вы прошли на 4 и на 6 из 10. Цепей и лазания по скалам DOC здесь не упоминает. Оценка моя.
+
+**Дорога.** Ближнее начало — конец Te Tuhi Road, съезд с Old Te Aroha Road со стороны Matamata. Со стороны Tauranga — конец Whakamarama Road. DOC называет ещё пять начал, от всех 5–6 часов до хижины: Whakamarama Road по Leyland O’Brien Tramline, Ngamuwahine Road, Old Kaimai Road двумя ветками Henderson Tramline и перевал Kaimai Summit на SH29.
+
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Te Tuhi Track**<br>конец Te Tuhi Road | ~2:15 | ≈6,7\* | +436 м | 4, Advanced | 3 ч от Te Tuhi Road до хижины; вся Ngamarama/Te Tuhi Track от дороги до дороги — 11,7 км и 6 ч | ≈3 ч\* | От дороги сначала через частную землю (с тропы не сходить), потом вверх по «крутому западному уступу» хребта и около часа до развилки с North South Track. Хижина в часе к югу от развилки. |
+| **Ngamarama Track**<br>конец Whakamarama Road | ~2:40 | ≈9,1\* | +202 м | 4, Advanced | 4 ч от Whakamarama Road до хижины | ≈3 ч\* | 600 м вниз по Pā Kereru Track, дальше по старой узкоколейке, крутой подъём на гребень и спуск в котловину Waiteariki. До развилки с North South Track два перехода через ручьи. |
+| **Wairere Falls и Wairere Track**<br>парковка на Goodwin Road | ~2:05 | ≈10,7\* | +550 м | — | 5 ч от Goodwin Road до хижины | ≈4 ч\* | Мимо водопада Wairere (153 м). До нижней смотровой 45 минут, оттуда 90 минут «очень круто» по лестницам до верхней площадки; этот кусок DOC относит ко второй ступени (Moderate). Дальше Wairere Track на восток до North South Track «содержится хуже»; своей ступени у него нет. На тропе к водопаду зоны камнепада: в дождь и после него не ходить. Выйти потом можно по Te Tuhi Track, но это не кольцо: между парковками 8 км по дороге, нужна вторая машина или велосипед. |
+
+**От хижины.** По North South Track на юг до хижины Hurunui или до перевала Kaimai Summit (SH29): в примерном маршруте DOC это следующий дневной переход.
+
+**Хижина.** Мест: 12. Печь, свет, матрасы, вода из крана (кипятить), туалет. Рядом можно поставить палатку. Плиты нет. Дрова дают только зимой, с апреля по октябрь. С собой: горелку, посуду, тёплый спальник. Лишнюю еду не оставлять: грызуны. Стоит на месте старой поляны и укрытия Ngamuwahine. Название переводят как «место отдыха».
+
+**Бронь.** Обязательна, по койкам: [забронировать](https://bookings.doc.govt.nz/Web/Default.aspx#!park/792/2653). Взрослый за ночь, NZD: круглый год: 25. Backcountry Hut Pass и Hut Tickets не принимают: плата идёт Kaimai Ridgeway Trust на содержание хижины. Без брони мест не держат; в тот же день бронь онлайн до 20:00, если есть места.
+
+**Правила.** Собаки запрещены. В сильный дождь ручьи бывают непроходимы, тропы после дождя грязные.
+
+**Чего карточка не знает.**
+
+- DOC даёт для подходов только время, без длины: длина в таблице посчитана по линии трека.
+- Своей ступени у часа пути по North South Track от развилки до хижины нет. Весь North South Track DOC относит к пятой (Expert), но это оценка 82 км маршрута целиком.
+- Где оставить машину в конце Te Tuhi Road и можно ли на ночь, не сказано.
+- Сайт Kaimai Ridgeway Trust, куда DOC отсылает за подробностями о хижине и тропах, не прочитан: он закрыт проверкой от роботов.
+
+**Источники** (прочитаны 2026-12-20): [DOC, Te Whare Okioki](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/huts/te-whare-okioki/), [DOC, Ngamarama/Te Tuhi Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/ngamarama-te-tuhi-track/), [DOC, Wairere Falls Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/wairere-falls-track/), [DOC, North-South Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/the-north-south-track/).
+
 <a id="peach-cove-hut"></a>
 
 ## Peach Cove Hut
@@ -230,6 +268,37 @@ Waitākere Ranges, Anawhata Road, Auckland. Владелец: Auckland Tramping 
 
 **Источники** (прочитаны 2026-12-20): [Auckland Tramping Club, Book our hut](https://www.aucktramping.org.nz/about-atc/book-our-hut), [OpenStreetMap, положение хижины](https://www.openstreetmap.org/way/516005243).
 
+<a id="puketi-forest-hut"></a>
+
+## Puketī Forest Hut
+
+Puketī Forest, Northland, к западу от Kerikeri. Владелец: DOC. Статус: в очереди.
+
+**База без подхода.** Дом у дороги в большом лесу каури: электричество, газовая плита, холодильник, холодный душ. Это база, а не цель похода: машина подъезжает к двери. Вокруг короткая петля по лесу каури со светлячками и длинная ровная прогулка по старой лесовозной дороге. Ехать чуть больше трёх часов — за вашим пределом на несколько минут.
+
+**Против мерки.** Подхода нет, сравнивать с меркой нечего. По устройству как Ngaro Te Kotare, только ехать в четыре с лишним раза дольше.
+
+**Дорога.** С SH10 в 600 м к северу от Waipapa по Pungaere Road около 15 км (часть — гравий), на Т-образном перекрёстке налево, ещё около 2 км, въезд справа. Машина подъезжает к хижине.
+
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **от машины**<br>парковка у хижины | ~3:05 | — | — | — | к хижине подъезжают на машине | — | Идти не нужно. |
+
+**От хижины.** Puketī Nature Trail: петля 1,6 км, 1 ч, ступень 2 (Moderate), начинается у хижины. Зрелые каури и кахикатеа; вечером у первого настила светлячки. Pirau Ridge Track: старая лесовозная дорога от хижины, 11 км и 4 ч туда и обратно, ступень 2 (Moderate). По ней ездят велосипеды и машины DOC. Pukatea Ridge Track: начинается в 7,5 км по Pirau Ridge, 3,8 км и 2 ч, ступень 3 (Intermediate), но DOC требует для него «высокого уровня навыков и опыта» и умения находить путь. Waipapa River Track от хижины до Forest Pools: два дня, ступень 4 (Advanced), много бродов, только для опытных.
+
+**Хижина.** Мест: 18. Электричество, газовая плита с конфоркой для вока, маленький холодильник, камин (дрова бывают не всегда), холодный душ, два туалета, столы, матрасы, холодная вода из крана (не очищена). Постельного белья, посуды и приборов нет. С собой: спальники или бельё, посуду и приборы, средства для уборки. Мусор увозить. Заселение с 12:00 до 16:00, выезд с 8:00 до 12:00. Хижина заперта: код приходит с подтверждением брони. Рассчитана на группы, но забронировать может кто угодно. Нары в два яруса; рядом кемпинг.
+
+**Бронь.** Обязательна, по койкам: [забронировать](https://bookings.doc.govt.nz/Web/Default.aspx#!park/759/2527). Взрослый за ночь, NZD: 1 мая – 30 сентября: 25; 1 октября – 30 апреля: 28 в будни, 32 в выходные; 1 декабря – 29 февраля: 29 в будни, 34 в выходные. Не больше 7 ночей подряд. Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают только с 1 мая по 30 сентября.
+
+**Правила.** Домашние животные запрещены. Летом уличные очаги в кемпинге закрыты из-за пожарной опасности. Костры в лесу запрещены. На ночь машины у концов лесных дорог оставлять не советуют: воруют.
+
+**Чего карточка не знает.**
+
+- Время в дороге — расчёт, чуть больше ваших трёх часов: проверить по картам перед поездкой.
+- Сколько идти от хижины до начала Pukatea Ridge Track пешком, DOC не говорит (7,5 км по лесовозной дороге).
+
+**Источники** (прочитаны 2026-12-20): [DOC, Puketī Forest Hut](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/puketi-forest-hut/), [DOC, Puketī Nature Trail](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/puketi-nature-trail/), [DOC, Pirau Ridge Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/pirau-ridge-track/), [DOC, Pukatea Ridge Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/pukatea-ridge-track/), [DOC, Waipapa River Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/waipapa-river-track/).
+
 <a id="pahautea-hut"></a>
 
 ## Pāhautea Hut
@@ -270,3 +339,40 @@ Pirongia Forest Park, у вершины Mt Pirongia, Waikato. Владелец: 
 - Кольцо DOC начинается от Grey Road через Mangakara Nature Walk и Link Track; этот участок не измерен.
 
 **Источники** (прочитаны 2026-12-20): [DOC, Pāhautea Hut](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/pahautea-hut/), [DOC, Hihikiwi Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/hihikiwi-track/), [DOC, Tirohanga Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/tirohanga-track/), [DOC, Mahaukura Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/mahaukura-track/), [DOC, Bell Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/bell-track/).
+
+<a id="cape-brett-hut"></a>
+
+## Cape Brett Hut
+
+Мыс Cape Brett, Bay of Islands, от Rawhiti. Владелец: DOC. Статус: в очереди.
+
+**На грани.** Бывший дом смотрителя маяка на самом конце мыса, с видом на Bay of Islands. Пешком это самый тяжёлый вариант в списке: 16 км и 8 часов в одну сторону по гребню, ступень 4 (Advanced), в конце открытые обрывы, и ещё три часа за рулём — ровно ваш предел. Посильный способ — водное такси до Deep Water Cove: оттуда 2,5 часа и около 430 метров набора по самому открытому участку. Проход по частной части тропы стоит 50 долларов с человека.
+
+**Против мерки.** Полная тропа в полтора раза дольше вашего самого длинного дня, Crosbies (8 часов против 5), и на ступень выше. С водным такси подход по времени как на Pinnacles, но по открытому гребню с обрывами; на Pirongia тяжело далась именно тропа, а не цифры. Оценка моя.
+
+**Дорога.** Rawhiti, бухта Oke Bay в конце Rawhiti Road. Парковка платная, у частников: DOC называет Oke Bay Lodge у начала тропы (147 Rawhiti Road), Kaingahoa Marae (243), дом 253 и Hartwells в Kaimarama Bay. Водное такси ходит из Russell, Paihia и Rawhiti.
+
+| Подход | За рулём | Км | Набор | Ступень DOC | Время владельца | Оценка | Что за тропа |
+|---|---|---|---|---|---|---|---|
+| **Cape Brett Track**<br>Oke Bay, Rawhiti | ~3:00 | 16,3 | — | 4, Advanced | 8 ч в одну сторону | — | «Пересечённая» тропа по гребню полуострова, всё время вверх-вниз. Первые 10 км по частной земле (проход платный), дальше земля DOC. От Deep Water Cove «труднее и совсем открыто, с крутыми обрывами к морю»: последний кусок короткий, но берёт 2–3 часа. Начало через пляж Oke Bay зависит от прилива: за час до и после полной воды промокнешь, при северном ветре и волне опасно. DOC требует «высокой физической формы и опыта» и восьми часов светлого времени. |
+| **от Deep Water Cove**<br>причал Deep Water Cove, туда на водном такси | ~3:00 | 4,4 | +425 / −392 м | 4, Advanced | 2,5 ч от причала до хижины | ≈2,5 ч\* | Последний участок той же тропы, самый открытый: гребень с обрывами. За него платить не нужно. Можно высадиться и прямо у мыса, под хижиной. Время за рулём — до Rawhiti; лодка сверх того. |
+
+**От хижины.** Спуск с тропы к Deep Water Cove: 1 ч туда и обратно, купание и снорклинг.
+
+**Хижина.** Мест: 23. Бывший дом смотрителя маяка. Три газовые плиты по две конфорки, газ есть; матрасы, туалет, вода из крана. Про отопление и свет не сказано. Летом качество воды не гарантируют. С собой: фильтр или таблетки для воды, посуду. Мусор и остатки еды уносить: крысы. Хижина заперта: код приходит с подтверждением брони. Палатки ставить нельзя.
+
+**Бронь.** Обязательна, по койкам: [забронировать](https://bookings.doc.govt.nz/Web/Default.aspx#!park/709/2374). Взрослый за ночь, NZD: 1 мая – 30 сентября: 28; 1 октября – 30 апреля: 32 в будни, 34 в выходные; 1 декабря – 29 февраля: 36 в будни, 38 в выходные. Сверх койки — плата за проход по частной земле между Rawhiti и Deep Water Cove: 50 долларов со взрослого (Walkway Permit, онлайн). От Deep Water Cove до мыса бесплатно. Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают, Hut Tickets нет.
+
+**Предупреждения.** «Cape Brett Track alignment changed»: начало тропы перенесли. От входа на Rawhiti Road идти прямо через холм, по ступеням вниз на пляж Oke Bay, по пляжу на юго-восток до дальнего конца и по камням вверх к знаку начала тропы. Приложения с картами могут показывать старую линию: не зайти на частную землю. Опубликовано 28 января 2026, пересмотрено 14 июля 2026.
+
+**Правила.** Собаки, костры, палатки и велосипеды запрещены. С тропы не сходить и ворота закрывать: частная земля. Ступени к пляжу Oke Bay размыты.
+
+**Чего карточка не знает.**
+
+- Сколько стоит и когда ходит водное такси, DOC не говорит: советует спросить в информационных центрах Russell и Paihia.
+- Первых 10 км тропы (частная земля) нет в открытом наборе DOC: длина и набор высоты посчитаны только для последнего участка от Deep Water Cove.
+- Про длину последнего участка DOC говорит по-разному: 4,4 км на странице хижины и 6 км на странице трека.
+- Три часа за рулём — ровно ваш предел, и это расчёт: проверить по картам перед поездкой.
+- Сколько стоит парковка в Rawhiti, не сказано («небольшая плата»).
+
+**Источники** (прочитаны 2026-12-20): [DOC, Cape Brett Hut](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/cape-brett-and-whangamumu-area/things-to-do/cape-brett-hut/), [DOC, Cape Brett Track](https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/cape-brett-and-whangamumu-area/things-to-do/cape-brett-track/).

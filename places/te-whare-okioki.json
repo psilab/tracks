@@ -1,0 +1,130 @@
+{
+ "slug": "te-whare-okioki",
+ "name": "Te Whare Okioki",
+ "doc_id": "KAIMAMBC-HS04-HT04",
+ "owner": "DOC; построили в 2019 году и содержат волонтёры Kaimai Ridgeway Trust",
+ "area": "Kaimai Mamaku Conservation Park, гребень Kaimai между Matamata и Tauranga",
+ "status": "want",
+ "fit": "yes",
+ "verdict": "Новая хижина на гребне Kaimai. От конца Te Tuhi Road три часа: около 7 км и 440 метров набора, почти весь набор — один крутой подъём по западному уступу на первых двух с половиной километрах, дальше ровно по гребню. DOC ставит ступень 4 (Advanced): тропа грубая, после дождя грязная, ручьи в ливень не перейти. За рулём до начала тропы 2 часа 15 минут. Можно зайти и мимо водопада Wairere, но это пять часов.",
+ "versus": "По времени и набору чуть легче Pinnacles и Te Rereatukahia (3 часа, 440 м против 500–550), по ступени DOC — как Karaka и Tirohanga, которые вы прошли на 4 и на 6 из 10. Цепей и лазания по скалам DOC здесь не упоминает. Оценка моя.",
+ "drive": {
+  "rough_min": 133,
+  "start": "Ближнее начало — конец Te Tuhi Road, съезд с Old Te Aroha Road со стороны Matamata. Со стороны Tauranga — конец Whakamarama Road. DOC называет ещё пять начал, от всех 5–6 часов до хижины: Whakamarama Road по Leyland O’Brien Tramline, Ngamuwahine Road, Old Kaimai Road двумя ветками Henderson Tramline и перевал Kaimai Summit на SH29."
+ },
+ "routes": [
+  {
+   "name": "Te Tuhi Track",
+   "from": "конец Te Tuhi Road",
+   "km": null,
+   "time": "3 ч от Te Tuhi Road до хижины; вся Ngamarama/Te Tuhi Track от дороги до дороги — 11,7 км и 6 ч",
+   "hours": [
+    3,
+    3
+   ],
+   "note": "От дороги сначала через частную землю (с тропы не сходить), потом вверх по «крутому западному уступу» хребта и около часа до развилки с North South Track. Хижина в часе к югу от развилки.",
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/ngamarama-te-tuhi-track/",
+   "path": {
+    "start": [
+     -37.7759,
+     175.87048
+    ],
+    "segments": [
+     "KAIMAMBC-TK21",
+     "KAIMAMBC-TK23"
+    ]
+   }
+  },
+  {
+   "name": "Ngamarama Track",
+   "from": "конец Whakamarama Road",
+   "km": null,
+   "time": "4 ч от Whakamarama Road до хижины",
+   "hours": [
+    4,
+    4
+   ],
+   "note": "600 м вниз по Pā Kereru Track, дальше по старой узкоколейке, крутой подъём на гребень и спуск в котловину Waiteariki. До развилки с North South Track два перехода через ручьи.",
+   "page": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/ngamarama-te-tuhi-track/",
+   "path": {
+    "start": [
+     -37.75906,
+     175.9584
+    ],
+    "segments": [
+     "KAIMAMBC-TK20",
+     "KAIMAMBC-TK23"
+    ]
+   }
+  },
+  {
+   "name": "Wairere Falls и Wairere Track",
+   "from": "парковка на Goodwin Road",
+   "km": null,
+   "time": "5 ч от Goodwin Road до хижины",
+   "hours": [
+    5,
+    5
+   ],
+   "note": "Мимо водопада Wairere (153 м). До нижней смотровой 45 минут, оттуда 90 минут «очень круто» по лестницам до верхней площадки; этот кусок DOC относит ко второй ступени (Moderate). Дальше Wairere Track на восток до North South Track «содержится хуже»; своей ступени у него нет. На тропе к водопаду зоны камнепада: в дождь и после него не ходить. Выйти потом можно по Te Tuhi Track, но это не кольцо: между парковками 8 км по дороге, нужна вторая машина или велосипед.",
+   "path": {
+    "start": [
+     -37.7373,
+     175.86277
+    ],
+    "segments": [
+     "KAIMAMWW-TK02",
+     "KAIMAMBC-TK19",
+     "KAIMAMBC-TK22",
+     "KAIMAMBC-TK23"
+    ]
+   }
+  }
+ ],
+ "side_trips": [
+  "По North South Track на юг до хижины Hurunui или до перевала Kaimai Summit (SH29): в примерном маршруте DOC это следующий дневной переход."
+ ],
+ "hut": {
+  "bunks": 12,
+  "has": "Печь, свет, матрасы, вода из крана (кипятить), туалет. Рядом можно поставить палатку.",
+  "lacks": "Плиты нет. Дрова дают только зимой, с апреля по октябрь.",
+  "bring": "Горелку, посуду, тёплый спальник. Лишнюю еду не оставлять: грызуны.",
+  "note": "Стоит на месте старой поляны и укрытия Ngamuwahine. Название переводят как «место отдыха»."
+ },
+ "booking": {
+  "required": true,
+  "by": "по койкам",
+  "url": "https://bookings.doc.govt.nz/Web/Default.aspx#!park/792/2653",
+  "adult_nzd": {
+   "круглый год": "25"
+  },
+  "note": "Backcountry Hut Pass и Hut Tickets не принимают: плата идёт Kaimai Ridgeway Trust на содержание хижины. Без брони мест не держат; в тот же день бронь онлайн до 20:00, если есть места."
+ },
+ "alerts": [],
+ "rules": "Собаки запрещены. В сильный дождь ручьи бывают непроходимы, тропы после дождя грязные.",
+ "gaps": [
+  "DOC даёт для подходов только время, без длины: длина в таблице посчитана по линии трека.",
+  "Своей ступени у часа пути по North South Track от развилки до хижины нет. Весь North South Track DOC относит к пятой (Expert), но это оценка 82 км маршрута целиком.",
+  "Где оставить машину в конце Te Tuhi Road и можно ли на ночь, не сказано.",
+  "Сайт Kaimai Ridgeway Trust, куда DOC отсылает за подробностями о хижине и тропах, не прочитан: он закрыт проверкой от роботов."
+ ],
+ "sources": [
+  {
+   "title": "DOC, Te Whare Okioki",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/huts/te-whare-okioki/"
+  },
+  {
+   "title": "DOC, Ngamarama/Te Tuhi Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/ngamarama-te-tuhi-track/"
+  },
+  {
+   "title": "DOC, Wairere Falls Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/wairere-falls-track/"
+  },
+  {
+   "title": "DOC, North-South Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/kaimai-mamaku-conservation-park/things-to-do/tracks/the-north-south-track/"
+  }
+ ],
+ "checked": "2026-12-20"
+}

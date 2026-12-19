@@ -1,0 +1,81 @@
+{
+ "slug": "puketi-forest-hut",
+ "name": "Puketī Forest Hut",
+ "doc_id": "PUKETIKF-HS01-HT01",
+ "owner": "DOC",
+ "area": "Puketī Forest, Northland, к западу от Kerikeri",
+ "status": "want",
+ "fit": "base",
+ "verdict": "Дом у дороги в большом лесу каури: электричество, газовая плита, холодильник, холодный душ. Это база, а не цель похода: машина подъезжает к двери. Вокруг короткая петля по лесу каури со светлячками и длинная ровная прогулка по старой лесовозной дороге. Ехать чуть больше трёх часов — за вашим пределом на несколько минут.",
+ "versus": "Подхода нет, сравнивать с меркой нечего. По устройству как Ngaro Te Kotare, только ехать в четыре с лишним раза дольше.",
+ "drive": {
+  "rough_min": 186,
+  "start": "С SH10 в 600 м к северу от Waipapa по Pungaere Road около 15 км (часть — гравий), на Т-образном перекрёстке налево, ещё около 2 км, въезд справа. Машина подъезжает к хижине."
+ },
+ "routes": [
+  {
+   "name": "от машины",
+   "from": "парковка у хижины",
+   "km": null,
+   "time": "к хижине подъезжают на машине",
+   "hours": [
+    0,
+    0
+   ],
+   "note": "Идти не нужно."
+  }
+ ],
+ "side_trips": [
+  "Puketī Nature Trail: петля 1,6 км, 1 ч, ступень 2 (Moderate), начинается у хижины. Зрелые каури и кахикатеа; вечером у первого настила светлячки.",
+  "Pirau Ridge Track: старая лесовозная дорога от хижины, 11 км и 4 ч туда и обратно, ступень 2 (Moderate). По ней ездят велосипеды и машины DOC.",
+  "Pukatea Ridge Track: начинается в 7,5 км по Pirau Ridge, 3,8 км и 2 ч, ступень 3 (Intermediate), но DOC требует для него «высокого уровня навыков и опыта» и умения находить путь.",
+  "Waipapa River Track от хижины до Forest Pools: два дня, ступень 4 (Advanced), много бродов, только для опытных."
+ ],
+ "hut": {
+  "bunks": 18,
+  "has": "Электричество, газовая плита с конфоркой для вока, маленький холодильник, камин (дрова бывают не всегда), холодный душ, два туалета, столы, матрасы, холодная вода из крана (не очищена).",
+  "lacks": "Постельного белья, посуды и приборов нет.",
+  "bring": "Спальники или бельё, посуду и приборы, средства для уборки. Мусор увозить.",
+  "note": "Заселение с 12:00 до 16:00, выезд с 8:00 до 12:00. Хижина заперта: код приходит с подтверждением брони. Рассчитана на группы, но забронировать может кто угодно. Нары в два яруса; рядом кемпинг."
+ },
+ "booking": {
+  "required": true,
+  "by": "по койкам",
+  "url": "https://bookings.doc.govt.nz/Web/Default.aspx#!park/759/2527",
+  "adult_nzd": {
+   "1 мая – 30 сентября": "25",
+   "1 октября – 30 апреля": "28 в будни, 32 в выходные",
+   "1 декабря – 29 февраля": "29 в будни, 34 в выходные"
+  },
+  "note": "Не больше 7 ночей подряд. Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают только с 1 мая по 30 сентября."
+ },
+ "alerts": [],
+ "rules": "Домашние животные запрещены. Летом уличные очаги в кемпинге закрыты из-за пожарной опасности. Костры в лесу запрещены. На ночь машины у концов лесных дорог оставлять не советуют: воруют.",
+ "gaps": [
+  "Время в дороге — расчёт, чуть больше ваших трёх часов: проверить по картам перед поездкой.",
+  "Сколько идти от хижины до начала Pukatea Ridge Track пешком, DOC не говорит (7,5 км по лесовозной дороге)."
+ ],
+ "sources": [
+  {
+   "title": "DOC, Puketī Forest Hut",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/puketi-forest-hut/"
+  },
+  {
+   "title": "DOC, Puketī Nature Trail",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/puketi-nature-trail/"
+  },
+  {
+   "title": "DOC, Pirau Ridge Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/pirau-ridge-track/"
+  },
+  {
+   "title": "DOC, Pukatea Ridge Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/pukatea-ridge-track/"
+  },
+  {
+   "title": "DOC, Waipapa River Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/puketi-and-omahuta-forests/things-to-do/waipapa-river-track/"
+  }
+ ],
+ "checked": "2026-12-20"
+}
