@@ -7550,6 +7550,43 @@
 "boat": false
 },
 {
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/manawatu-whanganui/places/whanganui-national-park/things-to-do/tracks/te-maire-loop-track/",
+"title": "Te Maire Loop Track",
+"region": "manawatu-whanganui",
+"place": "whanganui-national-park",
+"intro": "Walk through a fine example of the podocarp forest that once covered much of the central North Island. It's a suitable track for kids.",
+"grade": "Grade 2: Moderate",
+"grades": [
+2
+],
+"grade_n": 2,
+"time": "2 hr",
+"hours": [
+2.0,
+2.0
+],
+"distance": null,
+"km": null,
+"way": "loop",
+"alerts": null,
+"park": "Whanganui National Park",
+"day_h": [
+2.0,
+2.0
+],
+"day_km": null,
+"lat": -38.94899,
+"lon": 175.19253,
+"spot": "page",
+"mark": null,
+"straight_km": 251,
+"drive_min": 216,
+"drive_km": 312,
+"road_km": 0.5,
+"ferry": false,
+"boat": false
+},
+{
 "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pureora-forest-park/things-to-do/toitoi-track/",
 "title": "Mount Pureora via Toitoi Track",
 "region": "waikato",
@@ -8202,6 +8239,43 @@
 "boat": false
 },
 {
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/moki-and-makino-conservation-areas/things-to-do/moki-track/",
+"title": "Moki Track",
+"region": "taranaki",
+"place": "moki-and-makino-conservation-areas",
+"intro": "The track was developed with wheelbarrows, picks and shovels as early as 1910. Both ends of the track pass through some 3 km of farmland before entering the forest, which contains good stands of tawa, kamahi and rimu.",
+"grade": "Grade 4: Advanced",
+"grades": [
+4
+],
+"grade_n": 4,
+"time": "8 hr",
+"hours": [
+8.0,
+8.0
+],
+"distance": "18 km one way",
+"km": 18.0,
+"way": "one way",
+"alerts": null,
+"park": "Moki And Makino Conservation Areas",
+"day_h": [
+16.0,
+16.0
+],
+"day_km": 36.0,
+"lat": -38.97745,
+"lon": 174.68662,
+"spot": "page",
+"mark": null,
+"straight_km": 251,
+"drive_min": 246,
+"drive_km": 337,
+"road_km": 3.5,
+"ferry": false,
+"boat": false
+},
+{
 "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/whakatane-area/things-to-do/nga-tapuwae-o-toi-walkway/",
 "title": "Ngā Tapuwae o Toi Walkway",
 "region": "bay-of-plenty",
@@ -8229,6 +8303,154 @@
 "drive_min": 246,
 "drive_km": 337,
 "road_km": 0.4,
+"ferry": false,
+"boat": false
+},
+{
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/mount-damper-and-waitaanga-conservation-area/things-to-do/mount-damper-falls-walk/",
+"title": "Mount Damper Falls Walk",
+"region": "taranaki",
+"place": "mount-damper-and-waitaanga-conservation-area",
+"intro": "This short walk leads to Mount Damper Falls, one of the highest falls in the North Island.",
+"grade": "Grade 1: Easy",
+"grades": [
+1
+],
+"grade_n": 1,
+"time": "30 min",
+"hours": [
+0.5,
+0.5
+],
+"distance": "1 km to the falls return via same track",
+"km": 1.0,
+"way": "return",
+"alerts": null,
+"park": "Mount Damper And Waitaanga Conservation Area",
+"day_h": [
+0.5,
+0.5
+],
+"day_km": 1.0,
+"lat": -38.9217,
+"lon": 174.78436,
+"spot": "page",
+"mark": null,
+"straight_km": 245,
+"drive_min": 251,
+"drive_km": 343,
+"road_km": 0.4,
+"ferry": false,
+"boat": false
+},
+{
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/mount-damper-and-waitaanga-conservation-area/things-to-do/mount-damper-to-te-rerepahupahu-falls-track/",
+"title": "Mount Damper to Te Rerepahupahu Falls track",
+"region": "taranaki",
+"place": "mount-damper-and-waitaanga-conservation-area",
+"intro": "This track to Te Rerepahupahu Falls is recommended for fit and experienced trampers only.",
+"grade": "Grade 4: Advanced",
+"grades": [
+4
+],
+"grade_n": 4,
+"time": "7 hr 30 min - 9 hr",
+"hours": [
+7.5,
+9.0
+],
+"distance": "14 km to the falls one way",
+"km": 14.0,
+"way": "one way",
+"alerts": null,
+"park": "Mount Damper And Waitaanga Conservation Area",
+"day_h": [
+15.0,
+18.0
+],
+"day_km": 28.0,
+"lat": -38.90863,
+"lon": 174.82704,
+"spot": "page",
+"mark": null,
+"straight_km": 244,
+"drive_min": 254,
+"drive_km": 344,
+"road_km": 4.1,
+"ferry": false,
+"boat": false
+},
+{
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/white-cliffs-and-mount-messenger-conservation-area/things-to-do/mount-messenger-to-whitecliffs-walkway-track/",
+"title": "Mount Messenger to White Cliffs Walkway Track",
+"region": "taranaki",
+"place": "white-cliffs-and-mount-messenger-conservation-area",
+"intro": "This track climbs to the summit of Mt Messenger and then descends to the coast.",
+"grade": "Grade 4: Advanced",
+"grades": [
+4
+],
+"grade_n": 4,
+"time": "5 hr 30 min",
+"hours": [
+5.5,
+5.5
+],
+"distance": null,
+"km": null,
+"way": null,
+"alerts": null,
+"park": "White Cliffs And Mount Messenger Conservation Area",
+"day_h": [
+5.5,
+5.5
+],
+"day_km": null,
+"lat": -38.87899,
+"lon": 174.55486,
+"spot": "page",
+"mark": null,
+"straight_km": 241,
+"drive_min": 257,
+"drive_km": 320,
+"road_km": 1.7,
+"ferry": false,
+"boat": false
+},
+{
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/white-cliffs-and-mount-messenger-conservation-area/things-to-do/whitecliffs-walkway/",
+"title": "White Cliffs Track Walkway",
+"region": "taranaki",
+"place": "white-cliffs-and-mount-messenger-conservation-area",
+"intro": "This walkway uses the Kapuni to Auckland gas pipeline route for a considerable distance. The laying of the pipeline opened up walking access to the dramatic forest and coastal country of the region.",
+"grade": "Grade 3: Intermediate",
+"grades": [
+3
+],
+"grade_n": 3,
+"time": "up to 8 hr",
+"hours": [
+8.0,
+8.0
+],
+"distance": "22 km return via same track",
+"km": 22.0,
+"way": "return",
+"alerts": null,
+"park": "White Cliffs And Mount Messenger Conservation Area",
+"day_h": [
+8.0,
+8.0
+],
+"day_km": 22.0,
+"lat": -38.8606,
+"lon": 174.54855,
+"spot": "page",
+"mark": null,
+"straight_km": 239,
+"drive_min": 257,
+"drive_km": 320,
+"road_km": 0.6,
 "ferry": false,
 "boat": false
 },
@@ -8381,6 +8603,43 @@
 "boat": false
 },
 {
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/moki-and-makino-conservation-areas/things-to-do/rerekapa-track/",
+"title": "Rerekapa Track",
+"region": "taranaki",
+"place": "moki-and-makino-conservation-areas",
+"intro": "This track was made around 1910 by road workers using wheelbarrows, picks and shovels.",
+"grade": "Grade 4: Advanced",
+"grades": [
+4
+],
+"grade_n": 4,
+"time": "3-4 hr",
+"hours": [
+3.0,
+4.0
+],
+"distance": null,
+"km": null,
+"way": null,
+"alerts": 0,
+"park": "Moki And Makino Conservation Areas",
+"day_h": [
+3.0,
+4.0
+],
+"day_km": null,
+"lat": -38.94753,
+"lon": 174.72516,
+"spot": "page",
+"mark": null,
+"straight_km": 248,
+"drive_min": 271,
+"drive_km": 353,
+"road_km": 1.7,
+"ferry": false,
+"boat": false
+},
+{
 "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/lake-tarawera-scenic-reserve/things-to-do/tarawera-outlet-to-falls-track/",
 "title": "Tarawera Outlet to Falls Track",
 "region": "bay-of-plenty",
@@ -8414,6 +8673,43 @@
 "drive_min": 271,
 "drive_km": 329,
 "road_km": 2.6,
+"ferry": false,
+"boat": false
+},
+{
+"url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/mount-damper-and-waitaanga-conservation-area/things-to-do/waitaanga-south-road-to-te-rerepahupahu-falls-track/",
+"title": "Waitaanga South Road to Te Rerepahupahu Falls Track",
+"region": "taranaki",
+"place": "mount-damper-and-waitaanga-conservation-area",
+"intro": "Follow an historic logging tramline to Te Rerepahupahu Falls.",
+"grade": "Grade 4: Advanced",
+"grades": [
+4
+],
+"grade_n": 4,
+"time": "4 hr 30 min",
+"hours": [
+4.5,
+4.5
+],
+"distance": "10 km to the falls",
+"km": 10.0,
+"way": null,
+"alerts": null,
+"park": "Mount Damper And Waitaanga Conservation Area",
+"day_h": [
+4.5,
+4.5
+],
+"day_km": 10.0,
+"lat": -38.86737,
+"lon": 174.84287,
+"spot": "page",
+"mark": null,
+"straight_km": 239,
+"drive_min": 277,
+"drive_km": 338,
+"road_km": 0.4,
 "ferry": false,
 "boat": false
 },

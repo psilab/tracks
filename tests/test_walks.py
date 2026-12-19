@@ -44,6 +44,12 @@ class Pieces(unittest.TestCase):
         self.assertEqual(placed["c"], (-37.1, 175.1, "park"))
         self.assertNotIn("d", placed)
 
+    def test_a_page_nobody_can_place_is_kept_only_in_the_regions_within_reach(self):
+        rows = [track("near", lat=None, lon=None, place="a"), track("far", lat=None, lon=None, place="b", region="otago")]
+        who = {"origin": {"name": "somewhere", "lat": -36.85, "lon": 174.76}}
+        found = walks.build({"built": "2026-12-20", "sources": {"pages": "DOC"}, "rows": rows}, who, "2026-12-21", ("waikato",))
+        self.assertEqual([row["url"] for row in found["walks"]], ["near"])
+
     def test_marks_come_from_the_yardstick(self):
         who = {"yardstick": [{"track": "x", "score": 6, "felt": "hard", "pages": ["u"]}, {"track": "y", "felt": "fine"}]}
         self.assertEqual(walks.marks(who), {"u": {"score": 6, "felt": "hard"}})

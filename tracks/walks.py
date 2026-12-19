@@ -78,8 +78,12 @@ def marks(who):
     return said
 
 
-def build(pages, who, today):
-    """The whole walks document for the origin in `who`."""
+def build(pages, who, today, near=None):
+    """The whole walks document for the origin in `who`.
+
+    `near` names DOC's regions within reach: a page with no position of its own or of its
+    park is kept only when it is in one of them, since nothing else says how far it is.
+    """
     origin = who["origin"]
     here = (origin["lat"], origin["lon"])
     placed, said, rows = spots(pages["rows"]), marks(who), []
@@ -95,6 +99,8 @@ def build(pages, who, today):
             row["straight_km"] = round(base.straight_km(here, (row["lat"], row["lon"])))
             if row["straight_km"] > REACH_KM:
                 continue
+        elif near is not None and page["region"] not in near:
+            continue
         rows.append(row)
     base.drive(origin, [row for row in rows if row["lat"] is not None])
     for row in rows:

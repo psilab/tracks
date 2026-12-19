@@ -12,7 +12,8 @@ def built():
     huts = json.loads((ROOT / "base" / "doc-huts.json").read_text())["huts"]
     pages = {row["url"]: row for row in json.loads((ROOT / "base" / "doc-pages.json").read_text())["rows"]}
     walks = json.loads((ROOT / "base" / "walks.json").read_text())
-    return page.document(cards.load(ROOT / "places"), measured["routes"], huts, measured["built"], pages, walks)
+    trips = json.loads((ROOT / "base" / "trips.json").read_text())
+    return page.document(cards.load(ROOT / "places"), measured["routes"], huts, measured["built"], pages, walks, trips)
 
 
 class Document(unittest.TestCase):
@@ -51,6 +52,10 @@ class Document(unittest.TestCase):
     def test_walks_are_on_the_page(self):
         self.assertTrue(self.data["walks"])
         self.assertEqual(set(self.data["walks"][0]), set(page.WALK))
+
+    def test_the_rest_of_the_country_is_on_the_page(self):
+        self.assertEqual(set(self.data["trips"][0]), set(page.TRIP))
+        self.assertEqual(set(self.data["far_huts"][0]), set(page.FAR_HUT))
 
 
 class Render(unittest.TestCase):

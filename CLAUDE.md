@@ -45,7 +45,7 @@ above kilometres and climb when judging `fit`.
 
 ## The base
 
-Four machine-made files in `base/`; the docstring of the module that builds each says what its
+Five machine-made files in `base/`; the docstring of the module that builds each says what its
 fields are worth.
 
 - `doc-huts.json`, by `python3 -m tracks base` (`tracks/base.py`): DOC's huts with a rough
@@ -62,6 +62,11 @@ fields are worth.
 - `routes.json`, by `python3 -m tracks routes` (`tracks/routes.py`): the card routes, measured.
 - `walks.json`, by `python3 -m tracks walks` (`tracks/walks.py`): day walks from the pages,
   with a rough drive to each. Rebuild it after `pages`; a test fails when it is older.
+- `trips.json`, by `python3 -m tracks trips` (`tracks/trips.py`): tracks of several days and
+  huts that take bookings, for the whole country, from the pages. No driving and no network.
+  Rebuild it after `pages` and after a card is added or renamed (a hut links to its card); a
+  test fails when it is stale. The Great Walks are a hand-kept list of names in the module:
+  a test counts them in the built file, so a renamed page shows up there.
 
 Driving times. The public router drives slower than people do. `base.drive_to()` mends its
 per-stretch speeds and was set against the one trip whose real time the walkers gave (two
@@ -81,21 +86,23 @@ whose page says "Bookings required".
 ## The cards
 
 `places/<slug>.json`, one a place with a night in a hut; the docstring of `tracks/cards.py` is
-the field reference. Day walks have no cards. Three built files follow from the cards, and a
-test fails when any of them is stale. After a card changes, run what applies, in this order:
+the field reference. Day walks, long tracks and huts far from home have no cards. Four built
+files follow from the cards, and a test fails when any of them is stale. After a card changes, run what applies, in this order:
 
 1. `python3 -m tracks routes`, only when a route's `path` or name changed: it rebuilds
    `base/routes.json`. Routes whose recipe is unchanged keep their line and heights; only new
    ones go to DOC and to the height service (100 points a call, a call a second, 1000 calls a
    day). The drive is asked again for every trailhead.
-2. `python3 -m tracks cards` for `places/README.md`.
-3. `python3 -m tracks page` for `docs/index.html`, from the template `tracks/page.html`. Never
+2. `python3 -m tracks trips`, only when a card was added or renamed.
+3. `python3 -m tracks cards` for `places/README.md`.
+4. `python3 -m tracks page` for `docs/index.html`, from the template `tracks/page.html`. Never
    edit the built page by hand.
 
 To give a route a `path`, list the DOC track pieces near the hut (query the tracks dataset by
 a box around it) and pick the ones the owner's page describes, and the end of the first piece
-as `start`. The dataset's own category and open/closed flag disagree with DOC's pages: do not
-copy them into a card.
+as `start`. When the walk starts where no car goes (a boat landing), `car` in the `path` says
+where the car is left, and the drive is counted to there. The dataset's own category and
+open/closed flag disagree with DOC's pages: do not copy them into a card.
 
 - A fact comes from a page the hut's owner publishes and is listed in `sources`. For a DOC hut
   the tracks to it are the `tracks` of its row in `base/doc-pages.json`. Give each route the
@@ -118,7 +125,10 @@ copy them into a card.
 
 Wide screens and the dark theme are what the walkers use; do not spend time on phones or on
 the light theme. Check a change in a real browser before committing: serve `docs/` on
-127.0.0.1 and look at both tabs. A hash alone does not reload the page; change the query.
+127.0.0.1 and look at every tab. The two country-wide tabs show nothing the pages do not say:
+a hut's own walking time is not known there, only the tracks DOC lists on its page, so the
+table gives those tracks and the filters are named as the sieve they are. A hash alone does
+not reload the page; change the query.
 
 ## Routine
 

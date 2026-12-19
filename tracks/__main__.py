@@ -1,5 +1,5 @@
-"""Command line: `base`, `pages`, `routes` and `walks` rebuild the machine-made data, `reach` lists
-the huts that pass the profile, `cards` and `page` build the two readable pages."""
+"""Command line: `base`, `pages`, `routes`, `walks` and `trips` rebuild the machine-made data,
+`reach` lists the huts that pass the profile, `cards` and `page` build the two readable pages."""
 
 import argparse
 import datetime
@@ -13,6 +13,7 @@ from . import page
 from . import profile as profiles
 from . import reach
 from . import routes
+from . import trips
 from . import walks
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -23,6 +24,7 @@ ROUTES_FILE = ROOT / "base" / "routes.json"
 PAGE_FILE = ROOT / "docs" / "index.html"
 PAGES_FILE = ROOT / "base" / "doc-pages.json"
 WALKS_FILE = ROOT / "base" / "walks.json"
+TRIPS_FILE = ROOT / "base" / "trips.json"
 # DOC's regions a car reaches from Auckland in about three hours; the rest of the country is for trips by air.
 NEAR = ("northland", "auckland", "coromandel", "waikato", "bay-of-plenty", "central-north-island")
 
@@ -75,9 +77,16 @@ def cmd_routes(_):
 
 
 def cmd_walks(_):
-    found = walks.build(json.loads(PAGES_FILE.read_text()), profile(), datetime.date.today().isoformat())
+    found = walks.build(json.loads(PAGES_FILE.read_text()), profile(), datetime.date.today().isoformat(), NEAR)
     WALKS_FILE.write_text(json.dumps(found, ensure_ascii=False, indent=0) + "\n")
     print(f"{len(found['walks'])} walks written to {WALKS_FILE.relative_to(ROOT)}")
+
+
+def cmd_trips(_):
+    found = trips.build(json.loads(PAGES_FILE.read_text()), profile(), datetime.date.today().isoformat(), cards.load(PLACES))
+    TRIPS_FILE.write_text(json.dumps(found, ensure_ascii=False, indent=0) + "\n")
+    print(f"{len(found['tracks'])} tracks of several days and {len(found['huts'])} huts that take bookings "
+          f"written to {TRIPS_FILE.relative_to(ROOT)}")
 
 
 def measured():
@@ -99,10 +108,12 @@ def cmd_page(_):
     huts = json.loads(BASE_FILE.read_text())["huts"]
     built = json.loads(ROUTES_FILE.read_text())["built"]
     day_walks = json.loads(WALKS_FILE.read_text()) if WALKS_FILE.exists() else None
-    data = page.document(cards.load(PLACES), measured(), huts, built, pages(), day_walks)
+    far = json.loads(TRIPS_FILE.read_text()) if TRIPS_FILE.exists() else None
+    data = page.document(cards.load(PLACES), measured(), huts, built, pages(), day_walks, far)
     PAGE_FILE.parent.mkdir(exist_ok=True)
     PAGE_FILE.write_text(page.render(data))
-    print(f"{len(data['places'])} places and {len(data['walks'])} walks written to {PAGE_FILE.relative_to(ROOT)}")
+    print(f"{len(data['places'])} places, {len(data['walks'])} walks, {len(data['trips'])} long tracks and "
+          f"{len(data['far_huts'])} huts across the country written to {PAGE_FILE.relative_to(ROOT)}")
 
 
 def main():
@@ -120,6 +131,7 @@ def main():
     reading.set_defaults(run=cmd_pages)
     commands.add_parser("routes", help="measure the card routes: length, climb, drive to the start").set_defaults(run=cmd_routes)
     commands.add_parser("walks", help="list DOC's day walks within reach, with a rough drive to each").set_defaults(run=cmd_walks)
+    commands.add_parser("trips", help="list tracks of several days and huts that take bookings, country-wide").set_defaults(run=cmd_trips)
     commands.add_parser("cards", help="build places/README.md from the cards").set_defaults(run=cmd_cards)
     commands.add_parser("page", help="build docs/index.html: map, filters, comparison").set_defaults(run=cmd_page)
     args = parser.parse_args()

@@ -8,7 +8,8 @@
   "yardstick": [
     { "track": "Pinnacles Hut", "place": "pinnacles-hut", "felt": "несложно",
       "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/"] },
-    { "track": "Kepler Track", "felt": "не сильно сложно, очень понравилось" },
+    { "track": "Kepler Track", "felt": "не сильно сложно, очень понравилось",
+      "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track/"] },
     { "track": "Crosbies Hut: up Karaka Track, down Karaka and Waiotahi Tracks", "place": "crosbies-hut", "score": 4,
       "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/",
                 "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiotahi-track/"] },

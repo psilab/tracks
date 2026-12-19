@@ -1,7 +1,8 @@
 """The page: `docs/index.html`, a map, filters and a side-by-side comparison.
 
 `python3 -m tracks page` writes it from the cards, `base/routes.json`, the hut positions of the
-base, the grades of `base/doc-pages.json` and the day walks of `base/walks.json`. Everything
+base, the grades of `base/doc-pages.json`, the day walks of `base/walks.json` and the long
+tracks and bookable huts of `base/trips.json`. Everything
 the page shows is inside the file; from the network it takes only the map library and the map
 tiles. `page.html` beside this module is the page with a gap for the data.
 """
@@ -15,9 +16,13 @@ TEMPLATE = pathlib.Path(__file__).with_name("page.html")
 GAP = "/*DATA*/"
 WALK = ("url", "title", "park", "region", "intro", "grade", "grades", "grade_n", "time", "hours", "distance", "km",
         "way", "day_h", "day_km", "alerts", "lat", "lon", "spot", "drive_min", "road_km", "boat", "mark")
+TRIP = ("url", "title", "park", "region", "island", "intro", "grade", "grades", "time", "days", "distance", "km", "way",
+        "alerts", "lat", "lon", "huts", "booked", "all_booked", "great_walk", "mark")
+FAR_HUT = ("url", "title", "park", "region", "island", "intro", "category", "bunks", "book_url", "alerts", "lat", "lon",
+           "tracks", "walk_h", "grade_n", "great_walk", "card")
 
 
-def document(cards, measured, huts, built, pages, walks=None):
+def document(cards, measured, huts, built, pages, walks=None, trips=None):
     """What the page needs, as one object. `pages` maps a DOC page address to its row."""
     spots = {h["id"]: [h["lat"], h["lon"]] for h in huts}
     places = []
@@ -43,6 +48,9 @@ def document(cards, measured, huts, built, pages, walks=None):
         "walks": [{key: row[key] for key in WALK} for row in (walks or {}).get("walks", [])],
         "walks_built": (walks or {}).get("built"),
         "pages_read": (walks or {}).get("pages_read"),
+        "trips": [{key: row[key] for key in TRIP} for row in (trips or {}).get("tracks", [])],
+        "far_huts": [{key: row[key] for key in FAR_HUT} for row in (trips or {}).get("huts", [])],
+        "trips_read": (trips or {}).get("pages_read"),
     }
 
 
