@@ -27,10 +27,11 @@ difficulty is explained to them: "easier than Pinnacles", "like Pirongia".
   kept in `README.md` and in each built file's `sources`.
 - Facts about a hut that its owner publishes (DOC page, club site), with a link.
 - Nothing copied from Hut Bagger (hutbagger.co.nz). It is a one-person site built from its
-  members' contributions, it states no terms for reuse, and it shows nothing without an account.
+  members' contributions. Its pages are drawn by script, so a plain fetch sees only an empty
+  shell with a login form: read it in a browser.
   It may point at a hut worth looking up; the facts then come from the owner's page.
-- A request to an outside service carries hut coordinates and the city-centre origin, nothing
-  about the people.
+- A request to an outside service carries hut coordinates and the starting point, under a
+  generic client name. Nothing about the people or this project.
 
 ## The base
 
