@@ -15,7 +15,10 @@ difficulty is explained to them: "easier than Pinnacles", "like Pirongia".
 
 - Never commit trip dates, bookings or money. A dated plan tells strangers when the house is
   empty. The season plan and cost estimates live outside this repository.
-- The origin is "Auckland city centre". Never a home address or suburb.
+- Driving times start from the point in `profile.local.json`, which git ignores. The committed
+  `profile.json` carries Auckland city centre as the fallback, and a built file names its origin
+  without coordinates. Never commit the real starting point, its suburb or an address, and never
+  name it in a commit message.
 - Past trips, statuses and ratings may be committed.
 
 ## What may go in, and from where

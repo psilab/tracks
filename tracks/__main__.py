@@ -6,13 +6,14 @@ import json
 import pathlib
 
 from . import base
+from . import profile as profiles
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE_FILE = ROOT / "base" / "doc-huts.json"
 
 
 def profile():
-    return json.loads((ROOT / "profile.json").read_text())
+    return profiles.load(ROOT)
 
 
 def cmd_base(_):

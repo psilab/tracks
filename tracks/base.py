@@ -2,7 +2,8 @@
 
 `build()` reads DOC's open huts dataset, keeps the huts within `REACH_KM` of the origin in
 `profile.json` as the crow flies, asks a public router for the driving time to each, and returns
-the document that `python3 -m tracks base` writes to `base/doc-huts.json`.
+the document that `python3 -m tracks base` writes to `base/doc-huts.json`. That document names
+the origin and leaves its coordinates out: the real one is private (see `profile.py`).
 
 What a row is worth:
 
@@ -30,7 +31,7 @@ HUTS_URL = (
     "DOC_Huts_Open_Data/FeatureServer/0/query"
 )
 ROUTER_URL = "https://router.project-osrm.org/table/v1/driving/"
-AGENT = "tracks-catalogue (personal hut list; github.com/psilab/tracks)"
+AGENT = "hut-list-builder"
 
 REACH_KM = 300  # as the crow flies; generous, the driving time does the real cut
 ROUTER_BATCH = 80  # the public router takes 100 points a call
@@ -137,7 +138,7 @@ def build(profile, today):
     huts.sort(key=lambda h: (h["ferry"], h["drive_min"] is None, h["drive_min"] or 0))
     return {
         "built": today,
-        "origin": origin,
+        "origin": origin["name"],
         "sources": {
             "huts": "DOC Huts, Department of Conservation, CC BY 4.0",
             "driving": "OSRM public router over OpenStreetMap data, ODbL",
