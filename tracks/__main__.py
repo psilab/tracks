@@ -1,4 +1,4 @@
-"""Command line: `python3 -m tracks base` rebuilds the base, `python3 -m tracks reach` prints it."""
+"""Command line: `base` rebuilds the base, `reach` lists what passes the profile, `cards` builds the page."""
 
 import argparse
 import datetime
@@ -6,12 +6,14 @@ import json
 import pathlib
 
 from . import base
+from . import cards
 from . import profile as profiles
 from . import reach
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE_FILE = ROOT / "base" / "doc-huts.json"
 BOOKABLE_FILE = ROOT / "base" / "doc-bookable.json"
+PLACES = ROOT / "places"
 
 
 def profile():
@@ -38,6 +40,12 @@ def cmd_reach(args):
     print(f"Booking checked {listed['checked']} for: {', '.join(listed['regions'])}.")
 
 
+def cmd_cards(_):
+    loaded = cards.load(PLACES)
+    (PLACES / "README.md").write_text(cards.render(loaded))
+    print(f"{len(loaded)} cards written to places/README.md")
+
+
 def main():
     parser = argparse.ArgumentParser(prog="tracks")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -46,6 +54,7 @@ def main():
     listing.add_argument("--minutes", type=int, help="driving limit; default is the profile's one-night limit")
     listing.add_argument("--all", action="store_true", help="include huts that take no bookings")
     listing.set_defaults(run=cmd_reach)
+    commands.add_parser("cards", help="build places/README.md from the cards").set_defaults(run=cmd_cards)
     args = parser.parse_args()
     args.run(args)
 

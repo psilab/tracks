@@ -27,9 +27,12 @@ difficulty is explained to them: "easier than Pinnacles", "like Pirongia".
   kept in `README.md` and in each built file's `sources`.
 - Facts about a hut that its owner publishes (DOC page, club site), with a link.
 - Nothing copied from Hut Bagger (hutbagger.co.nz). It is a one-person site built from its
-  members' contributions. Its pages are drawn by script, so a plain fetch sees only an empty
-  shell with a login form: read it in a browser.
-  It may point at a hut worth looking up; the facts then come from the owner's page.
+  members' contributions, and its terms say nothing about reuse, which is not consent. It may
+  point at a hut worth looking up (its hut notes sometimes carry the owner's booking link);
+  the facts then come from the owner's page. The site's own data address answers a plain
+  request without signing in, so no browser is needed, but keep to a handful of huts with a
+  pause between calls, and keep only hut facts, never members' names, comments or photos.
+  Anything wider, regular, or stored here needs the owner's yes first.
 - A request to an outside service carries hut coordinates and the starting point, under a
   generic client name. Nothing about the people or this project.
 
@@ -49,6 +52,19 @@ what each field is worth. Two things to remember when reading it:
 
 The public router asks for at most one call a second and takes 100 points a call. A rebuild is
 two calls. Do not loop it.
+
+## The cards
+
+`places/<slug>.json`, one a place; the docstring of `tracks/cards.py` is the field reference.
+`python3 -m tracks cards` builds `places/README.md`, and a test fails when that page is stale.
+
+- A fact comes from a page the hut's owner publishes and is listed in `sources`. DOC draws its
+  "Tracks to this hut" list and its alerts by script: take the track addresses from the hut
+  page in a browser, then the track pages read as plain pages.
+- What the pages do not say goes into `gaps` in plain words. An unread alert is a gap and an
+  alert at once.
+- `fit` and `versus` are judgment against `profile.json`; say whose estimate it is.
+- A hut enters only if a stranger can book it. Member-only and locked huts get no card.
 
 ## Routine
 

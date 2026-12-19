@@ -1,0 +1,116 @@
+{
+ "slug": "crosbies-hut",
+ "name": "Crosbies Hut",
+ "doc_id": "THAMESCO-HS01-HT01",
+ "owner": "DOC",
+ "area": "Coromandel Forest Park, хребет над Thames",
+ "status": "want",
+ "fit": "edge",
+ "verdict": "Небольшая хижина с круговым видом, но до неё пять часов в одну сторону любым треком, у которого DOC указывает время. Это заметно длиннее всего, что вы называли. Из шести подходов самый надёжный по описанию Waiotahi: хорошо набитый, с ровным подъёмом, годится в любую погоду.",
+ "versus": "Длиннее и тяжелее Pinnacles: 5 часов против 3. Оценка моя; DOC пишет «нужна хорошая физическая форма».",
+ "drive": {
+  "rough_min": 151,
+  "start": "Шесть начал. Со стороны побережья Thames: Waiotahi Road, Karaka Road, Te Puru Creek Road, Waiomu Valley Road. Из долины Kauaeranga: кемпинг Booms Flat. С перевала дороги Tapu–Coroglen (машину на ночь оставлять не советуют)."
+ },
+ "routes": [
+  {
+   "name": "Waiotahi Track",
+   "from": "Waiotahi Road, Thames",
+   "km": 13,
+   "time": "5 ч до хижины",
+   "note": "«Хорошо набитый», ровный подъём, только мелкие боковые ручьи, «хороший подход в любую погоду»."
+  },
+  {
+   "name": "Te Puru Track",
+   "from": "Te Puru Creek Road",
+   "km": 8.9,
+   "time": "5 ч до хижины",
+   "note": "Круто до гребня, несколько переходов через ручей, бывает грязно. После сильного дождя не ходить."
+  },
+  {
+   "name": "Waiomu Valley Track",
+   "from": "конец асфальта Waiomu Valley Road",
+   "km": 9.6,
+   "time": "5 ч до хижины",
+   "note": "Первый час по обустроенной Kauri Grove Walk с мостами, дальше круто на гребень."
+  },
+  {
+   "name": "Tapu Summit to Crosbies Hut Track",
+   "from": "перевал дороги Tapu–Coroglen",
+   "km": null,
+   "time": "не указано",
+   "note": "Наименьший набор высоты и ни одного брода, но бывает очень грязно; указатель с дороги плохо виден, парковка маленькая."
+  },
+  {
+   "name": "Booms Tramping Track",
+   "from": "кемпинг Booms Flat, долина Kauaeranga",
+   "km": null,
+   "time": "не указано целиком: 6 км до развилки с Karaka Track плюс около 30 минут",
+   "note": "«Трудный трек», местами круто, в сырость скользко и грязно."
+  },
+  {
+   "name": "Karaka Track",
+   "from": "Karaka Road, Thames",
+   "km": null,
+   "time": "2 ч 30 мин до развилки с Waiotahi; дальше не указано",
+   "note": "Неровный, заросший, болотистый, брод через Karaka Stream без моста. DOC: «для опытных»."
+  }
+ ],
+ "side_trips": [],
+ "hut": {
+  "bunks": 10,
+  "has": "Хижина 2010 года с панорамой, туалет, вода из бака.",
+  "lacks": "Вода зависит от дождя. Плиты и света нет.",
+  "bring": "Горелку, посуду, свет, в сухой сезон воду на всё время.",
+  "note": null
+ },
+ "booking": {
+  "required": true,
+  "by": "по койкам",
+  "url": "https://bookings.doc.govt.nz/Web/Default.aspx#!park/714/",
+  "adult_nzd": {
+   "1 мая – 30 сентября": "28",
+   "1 октября – 30 апреля": "32 в будни, 34 в выходные",
+   "1 декабря – 29 февраля": "36 в будни, 38 в выходные"
+  },
+  "note": "Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают."
+ },
+ "alerts": [],
+ "rules": "Собак в хижину нельзя, рядом есть будки.",
+ "gaps": [
+  "DOC не указывает на страницах этих треков ступень сложности по новой шкале.",
+  "Для трёх подходов из шести DOC не даёт времени до хижины.",
+  "Время в дороге примерное: до ближайшей к хижине точки на дороге, а не до парковки. До какого из шести начал посчитано, неизвестно."
+ ],
+ "sources": [
+  {
+   "title": "DOC, Crosbies Hut",
+   "url": "https://www.doc.govt.nz/link/1e30356c4bb446feb46ff2f548ca0543.aspx"
+  },
+  {
+   "title": "DOC, Waiotahi Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiotahi-track/"
+  },
+  {
+   "title": "DOC, Te Puru Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/te-puru-track/"
+  },
+  {
+   "title": "DOC, Waiomu Valley Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiomu-track/"
+  },
+  {
+   "title": "DOC, Tapu Summit to Crosbies Hut Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/tapu-summit-to-crosbies-hut-track/"
+  },
+  {
+   "title": "DOC, Booms Tramping Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/booms-tramping-track/"
+  },
+  {
+   "title": "DOC, Karaka Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/"
+  }
+ ],
+ "checked": "2026-12-19"
+}

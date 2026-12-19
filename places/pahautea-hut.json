@@ -1,0 +1,97 @@
+{
+ "slug": "pahautea-hut",
+ "name": "Pāhautea Hut",
+ "doc_id": "MPIRONGA-HS02-HT02",
+ "owner": "DOC",
+ "area": "Pirongia Forest Park, у вершины Mt Pirongia, Waikato",
+ "status": "done-mountain",
+ "fit": "edge",
+ "verdict": "На Pirongia вы уже были и назвали её «посложнее». Ночёвка в хижине делит гору на два дня. Самый короткий подход, Hihikiwi, идёт по настилам и ступеням без цепей, но начинается с дальней, западной стороны горы.",
+ "versus": "Это сама мерка «посложнее» (ваша оценка). Каким треком вы шли, я не знаю.",
+ "drive": {
+  "rough_min": 178,
+  "start": "Три начала: Corcoran Road (Tirohanga), Grey Road (Mahaukura), Pirongia West Road (Hihikiwi). До западного начала ехать дольше; время до каждого не посчитано."
+ },
+ "routes": [
+  {
+   "name": "Hihikiwi Track",
+   "from": "Pirongia West Road, около 7 км от съезда с Te Rauamoa Road",
+   "km": null,
+   "time": "не указано; DOC называет его «самым коротким треком к хижине и вершине»",
+   "note": "Сначала круто, потом ровный подъём, местами грязь, настил и ступени до самой хижины. Цепей нет."
+  },
+  {
+   "name": "Tirohanga Track",
+   "from": "парковка в конце Corcoran Road",
+   "km": null,
+   "time": "не указано; кольцо Tirohanga + Mahaukura 17 км, 8–11 ч",
+   "note": "Ступени, потом тропа по скале: неровно, цепи на трудных местах, обрывы, бывает очень грязно."
+  },
+  {
+   "name": "Mahaukura Track",
+   "from": "парковка Grey Road",
+   "km": null,
+   "time": "не указано",
+   "note": "Неровно, крутые спуски, цепи на трудных местах, грязь."
+  },
+  {
+   "name": "Bell Track",
+   "from": "парковка Kaniwhaniwha, Limeworks Loop Road",
+   "km": null,
+   "time": "не указано",
+   "note": "Без цепей, после середины грязно. На странице хижины висит предупреждение «Bell Track closed»."
+  }
+ ],
+ "side_trips": [
+  "Вершина Pirongia: 30 минут от хижины."
+ ],
+ "hut": {
+  "bunks": 20,
+  "has": "Нары с матрасами в двух спальнях, вода, навес для тех, кто с палаткой.",
+  "lacks": "Нет отопления и плиты.",
+  "bring": "Горелку, тёплую и непромокаемую одежду, еду с запасом на лишнюю ночь. На горе часто дождь, воду по пути найти трудно.",
+  "note": null
+ },
+ "booking": {
+  "required": true,
+  "by": "по койкам",
+  "url": "https://bookings.doc.govt.nz/Web/Default.aspx#!park/846/",
+  "adult_nzd": {
+   "круглый год": "15"
+  },
+  "note": "Backcountry Hut Pass принимают."
+ },
+ "alerts": [
+  "«Bell Track closed» на странице хижины; причину и срок я не прочитал."
+ ],
+ "rules": "Костры запрещены. DOC пишет: нужна хорошая физическая форма.",
+ "gaps": [
+  "DOC не указывает на страницах этих треков ступень сложности по новой шкале.",
+  "DOC не даёт время и длину ни одного трека до хижины целиком.",
+  "Время в дороге до каждого из трёх начал не посчитано; время в дороге примерное: до ближайшей к хижине точки на дороге, а не до парковки.",
+  "Неизвестно, каким треком вы поднимались и ночевали ли в хижине."
+ ],
+ "sources": [
+  {
+   "title": "DOC, Pāhautea Hut",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/pahautea-hut/"
+  },
+  {
+   "title": "DOC, Hihikiwi Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/hihikiwi-track/"
+  },
+  {
+   "title": "DOC, Tirohanga Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/tirohanga-track/"
+  },
+  {
+   "title": "DOC, Mahaukura Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/mahaukura-track/"
+  },
+  {
+   "title": "DOC, Bell Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/bell-track/"
+  }
+ ],
+ "checked": "2026-12-19"
+}

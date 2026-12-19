@@ -1,0 +1,74 @@
+{
+ "slug": "peach-cove-hut",
+ "name": "Peach Cove Hut",
+ "doc_id": "BREAMHDT-HS01-HT01",
+ "owner": "DOC",
+ "area": "Bream Head Scenic Reserve, Whangārei Heads, Northland",
+ "status": "want",
+ "fit": "yes",
+ "verdict": "Самая короткая ночёвка в списке: час ходьбы до бухты с пляжем. Идти недолго, но круто: много узких ступеней, после дождя скользко. Хижина простая: без печки и без плиты, воды может не хватить.",
+ "versus": "По длине намного легче Pinnacles (1 час против 3), по крутизне похоже. Оценка моя, по описанию DOC.",
+ "drive": {
+  "rough_min": 160,
+  "start": "Парковка Peach Cove на Ocean Beach Road, примерно 4 км по дороге, указатель справа. Ставить машину сразу за въездом: дальше частный проезд."
+ },
+ "routes": [
+  {
+   "name": "Peach Cove Track",
+   "from": "парковка Peach Cove",
+   "km": null,
+   "time": "1 ч до хижины; весь трек DOC называет «3 часа туда и обратно»",
+   "note": "Несколько крутых подъёмов, много крутых узких ступеней, корни, после дождя скользко, у скальных выходов обрывы. Тропа переваливает гребень Bream Head и спускается к бухте."
+  },
+  {
+   "name": "Te Whara Track",
+   "from": "парковка Ocean Beach или Urquharts Bay",
+   "km": 7.5,
+   "time": "3 ч до хижины; весь трек 5–6 ч в одну сторону",
+   "note": "Перепад ±456 м, много лестниц, лазание по корням, обрывы. Не кольцо: нужна вторая машина или возвращение по дороге."
+  }
+ ],
+ "side_trips": [
+  "Гребень Te Whara / Bream Head: 7,5 км, 5–6 ч в одну сторону, только в сухой день."
+ ],
+ "hut": {
+  "bunks": 8,
+  "has": "Нары с матрасами, бак с дождевой водой (воду кипятить или фильтровать), уличный туалет, кое-какие кастрюли.",
+  "lacks": "Нет плиты, нет отопления. Воды может быть мало.",
+  "bring": "Газовую горелку, воду, свет.",
+  "note": "Хижина заперта, код приходит после оплаты."
+ },
+ "booking": {
+  "required": true,
+  "by": "по койкам",
+  "url": "https://bookings.doc.govt.nz/Web/Default.aspx#!park/753/2502",
+  "adult_nzd": {
+   "1 мая – 30 сентября": "28",
+   "1 октября – 30 апреля": "32 в будни, 34 в выходные",
+   "1 декабря – 29 февраля": "36 в будни, 38 в выходные"
+  },
+  "note": "Летняя полоса цен на странице DOC накладывается на полосу «октябрь – апрель»; для декабря–февраля действует, судя по всему, более дорогая. Backcountry Hut Pass принимают только с 1 мая по 30 сентября."
+ },
+ "alerts": [],
+ "rules": "Собаки, костры (в том числе на пляже) и палатки в заповеднике запрещены.",
+ "gaps": [
+  "DOC не указывает на страницах этих треков ступень сложности по новой шкале.",
+  "Длину Peach Cove Track DOC не указывает.",
+  "Время в дороге примерное: до ближайшей к хижине точки на дороге, а не до парковки."
+ ],
+ "sources": [
+  {
+   "title": "DOC, Peach Cove Hut",
+   "url": "https://www.doc.govt.nz/link/9a059aeadb084bba9eab4cd4fd0bd178.aspx"
+  },
+  {
+   "title": "DOC, Peach Cove Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/whangarei-heads-area/things-to-do/peach-cove-track/"
+  },
+  {
+   "title": "DOC, Te Whara Track",
+   "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/whangarei-heads-area/things-to-do/te-whara-track/"
+  }
+ ],
+ "checked": "2026-12-19"
+}
