@@ -38,6 +38,17 @@ class Pieces(unittest.TestCase):
         self.assertEqual(parks.plain("  WAITAKERE  WEST Regional Park"), parks.plain("Waitākere West Regional Park"))
         self.assertEqual(parks.slug("Āwhitu Regional Park"), "awhitu-regional-park")
 
+    def test_the_spelling_of_a_name_does_not_hang_on_a_metre(self):
+        longer = parks.stretch(feature("Red track", "Open", line(-36.9, 174.5, 1, 0, steps=10)))
+        shorter = parks.stretch(feature("Red Track", "Open", line(-36.9, 174.5, 1.00001, 0, steps=10)))
+        self.assertEqual(parks.spelling([longer, shorter], "name"), "Red Track")
+        self.assertEqual(parks.spelling([shorter, longer], "name"), "Red Track")
+        much = parks.stretch(feature("Red track", "Open", line(-36.9, 174.5, 1, 0, steps=30)))
+        self.assertEqual(parks.spelling([much, shorter], "name"), "Red track")
+        shouted = parks.stretch(feature("RED TRACK", "Open", line(-36.9, 174.5, 1, 0, steps=30)))
+        self.assertEqual(parks.spelling([shouted, shorter], "name"), "Red Track")
+        self.assertEqual(parks.spelling([shouted], "name"), "Red Track")
+
     def test_a_stretch_not_yet_built_is_left_out(self):
         self.assertIsNone(parks.stretch(feature("New Track", "New Track", line(-36.9, 174.5, 1, 0))))
         self.assertIsNone(parks.stretch(feature("Planned Track", "Proposed", line(-36.9, 174.5, 1, 0))))

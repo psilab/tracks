@@ -365,11 +365,15 @@ def gather(stretches):
 
 
 def spelling(pieces, field):
-    """The spelling most of the length carries; mixed case beats capitals."""
+    """The spelling most of the length carries; mixed case beats capitals.
+
+    Lengths within ten metres of each other count as equal, and then the spelling with more
+    capital letters wins: the choice must not hang on the last digit of a sum.
+    """
     weight = collections.Counter()
     for piece in pieces:
         weight[piece[field]] += sum(length_km(path) for path in piece["paths"])
-    best = max(weight, key=lambda text: (not text.isupper(), weight[text], text))
+    best = max(weight, key=lambda text: (not text.isupper(), round(weight[text], 2), sum(c.isupper() for c in text), text))
     return best.title() if best.isupper() else best
 
 
