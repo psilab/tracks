@@ -1,20 +1,21 @@
 {
   "party": 2,
-  "origin": { "name": "Auckland city centre", "lat": -36.8485, "lon": 174.7633 },
+  "origin": { "name": "Browns Bay", "lat": -36.7165, "lon": 174.748 },
   "drive_max_min": { "day_walk": 120, "one_night": 180 },
   "sleep": { "huts": true, "tents": false, "booking_only": true },
   "pace": "as signposted",
+  "pace_said": "Kepler: три дня из четырёх прошли по времени на указателях; день с долгим спуском занял намного больше, болят колени. Просят особо это не учитывать: «просто дольше иду». На Pirongia долго было перелезать через корни.",
   "prefer": { "loops": "a round trip over there-and-back, unless it is much harder" },
   "yardstick": [
-    { "track": "Pinnacles Hut", "place": "pinnacles-hut", "felt": "несложно",
+    { "track": "Pinnacles Hut: Kauaeranga Kauri Trail there and back", "place": "pinnacles-hut", "score": 4, "felt": "несложно",
       "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/kauaeranga-kauri-trail/"] },
-    { "track": "Kepler Track", "felt": "не сильно сложно, очень понравилось",
+    { "track": "Kepler Track", "score": 5, "felt": "не сильно сложно, очень понравилось; 5 только потому, что это четыре дня",
       "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track/"] },
     { "track": "Crosbies Hut: up Karaka Track, down Karaka and Waiotahi Tracks", "place": "crosbies-hut", "score": 4,
       "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/karaka-track/",
                 "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/coromandel-forest-park/things-to-do/waiotahi-track/"] },
     { "track": "Mt Pirongia by Tirohanga Track", "place": "pahautea-hut", "score": 6,
-      "felt": "сложнее и дольше, чем в описании трека",
+      "felt": "не то чтобы сложно, просто долго перелезать через корни, и устаёшь больше; вышло дольше, чем в описании трека",
       "pages": ["https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/pirongia-forest-park/things-to-do/tirohanga-track/"] }
   ],
   "drive_check": { "place": "pinnacles-hut", "route": "Webb Creek Track", "real_min": 120 }

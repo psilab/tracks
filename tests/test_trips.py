@@ -2,7 +2,7 @@ import json
 import pathlib
 import unittest
 
-from tracks import cards, profile, trips
+from tracks import profile, trips
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://www.doc.govt.nz/"
@@ -76,9 +76,8 @@ class Build(unittest.TestCase):
             hut("Free Hut", ["Long Route"], booking="Bookings not required - first come, first served"),
         ]
         self.doc = trips.build(pages(*rows), {"yardstick": [{"felt": "понравилось", "pages": [SITE + "Kepler Track"]}]},
-                               "2026-12-21", [{"name": "Far Hut", "slug": "far-hut"}])
+                               "2026-12-21")
         self.tracks = {row["title"]: row for row in self.doc["tracks"]}
-        self.huts = {row["title"]: row for row in self.doc["huts"]}
 
     def test_only_tracks_of_several_days_are_listed(self):
         self.assertEqual(set(self.tracks), {"Kepler Track", "Long Route"})
@@ -97,26 +96,6 @@ class Build(unittest.TestCase):
         self.assertEqual(self.tracks["Kepler Track"]["mark"], {"felt": "понравилось"})
         self.assertIsNone(self.tracks["Long Route"]["mark"])
 
-    def test_only_huts_that_take_bookings_are_listed(self):
-        self.assertEqual(set(self.huts), {"Luxmore Hut", "Iris Burn Hut", "Far Hut"})
-
-    def test_a_huts_tracks_short_ones_first_and_unread_ones_left_out(self):
-        legs = self.huts["Luxmore Hut"]["tracks"]
-        self.assertEqual([leg["title"] for leg in legs], ["Day Track", "There And Back", "Kepler Track"])
-        self.assertEqual([leg["multi"] for leg in legs], [False, False, True])
-
-    def test_the_sieve_takes_the_shortest_and_the_easiest_day_track(self):
-        self.assertEqual(self.huts["Luxmore Hut"]["walk_h"], 4)
-        self.assertEqual(self.huts["Luxmore Hut"]["grade_n"], 2)
-
-    def test_a_hut_on_long_tracks_only_has_no_walk_time_but_has_their_grade(self):
-        self.assertIsNone(self.huts["Far Hut"]["walk_h"])
-        self.assertEqual(self.huts["Far Hut"]["grade_n"], 5)
-
-    def test_a_hut_is_linked_to_its_card(self):
-        self.assertEqual(self.huts["Far Hut"]["card"], "far-hut")
-        self.assertIsNone(self.huts["Luxmore Hut"]["card"])
-
 
 class Built(unittest.TestCase):
     @classmethod
@@ -124,18 +103,13 @@ class Built(unittest.TestCase):
         cls.doc = json.loads((ROOT / "base" / "trips.json").read_text())
         cls.pages = json.loads((ROOT / "base" / "doc-pages.json").read_text())
 
-    def test_it_is_what_the_pages_and_the_cards_make_today(self):
-        again = trips.build(self.pages, profile.load(ROOT), self.doc["built"], cards.load(ROOT / "places"))
+    def test_it_is_what_the_pages_make_today(self):
+        again = trips.build(self.pages, profile.load(ROOT), self.doc["built"])
         self.assertEqual(self.doc, again, "run: python3 -m tracks trips")
 
     def test_every_great_walk_is_found(self):
         found = {row["title"] for row in self.doc["tracks"] if row["great_walk"]}
         self.assertEqual(len(found), len(trips.GREAT_WALKS), sorted(found))
-
-    def test_the_card_huts_are_linked(self):
-        linked = {row["card"] for row in self.doc["huts"] if row["card"]}
-        mine = {card["slug"] for card in cards.load(ROOT / "places") if card["doc_id"]}
-        self.assertEqual(linked, mine)
 
 
 if __name__ == "__main__":

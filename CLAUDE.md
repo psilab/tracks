@@ -1,6 +1,7 @@
 # Working in this repository
 
-A personal catalogue of places to walk to in New Zealand, for two people who live in Auckland.
+A personal catalogue of places to walk to in New Zealand, for two people who live in Auckland
+(Browns Bay).
 `README.md` (Russian) is the overview. This file holds what a maintainer needs beyond it.
 
 ## Who it is for
@@ -10,19 +11,20 @@ repeating numbers. In short: two walkers with little experience who keep to sign
 at most 3 hours of driving for an overnight trip and 2 hours for a day walk, huts only, and only
 huts that can be booked, whoever owns them. They prefer a round trip to going back the same
 way, unless it is much harder. Their finished tracks in `yardstick` are how difficulty is
-explained to them: "easier than Crosbies", "like Pirongia". Two of those carry their own score
-out of ten, and the scores say something the figures do not: the shorter, lower track over rock
-and chains felt harder to them than the long one on a plain path. Weigh the ground under foot
-above kilometres and climb when judging `fit`.
+explained to them: "easier than Crosbies", "like Pirongia". Each carries their own score out
+of ten, and the scores say something the figures do not: the shorter, lower track over roots
+and rock got a 6 where the long one on a plain path got a 4. In their words it was not hard,
+it was slow: climbing over roots takes time and tires more, and a long descent takes them much
+longer than the sign says (knees). They ask not to make much of it: neither rules a place out.
+So weigh the ground under foot above kilometres and climb when judging `fit`, and where the
+ground is rough or the descent long, say that it will take them longer than DOC's time.
 
 ## The repository is public
 
 - Never commit trip dates, bookings or money. A dated plan tells strangers when the house is
   empty. The season plan and cost estimates live outside this repository.
-- Driving times start from the point in `profile.local.json`, which git ignores. The committed
-  `profile.json` carries Auckland city centre as the fallback, and a built file names its origin
-  without coordinates. Never commit the real starting point, its suburb or an address, and never
-  name it in a commit message.
+- Driving times start from the centre of Browns Bay, which the walkers agreed to name
+  (20 December 2026). That is as close as it gets: never a street or an address.
 - Past trips, statuses and ratings may be committed.
 
 ## What may go in, and from where
@@ -33,20 +35,28 @@ above kilometres and climb when judging `fit`.
   track and hut pages open. It closes `/api/`, which is where the pages' scripts fetch alert
   texts from, so a program never reads alerts; a person-driven browser does (see the cards).
 - Facts about a hut that its owner publishes (DOC page, club site), with a link.
-- Nothing copied from Hut Bagger (hutbagger.co.nz). It is a one-person site built from its
-  members' contributions, and its terms say nothing about reuse, which is not consent. It may
-  point at a hut worth looking up (its hut notes sometimes carry the owner's booking link);
-  the facts then come from the owner's page. The site's own data address answers a plain
-  request without signing in, so no browser is needed, but keep to a handful of huts with a
-  pause between calls, and keep only hut facts, never members' names, comments or photos.
-  Anything wider, regular, or stored here needs the owner's yes first.
+- From Hut Bagger (hutbagger.co.nz), the list of huts DOC does not run, facts only: name,
+  position, bunks, land, the address of the hut's page there. It is a one-person site built
+  from its members' contributions; it has no robots file and its terms are silent on automated
+  reading and on reuse. The walkers decided to read it without asking the owner (20 December
+  2026). What a member wrote or shot stays there: the hut note, comments, photographs,
+  ratings and names never come here. The note is read and boiled down to key-word flags and
+  the web addresses it gives (`tracks/others.py`). One slow pass, a call every 2.5 seconds
+  under the plain client name, no signing in; run it again only when the list is stale, not
+  on a schedule. A card for such a hut still takes its facts from the owner's own site.
+- Nothing read by a program from Auckland Council's website (aucklandcouncil.govt.nz). Its
+  terms forbid automated tools unless one runs a public search engine or holds the council's
+  written permission, so its regional-park walks are not here. Its terms do allow reproducing
+  material for information with the source named, so facts a person reads there may go into
+  a card. For a list, look to the council's open-data portal or to OpenStreetMap, and read
+  the licence first.
 - A request to an outside service carries hut coordinates and the starting point, under a
   generic client name. Nothing about the people or this project.
 
 ## The base
 
-Five machine-made files in `base/`; the docstring of the module that builds each says what its
-fields are worth.
+Seven machine-made files in `base/`; the docstring of the module that builds each says what
+its fields are worth.
 
 - `doc-huts.json`, by `python3 -m tracks base` (`tracks/base.py`): DOC's huts with a rough
   drive. `drive_min` is to the nearest road point, not to the trailhead. Treat it as a sieve
@@ -62,11 +72,18 @@ fields are worth.
 - `routes.json`, by `python3 -m tracks routes` (`tracks/routes.py`): the card routes, measured.
 - `walks.json`, by `python3 -m tracks walks` (`tracks/walks.py`): day walks from the pages,
   with a rough drive to each. Rebuild it after `pages`; a test fails when it is older.
-- `trips.json`, by `python3 -m tracks trips` (`tracks/trips.py`): tracks of several days and
-  huts that take bookings, for the whole country, from the pages. No driving and no network.
-  Rebuild it after `pages` and after a card is added or renamed (a hut links to its card); a
+- `trips.json`, by `python3 -m tracks trips` (`tracks/trips.py`): tracks of several days for
+  the whole country, from the pages. No driving and no network. Rebuild it after `pages`; a
   test fails when it is stale. The Great Walks are a hand-kept list of names in the module:
   a test counts them in the built file, so a renamed page shows up there.
+- `other-huts.json`, by `python3 -m tracks others --raw DIR` (`tracks/others.py`): the huts
+  DOC does not run, from Hut Bagger. `DIR` is a folder outside the repository where each
+  answer is kept, so the parsing can be reworked without asking the site again.
+- `huts.json`, by `python3 -m tracks huts` (`tracks/huts.py`): every hut in the country, DOC's
+  from the pages and the rest from `other-huts.json`, with a rough drive to the ones on the
+  North Island (a handful of router calls). Rebuild it after `pages`, after `others`, and
+  after a card is added or renamed (a hut links to its card); a test fails when anything but
+  the driving is stale.
 
 Driving times. The public router drives slower than people do. `base.drive_to()` mends its
 per-stretch speeds and was set against the one trip whose real time the walkers gave (two
@@ -87,13 +104,14 @@ whose page says "Bookings required".
 
 `places/<slug>.json`, one a place with a night in a hut; the docstring of `tracks/cards.py` is
 the field reference. Day walks, long tracks and huts far from home have no cards. Four built
-files follow from the cards, and a test fails when any of them is stale. After a card changes, run what applies, in this order:
+files follow from the cards, and a test fails when any of them is stale. After a card changes,
+run what applies, in this order:
 
 1. `python3 -m tracks routes`, only when a route's `path` or name changed: it rebuilds
    `base/routes.json`. Routes whose recipe is unchanged keep their line and heights; only new
    ones go to DOC and to the height service (100 points a call, a call a second, 1000 calls a
    day). The drive is asked again for every trailhead.
-2. `python3 -m tracks trips`, only when a card was added or renamed.
+2. `python3 -m tracks huts`, only when a card was added or renamed.
 3. `python3 -m tracks cards` for `places/README.md`.
 4. `python3 -m tracks page` for `docs/index.html`, from the template `tracks/page.html`. Never
    edit the built page by hand.
@@ -125,15 +143,15 @@ open/closed flag disagree with DOC's pages: do not copy them into a card.
 
 Wide screens and the dark theme are what the walkers use; do not spend time on phones or on
 the light theme. Check a change in a real browser before committing: serve `docs/` on
-127.0.0.1 and look at every tab. The two country-wide tabs show nothing the pages do not say:
-a hut's own walking time is not known there, only the tracks DOC lists on its page, so the
-table gives those tracks and the filters are named as the sieve they are. A hash alone does
+127.0.0.1 and look at every tab. The two country-wide tabs show nothing the sources do not
+say: a hut's own walking time is not known there, only the tracks DOC lists on its page, so
+the table gives those tracks and the filters are named as the sieve they are. For a hut DOC
+does not run, the flags from Hut Bagger's note are shown as "the note speaks of", never as a
+finding. A hash alone does
 not reload the page; change the query.
 
 ## Routine
 
 1. Change code or data.
-2. `python3 -m unittest discover -s tests`. One test checks that the private starting point
-   is in no tracked file; it runs only where `profile.local.json` exists, so run the tests
-   here before every commit and do not rely on the ones GitHub runs.
+2. `python3 -m unittest discover -s tests`.
 3. Commit with the GitHub no-reply address already set in this clone's git config.

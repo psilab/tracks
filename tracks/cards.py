@@ -43,11 +43,7 @@ from . import base
 from . import routes as measuring
 
 FIT = {"yes": "подходит", "base": "база без подхода", "edge": "на грани", "no": "не подходит"}
-STATUS = {
-    "want": "в очереди",
-    "done": "были",
-    "done-mountain": "на горе были; ночевали ли в хижине, неизвестно",
-}
+STATUS = {"want": "в очереди", "done": "были"}
 REQUIRED = ("slug", "name", "area", "owner", "doc_id", "status", "fit", "verdict", "versus", "drive",
             "routes", "side_trips", "hut", "booking", "alerts", "rules", "gaps", "sources", "checked")
 FIT_ORDER = list(FIT)
@@ -242,7 +238,7 @@ def render(cards, measured, pages):
     """The whole `places/README.md`. `pages` maps a DOC page address to its row of the pages base."""
     cards = ordered(cards, measured)
     lines = ["# Места", "",
-             "Хижины с бронью в пределах трёх часов езды от дома. Страница собрана командой",
+             "Хижины с бронью в пределах трёх часов езды от Browns Bay. Страница собрана командой",
              "`python3 -m tracks cards` из файлов этой папки и из `base/routes.json`; править надо их,",
              "а не её. То же самое с картой и сравнением: [страница](../docs/index.html).", "",
              "Время за рулём примерное, до начала первого подхода, с точностью до пяти минут. «Ступень DOC» —",

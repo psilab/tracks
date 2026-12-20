@@ -1,33 +1,21 @@
-import json
 import pathlib
-import tempfile
 import unittest
 
 from tracks import profile
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
 
 class Load(unittest.TestCase):
-    def setUp(self):
-        self.dir = tempfile.TemporaryDirectory()
-        self.root = pathlib.Path(self.dir.name)
-        (self.root / "profile.json").write_text(json.dumps({
-            "party": 2,
-            "origin": {"name": "Auckland city centre", "lat": -36.8485, "lon": 174.7633},
-        }))
+    def test_the_profile_names_where_the_drives_start_and_the_limits(self):
+        who = profile.load(ROOT)
+        self.assertEqual(set(who["origin"]), {"name", "lat", "lon"})
+        self.assertLess(who["drive_max_min"]["day_walk"], who["drive_max_min"]["one_night"])
 
-    def tearDown(self):
-        self.dir.cleanup()
-
-    def test_committed_profile_alone(self):
-        self.assertEqual(profile.load(self.root)["origin"]["name"], "Auckland city centre")
-
-    def test_local_file_replaces_the_origin_and_keeps_the_rest(self):
-        (self.root / "profile.local.json").write_text(json.dumps({
-            "origin": {"name": "home area", "lat": -36.7, "lon": 174.7},
-        }))
-        loaded = profile.load(self.root)
-        self.assertEqual(loaded["origin"], {"name": "home area", "lat": -36.7, "lon": 174.7})
-        self.assertEqual(loaded["party"], 2)
+    def test_a_mark_is_out_of_ten(self):
+        for entry in profile.load(ROOT)["yardstick"]:
+            if "score" in entry:
+                self.assertTrue(0 <= entry["score"] <= 10, entry["track"])
 
 
 if __name__ == "__main__":

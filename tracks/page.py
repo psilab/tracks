@@ -1,8 +1,8 @@
 """The page: `docs/index.html`, a map, filters and a side-by-side comparison.
 
 `python3 -m tracks page` writes it from the cards, `base/routes.json`, the hut positions of the
-base, the grades of `base/doc-pages.json`, the day walks of `base/walks.json` and the long
-tracks and bookable huts of `base/trips.json`. Everything
+base, the grades of `base/doc-pages.json`, the day walks of `base/walks.json`, the long
+tracks of `base/trips.json` and every hut of `base/huts.json`. Everything
 the page shows is inside the file; from the network it takes only the map library and the map
 tiles. `page.html` beside this module is the page with a gap for the data.
 """
@@ -18,11 +18,21 @@ WALK = ("url", "title", "park", "region", "intro", "grade", "grades", "grade_n",
         "way", "day_h", "day_km", "alerts", "lat", "lon", "spot", "drive_min", "road_km", "boat", "mark")
 TRIP = ("url", "title", "park", "region", "island", "intro", "grade", "grades", "time", "days", "distance", "km", "way",
         "alerts", "lat", "lon", "huts", "booked", "all_booked", "great_walk", "mark")
-FAR_HUT = ("url", "title", "park", "region", "island", "intro", "category", "bunks", "book_url", "alerts", "lat", "lon",
-           "tracks", "walk_h", "grade_n", "great_walk", "card")
+FAR_HUT = ("url", "title", "owner", "park", "region", "island", "intro", "category", "bunks", "booking", "book_url",
+           "alerts", "lat", "lon", "spot", "tracks", "walk_h", "grade_n", "says", "links", "card", "drive_min", "road_km",
+           "boat")
+FAR_TRACK = ("title", "time", "grades", "multi")
 
 
-def document(cards, measured, huts, built, pages, walks=None, trips=None):
+def far_hut(row, drives):
+    """A row of `base/huts.json` for the page. A hut with a card takes the card's drive to the trailhead."""
+    shown = {key: row[key] for key in FAR_HUT}
+    if row["card"] in drives:
+        shown.update({"drive_min": drives[row["card"]], "road_km": None, "spot": "card", "boat": False})
+    return shown
+
+
+def document(cards, measured, huts, built, pages, walks=None, trips=None, every=None, origin=None):
     """What the page needs, as one object. `pages` maps a DOC page address to its row."""
     spots = {h["id"]: [h["lat"], h["lon"]] for h in huts}
     places = []
@@ -44,12 +54,16 @@ def document(cards, measured, huts, built, pages, walks=None, trips=None):
         places.append(place)
     return {
         "built": built,
+        "origin": origin,
         "places": places,
         "walks": [{key: row[key] for key in WALK} for row in (walks or {}).get("walks", [])],
         "walks_built": (walks or {}).get("built"),
         "pages_read": (walks or {}).get("pages_read"),
         "trips": [{key: row[key] for key in TRIP} for row in (trips or {}).get("tracks", [])],
-        "far_huts": [{key: row[key] for key in FAR_HUT} for row in (trips or {}).get("huts", [])],
+        "far_huts": [far_hut(row, {card["slug"]: write_ups.drive_min(card, measured) for card in cards})
+                     for row in (every or {}).get("huts", [])],
+        "far_tracks": {url: {key: row[key] for key in FAR_TRACK} for url, row in (every or {}).get("tracks", {}).items()},
+        "huts_read": [(every or {}).get("pages_read"), (every or {}).get("others_read")],
         "trips_read": (trips or {}).get("pages_read"),
     }
 

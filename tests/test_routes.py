@@ -112,7 +112,7 @@ class Built(unittest.TestCase):
                 self.assertGreater(row["drive_min"], 0)
                 self.assertGreaterEqual(len(row["line"]), 2)
 
-    def test_the_origin_is_named_without_coordinates(self):
+    def test_the_origin_is_named(self):
         self.assertNotIn("lat", json.dumps(self.doc["origin"]))
 
     def test_the_drive_the_walkers_timed(self):

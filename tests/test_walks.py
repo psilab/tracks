@@ -80,7 +80,7 @@ class Built(unittest.TestCase):
         boats = [row["boat"] for row in self.doc["walks"]]
         self.assertEqual(boats, sorted(boats))
 
-    def test_the_origin_is_named_without_coordinates(self):
+    def test_the_origin_is_named(self):
         self.assertIsInstance(self.doc["origin"], str)
 
     def test_the_walkers_marks_are_on_their_tracks(self):

@@ -1,5 +1,6 @@
-"""Command line: `base`, `pages`, `routes`, `walks` and `trips` rebuild the machine-made data,
-`reach` lists the huts that pass the profile, `cards` and `page` build the two readable pages."""
+"""Command line: `base`, `pages`, `others`, `huts`, `routes`, `walks` and `trips` rebuild the
+machine-made data, `reach` lists the huts that pass the profile, `cards` and `page` build the two
+readable pages."""
 
 import argparse
 import datetime
@@ -9,6 +10,8 @@ import pathlib
 from . import base
 from . import cards
 from . import doc
+from . import huts as hut_list
+from . import others
 from . import page
 from . import profile as profiles
 from . import reach
@@ -25,6 +28,8 @@ PAGE_FILE = ROOT / "docs" / "index.html"
 PAGES_FILE = ROOT / "base" / "doc-pages.json"
 WALKS_FILE = ROOT / "base" / "walks.json"
 TRIPS_FILE = ROOT / "base" / "trips.json"
+OTHERS_FILE = ROOT / "base" / "other-huts.json"
+HUTS_FILE = ROOT / "base" / "huts.json"
 # DOC's regions a car reaches from Auckland in about three hours; the rest of the country is for trips by air.
 NEAR = ("northland", "auckland", "coromandel", "waikato", "bay-of-plenty", "central-north-island")
 
@@ -83,10 +88,25 @@ def cmd_walks(_):
 
 
 def cmd_trips(_):
-    found = trips.build(json.loads(PAGES_FILE.read_text()), profile(), datetime.date.today().isoformat(), cards.load(PLACES))
+    found = trips.build(json.loads(PAGES_FILE.read_text()), profile(), datetime.date.today().isoformat())
     TRIPS_FILE.write_text(json.dumps(found, ensure_ascii=False, indent=0) + "\n")
-    print(f"{len(found['tracks'])} tracks of several days and {len(found['huts'])} huts that take bookings "
-          f"written to {TRIPS_FILE.relative_to(ROOT)}")
+    print(f"{len(found['tracks'])} tracks of several days written to {TRIPS_FILE.relative_to(ROOT)}")
+
+
+def cmd_others(args):
+    raw = pathlib.Path(args.raw) if args.raw else None
+    if raw:
+        raw.mkdir(parents=True, exist_ok=True)
+    found = others.build(datetime.date.today().isoformat(), raw, report=lambda line: print(line, flush=True))
+    OTHERS_FILE.write_text(json.dumps(found, ensure_ascii=False, indent=0) + "\n")
+    print(f"{len(found['huts'])} huts DOC does not run written to {OTHERS_FILE.relative_to(ROOT)}")
+
+
+def cmd_huts(_):
+    found = hut_list.build(json.loads(PAGES_FILE.read_text()), json.loads(OTHERS_FILE.read_text()), profile(),
+                           datetime.date.today().isoformat(), cards.load(PLACES))
+    HUTS_FILE.write_text(json.dumps(found, ensure_ascii=False, indent=0) + "\n")
+    print(f"{len(found['huts'])} huts written to {HUTS_FILE.relative_to(ROOT)}")
 
 
 def measured():
@@ -106,10 +126,12 @@ def cmd_cards(_):
 
 def cmd_page(_):
     huts = json.loads(BASE_FILE.read_text())["huts"]
-    built = json.loads(ROUTES_FILE.read_text())["built"]
+    routed = json.loads(ROUTES_FILE.read_text())
     day_walks = json.loads(WALKS_FILE.read_text()) if WALKS_FILE.exists() else None
     far = json.loads(TRIPS_FILE.read_text()) if TRIPS_FILE.exists() else None
-    data = page.document(cards.load(PLACES), measured(), huts, built, pages(), day_walks, far)
+    every = json.loads(HUTS_FILE.read_text()) if HUTS_FILE.exists() else None
+    data = page.document(cards.load(PLACES), measured(), huts, routed["built"], pages(), day_walks, far, every,
+                         origin=routed["origin"])
     PAGE_FILE.parent.mkdir(exist_ok=True)
     PAGE_FILE.write_text(page.render(data))
     print(f"{len(data['places'])} places, {len(data['walks'])} walks, {len(data['trips'])} long tracks and "
@@ -131,7 +153,11 @@ def main():
     reading.set_defaults(run=cmd_pages)
     commands.add_parser("routes", help="measure the card routes: length, climb, drive to the start").set_defaults(run=cmd_routes)
     commands.add_parser("walks", help="list DOC's day walks within reach, with a rough drive to each").set_defaults(run=cmd_walks)
-    commands.add_parser("trips", help="list tracks of several days and huts that take bookings, country-wide").set_defaults(run=cmd_trips)
+    commands.add_parser("trips", help="list tracks of several days, country-wide").set_defaults(run=cmd_trips)
+    reading = commands.add_parser("others", help="read from Hut Bagger the huts DOC does not run: one slow pass, half an hour")
+    reading.add_argument("--raw", help="a folder outside the repository to keep each answer in and read it back from")
+    reading.set_defaults(run=cmd_others)
+    commands.add_parser("huts", help="list every hut in the country, with a rough drive to the ones on the North Island").set_defaults(run=cmd_huts)
     commands.add_parser("cards", help="build places/README.md from the cards").set_defaults(run=cmd_cards)
     commands.add_parser("page", help="build docs/index.html: map, filters, comparison").set_defaults(run=cmd_page)
     args = parser.parse_args()

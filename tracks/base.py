@@ -3,7 +3,7 @@
 `build()` reads DOC's open huts dataset, keeps the huts within `REACH_KM` of the origin in
 `profile.json` as the crow flies, asks a public router for the driving time to each, and returns
 the document that `python3 -m tracks base` writes to `base/doc-huts.json`. That document names
-the origin and leaves its coordinates out: the real one is private (see `profile.py`).
+the origin; its coordinates are in the profile (see `profile.py`).
 
 What a row is worth:
 

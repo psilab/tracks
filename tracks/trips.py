@@ -1,4 +1,4 @@
-"""The whole country: tracks of several days and huts that take bookings, from DOC's pages.
+"""The whole country: tracks of several days, from DOC's pages.
 
 `build()` takes the rows of `base/doc-pages.json` (see `doc.py`), read for every region, and
 returns the document that `python3 -m tracks trips` writes to `base/trips.json`. Nobody writes
@@ -21,13 +21,7 @@ What a row is worth:
   is not a track page, and it is not here.
 - `grades` lists every grade DOC gives the track, easiest first. Some tracks carry several,
   and the page's summary does not say what each is for.
-- A hut is in `huts` when its page says "Bookings required". Its `tracks` are the tracks its
-  page lists, each with DOC's figures for the whole track, which is not always the walk to
-  the hut; `multi` marks the ones that are trips of several days. `walk_h` is the shortest
-  of DOC's times among the others, halved when DOC marks the time as there and back, and
-  `grade_n` the easiest of their grades (a track of several grades counts by its hardest).
-  Both are a sieve, not the walk to the hut: a listed track may end short of it or pass it.
-  `card` is the slug of the hut's card in `places/` when it has one.
+- The huts themselves, every one in the country, are in `base/huts.json` (see `huts.py`).
 - `island` is "north", "south", "stewart" or "chatham", told from DOC's region and park.
 - `lat`, `lon` are the centre of the map on DOC's page; for a long track that is one point
   somewhere along it. `spot` is "park" when the page has no map and the middle of its
@@ -43,8 +37,6 @@ GREAT_WALKS = ("Abel Tasman Coast Track", "Heaphy Track", "Hump Ridge Track", "K
                "Milford Track", "Paparoa Track", "Rakiura Track", "Routeburn Track", "Tongariro Northern Circuit")
 SOUTH = {"nelson-tasman", "marlborough", "west-coast", "canterbury", "otago", "southland", "fiordland"}
 TRACK = ("url", "title", "region", "intro", "distance", "km", "time", "grade", "grades", "way", "alerts")
-HUT = ("url", "title", "region", "intro", "category", "bunks", "book_url", "alerts")
-LEG = ("url", "title", "time", "hours", "distance", "km", "grade", "grades", "way")
 
 
 def island(region, place):
@@ -86,11 +78,10 @@ def placed(row, spots):
             "lat": lat, "lon": lon, "spot": spot}
 
 
-def build(pages, who, today, cards=()):
-    """The whole trips document. `cards` are the hand-written cards, to link a hut to its own."""
+def build(pages, who, today):
+    """The whole trips document."""
     rows = pages["rows"]
     spots, said = walks.spots(rows), walks.marks(who)
-    own = {card["name"]: card["slug"] for card in cards}
     tracks = {row["url"]: row for row in rows if row["kind"] == "track"}
     on_track = {}
     for hut in rows:
@@ -113,32 +104,12 @@ def build(pages, who, today, cards=()):
             "great_walk": great(row["title"]),
             "mark": said.get(row["url"]),
         })
-    booked_huts = []
-    for hut in rows:
-        if hut["kind"] != "hut" or hut["booking"] != BOOKED:
-            continue
-        legs = [{**{key: tracks[url][key] for key in LEG}, "multi": several(tracks[url])}
-                for url in hut["tracks"] if url in tracks]
-        legs.sort(key=lambda leg: (leg["multi"], leg["hours"][1] if leg["hours"] else 999, leg["title"]))
-        near = [leg for leg in legs if not leg["multi"]]
-        short = [one_way(leg) for leg in near if leg["hours"]]
-        graded = [leg["grades"][-1] for leg in (near or legs) if leg["grades"]]
-        booked_huts.append({
-            **{key: hut[key] for key in HUT}, **placed(hut, spots),
-            "tracks": legs,
-            "walk_h": min(short) if short else None,
-            "grade_n": min(graded) if graded else None,
-            "great_walk": hut["category"] == "Great Walk",
-            "card": own.get(hut["title"]),
-        })
     order = ("north", "south", "stewart", "chatham")
     long_tracks.sort(key=lambda row: (not row["great_walk"], order.index(row["island"]), row["region"], row["title"]))
-    booked_huts.sort(key=lambda row: (order.index(row["island"]), row["region"], row["title"]))
     return {
         "built": today,
         "pages_read": pages["built"],
         "regions": pages["regions"],
         "sources": {"pages": pages["sources"]["pages"]},
         "tracks": long_tracks,
-        "huts": booked_huts,
     }

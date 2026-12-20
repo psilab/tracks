@@ -1,16 +1,11 @@
-"""Who the catalogue is for: `profile.json`, with `profile.local.json` laid over it.
+"""Who the catalogue is for: `profile.json`.
 
-The repository is public, so the committed profile starts every drive from Auckland city centre.
-The real starting point sits in `profile.local.json`, which git ignores. Its top-level keys
-replace the committed ones whole.
+The starting point of every drive is the suburb named there, at its centre. The walkers chose
+to name it; a street address never goes in.
 """
 
 import json
 
 
 def load(root):
-    profile = json.loads((root / "profile.json").read_text())
-    local = root / "profile.local.json"
-    if local.exists():
-        profile.update(json.loads(local.read_text()))
-    return profile
+    return json.loads((root / "profile.json").read_text())

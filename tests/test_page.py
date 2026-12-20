@@ -13,7 +13,9 @@ def built():
     pages = {row["url"]: row for row in json.loads((ROOT / "base" / "doc-pages.json").read_text())["rows"]}
     walks = json.loads((ROOT / "base" / "walks.json").read_text())
     trips = json.loads((ROOT / "base" / "trips.json").read_text())
-    return page.document(cards.load(ROOT / "places"), measured["routes"], huts, measured["built"], pages, walks, trips)
+    every = json.loads((ROOT / "base" / "huts.json").read_text())
+    return page.document(cards.load(ROOT / "places"), measured["routes"], huts, measured["built"], pages, walks, trips,
+                         every, origin=measured["origin"])
 
 
 class Document(unittest.TestCase):
@@ -56,6 +58,19 @@ class Document(unittest.TestCase):
     def test_the_rest_of_the_country_is_on_the_page(self):
         self.assertEqual(set(self.data["trips"][0]), set(page.TRIP))
         self.assertEqual(set(self.data["far_huts"][0]), set(page.FAR_HUT))
+        named = {url for hut in self.data["far_huts"] for url in hut["tracks"]}
+        self.assertEqual(named, set(self.data["far_tracks"]))
+
+    def test_a_hut_with_a_card_takes_the_cards_drive(self):
+        carded = [hut for hut in self.data["far_huts"] if hut["card"]]
+        self.assertTrue(carded)
+        drives = {place["slug"]: place for place in self.data["places"]}
+        for hut in carded:
+            self.assertEqual(hut["spot"], "card")
+            self.assertIn(hut["card"], drives)
+
+    def test_the_page_names_where_the_drives_start(self):
+        self.assertEqual(self.data["origin"], json.loads((ROOT / "profile.json").read_text())["origin"]["name"])
 
 
 class Render(unittest.TestCase):
@@ -70,24 +85,6 @@ class Render(unittest.TestCase):
     def test_the_page_is_up_to_date(self):
         self.assertEqual((ROOT / "docs" / "index.html").read_text(), page.render(built()),
                          "run: python3 -m tracks page")
-
-
-class Private(unittest.TestCase):
-    """The real starting point must not reach a file git tracks. Runs where that point is known."""
-
-    def test_no_tracked_file_holds_the_starting_point(self):
-        local = ROOT / "profile.local.json"
-        if not local.exists():
-            self.skipTest("no profile.local.json here")
-        origin = json.loads(local.read_text())["origin"]
-        needles = {str(origin["lat"]), str(origin["lon"])}
-        folders = ("base", "docs", "places", "tracks", "tests")
-        files = [p for folder in folders for p in (ROOT / folder).rglob("*") if p.suffix in (".json", ".html", ".md", ".py")]
-        files += [ROOT / "README.md", ROOT / "CLAUDE.md", ROOT / "profile.json"]
-        for path in files:
-            text = path.read_text()
-            for needle in needles:
-                self.assertNotIn(needle, text, f"{path.relative_to(ROOT)} holds the private starting point")
 
 
 if __name__ == "__main__":

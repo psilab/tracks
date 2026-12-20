@@ -152,7 +152,7 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
     <button class="tab" type="button" role="tab" id="tab-huts" aria-controls="panel-huts">Хижины с ночёвкой <small id="count-huts"></small></button>
     <button class="tab" type="button" role="tab" id="tab-walks" aria-controls="panel-walks">Прогулки на день <small id="count-walks"></small></button>
     <button class="tab" type="button" role="tab" id="tab-trips" aria-controls="panel-trips">Многодневные <small id="count-trips"></small></button>
-    <button class="tab" type="button" role="tab" id="tab-far" aria-controls="panel-far">Хижины по стране <small id="count-far"></small></button>
+    <button class="tab" type="button" role="tab" id="tab-far" aria-controls="panel-far">Все хижины <small id="count-far"></small></button>
   </div>
 </header>
 
@@ -201,6 +201,9 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
 <section class="filters" id="filters-far" aria-label="Отбор хижин по стране" hidden>
   <div class="group" id="h-island"><span>Где:</span></div>
   <div class="group" id="h-cat"><span>Хижина:</span></div>
+  <div class="group"><button class="chip plain" type="button" id="h-booked" aria-pressed="true">только с бронью</button></div>
+  <label class="group"><span>За рулём до</span>
+    <select id="h-drive"><option value="">сколько угодно</option><option value="120">2:00</option><option value="180">3:00</option><option value="240">4:00</option><option value="300">5:00</option></select></label>
   <label class="group"><span>Есть трек ступени до</span>
     <select id="h-grade"><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="">любой</option></select></label>
   <label class="group"><span>Есть трек до</span>
@@ -232,11 +235,17 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
     <div id="panel-far" role="tabpanel" aria-labelledby="tab-far" hidden>
       <div class="sheet">
         <div class="scroll" id="far-table"></div>
-        <p class="note">Каждая строка — хижина, на странице которой DOC пишет «Bookings required». Треки — те, что DOC называет на её
-          странице, со временем и ступенью всего трека: это не всегда путь до хижины, трек может кончаться раньше или идти мимо.
-          Поэтому оба отбора по трекам — сито: «есть трек до» смотрит на самый короткий из названных (время «туда и обратно»
-          делится пополам), «ступени до» — на самый лёгкий. Сколько идти до самой хижины, читать на странице DOC; у хижин рядом
-          с домом это разобрано в карточке.</p>
+        <p class="note">Хижины DOC взяты со страниц DOC: «бронь» — на странице написано «Bookings required», «без брони» — кто первый
+          пришёл. Хижин DOC, у которых своей страницы на сайте DOC нет (несколько сотен простых биваков и укрытий), здесь нет. Треки — те, что DOC называет на странице хижины, со временем и ступенью всего трека: это не всегда путь до хижины,
+          трек может кончаться раньше или идти мимо. Поэтому оба отбора по трекам — сито: «есть трек до» смотрит на самый короткий
+          из названных (время «туда и обратно» делится пополам), «ступени до» — на самый лёгкий.</p>
+        <p class="note">Хижины не DOC (клубные, частные, на землях станций) взяты из списка Hut Bagger: название, место, число мест.
+          Ссылка ведёт на страницу хижины там; целиком она видна после входа на сайт. Про то, как хижиной пользоваться, там есть
+          заметка: программа её не копирует, а только отмечает, о чём в ней речь (бронь, разрешение, замок, плата), и выписывает
+          адреса сайтов. Это подсказка, а не вывод: «бронь» значит лишь, что в заметке о ней говорится. «Только с бронью» оставляет
+          хижины DOC с обязательной бронью и хижины не DOC с такой отметкой.</p>
+        <p class="note">Время за рулём посчитано только для Северного острова, грубо: до ближайшей к хижине точки дороги. Рядом
+          написано, сколько от этой точки до хижины по прямой: пешком выйдет больше. У хижин с карточкой всё это разобрано точно.</p>
       </div>
     </div>
   </div>
@@ -256,7 +265,7 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
 <footer>
   <p>Слова о тропах и хижинах взяты со страниц их владельцев, ссылки стоят в каждой карточке. Ступень — сложность трека по шкале DOC
     от 1 (Easy) до 5 (Expert). Оценки «нам» и сравнения с меркой — автора карточек; «вы» — ваши собственные слова о пройденном.
-    Время за рулём считается от дома, примерное, показано с точностью до пяти минут.</p>
+    Время за рулём считается от точки, названной в шапке, примерное, показано с точностью до пяти минут.</p>
   <p>Данные: сайт и наборы DOC Huts и DOC Tracks, Department of Conservation, CC BY 4.0. Высоты: NZ 8m Digital Elevation Model,
     Toitū Te Whenua LINZ, CC BY 4.0, через Open Topo Data. Дороги: OSRM по данным OpenStreetMap, ODbL.</p>
 </footer>
@@ -271,10 +280,15 @@ const PLACES = DATA.places;
 const WALKS = DATA.walks || [];
 const TRIPS = DATA.trips || [];
 const FAR = DATA.far_huts || [];
+const FAR_TRACKS = DATA.far_tracks || {};
+const CATS = { 'Not DOC': 'не DOC' };
+const SAYS = { book: 'бронь', ask: 'разрешение', locked: 'замок', members: 'только члены клуба', open: 'открыта', fee: 'плата',
+  ruin: 'разрушена', staff: 'служебная' };
+const FAR_SHOWN = 300;
 const ISLANDS = { north: 'Северный остров', south: 'Южный остров', stewart: 'Стюарт', chatham: 'Чатем' };
 const SVG = 'http://www.w3.org/2000/svg';
 const GLYPH = { yes: '✓', edge: '!', base: '⌂', no: '×' };
-const GROUPS = { want: 'в очереди', done: 'были', 'done-mountain': 'были' };
+const GROUPS = { want: 'в очереди', done: 'были' };
 const GRADE_NAMES = { 1: 'Easy', 2: 'Moderate', 3: 'Intermediate', 4: 'Advanced', 5: 'Expert' };
 const GRADE_FILL = { 1: '#84b9f3', 2: '#519ced', 3: '#257de0', 4: '#1b64be', 5: '#0e3d7e' };
 const GRADE_INK = { 1: '#0b0b0b', 2: '#0b0b0b', 3: '#ffffff', 4: '#ffffff', 5: '#ffffff' };
@@ -334,8 +348,8 @@ const state = {
        sort: 'drive', down: false, active: null },
   t: { island: new Set(Object.keys(ISLANDS)), grade: 4, days: null, booked: true, gw: false, loop: false, find: '',
        sort: null, down: false, active: null },
-  f: { island: new Set(Object.keys(ISLANDS)), cat: new Set(FAR.map((x) => x.category || 'без категории')), grade: 4, walk: null,
-       find: '', sort: null, down: false, active: null },
+  f: { island: new Set(Object.keys(ISLANDS)), cat: new Set(FAR.map((x) => x.category || 'без категории')), booked: true, drive: null,
+       grade: 4, walk: null, find: '', sort: null, down: false, active: null },
 };
 function walkedRoute(p) {
   if (!p.walked) return 0;
@@ -411,8 +425,9 @@ for (const field of ['grade', 'days']) picker(`t-${field}`, (v) => { state.t[fie
 for (const field of ['booked', 'gw', 'loop']) toggle(`t-${field}`, () => state.t[field], (v) => { state.t[field] = v; }, drawTrips);
 document.getElementById('t-find').addEventListener('input', (event) => { state.t.find = event.target.value.trim().toLowerCase(); drawTrips(); });
 chips(document.getElementById('h-island'), seen(FAR), state.f.island, (v) => ISLANDS[v], drawFar);
-chips(document.getElementById('h-cat'), [...state.f.cat].sort(), state.f.cat, (v) => v, drawFar);
-for (const field of ['grade', 'walk']) picker(`h-${field}`, (v) => { state.f[field] = v; }, drawFar);
+chips(document.getElementById('h-cat'), [...state.f.cat].sort(), state.f.cat, (v) => CATS[v] || v, drawFar);
+toggle('h-booked', () => state.f.booked, (v) => { state.f.booked = v; }, drawFar);
+for (const field of ['drive', 'grade', 'walk']) picker(`h-${field}`, (v) => { state.f[field] = v; }, drawFar);
 document.getElementById('h-find').addEventListener('input', (event) => { state.f.find = event.target.value.trim().toLowerCase(); drawFar(); });
 
 /* ---------- huts: list ---------- */
@@ -656,46 +671,80 @@ function drawTrips() {
 }
 
 const trackLine = (l) => [l.time || 'время не указано', l.grades.length ? `ступень ${l.grades.join(', ')}` : null].filter(Boolean).join(' · ');
+const whereHut = (x) => [x.park, x.region].filter(Boolean).join(' · ');
+const bookable = (x) => x.booking === 'required' || x.says.includes('book');
+const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (error) { return url; } };
 function farPasses(x) {
   const f = state.f;
   if (!f.island.has(x.island)) return false;
   if (!f.cat.has(x.category || 'без категории')) return false;
+  if (f.booked && !bookable(x)) return false;
+  if (f.drive !== null && (x.boat || x.drive_min === null || x.drive_min > f.drive)) return false;
   if (f.grade !== null && x.grade_n !== null && x.grade_n > f.grade) return false;
   if (f.walk !== null && (x.walk_h === null || x.walk_h > f.walk)) return false;
-  if (f.find && !`${x.title} ${x.park}`.toLowerCase().includes(f.find)) return false;
+  if (f.find && !`${x.title} ${x.park || ''} ${x.region || ''}`.toLowerCase().includes(f.find)) return false;
   return true;
 }
 const FAR_SORTS = {
   title: (x) => x.title.toLowerCase(),
   bunks: (x) => (x.bunks === null ? 0 : x.bunks),
+  drive: (x) => (x.boat || x.drive_min === null ? Infinity : x.drive_min),
 };
+function farWay(x, active) {
+  if (x.owner === 'doc') {
+    const first = x.tracks.slice(0, active ? x.tracks.length : 2);
+    return h('td', null, x.tracks.length ? first.map((url) => h('div', null, outside(url, FAR_TRACKS[url].title), h('small', null, trackLine(FAR_TRACKS[url])))) : 'треки не названы',
+      x.tracks.length > first.length ? h('small', null, `и ещё ${x.tracks.length - first.length}`) : null);
+  }
+  return h('td', null,
+    x.says.length ? h('div', null, `В заметке: ${x.says.map((word) => SAYS[word]).join(', ')}`) : h('div', null, 'В заметке ничего об условиях'),
+    x.links.map((url) => h('small', null, outside(url, hostOf(url)))));
+}
+function farBooking(x) {
+  if (x.booking === 'required') return h('td', null, x.book_url ? outside(x.book_url, 'бронь') : 'бронь', h('small', null, 'обязательна'));
+  if (x.booking === 'free') return h('td', null, 'без брони', h('small', null, 'кто первый пришёл'));
+  if (x.says.includes('book')) return h('td', null, 'упомянута', h('small', null, 'условия у владельца'));
+  return h('td', null, '—');
+}
+function farDrive(x) {
+  if (x.island !== 'north') return h('td', { class: 'n' }, '');
+  if (x.boat) return h('td', { class: 'n' }, 'по воде', h('small', null, 'остров или паром'));
+  if (x.drive_min === null) return h('td', { class: 'n' }, '—', h('small', null, 'место не указано'));
+  return h('td', { class: 'n' }, about(x.drive_min),
+    x.spot === 'card' ? h('small', null, 'до начала тропы') : x.spot === 'park' ? h('small', null, 'до парка') : x.road_km >= 0.5 ? h('small', null, `и ${num(x.road_km)} км от дороги`) : h('small', null, 'у дороги'));
+}
 function farRows(x) {
   const active = state.f.active === x.url;
-  const first = x.tracks.slice(0, active ? x.tracks.length : 2);
   const rows = [h('tr', { class: `row${active ? ' active' : ''}`, onclick: pickRow(state.f, x, drawFar, 10) },
-    h('td', null, outside(x.url, x.title), h('small', null, where(x)),
+    h('td', null, outside(x.url, x.title), h('small', null, whereHut(x)),
       x.card ? h('small', null, h('a', { href: '#', onclick: (event) => { event.preventDefault(); showTab('huts', false); state.open.add(x.card); focusPlace(x.card, true); } },
         'есть карточка с разбором')) : null),
-    h('td', null, x.category || '—', h('small', null, x.bunks ? `${x.bunks} мест` : 'мест не указано')),
-    h('td', null, x.tracks.length ? first.map((l) => h('div', null, outside(l.url, l.title), h('small', null, trackLine(l)))) : 'не названы',
-      x.tracks.length > first.length ? h('small', null, `и ещё ${x.tracks.length - first.length}`) : null),
-    h('td', { class: 'n' }, x.book_url ? outside(x.book_url, 'бронь') : '—'),
+    h('td', null, h('span', { class: 'n' }, CATS[x.category] || x.category || '—'), h('small', null, x.bunks ? `${x.bunks} мест` : 'мест не указано')),
+    farWay(x, active),
+    farBooking(x),
+    farDrive(x),
     alertCell(x.alerts))];
-  if (active && x.intro) rows.push(h('tr', { class: 'intro active' }, h('td', { colspan: 5 }, x.intro)));
+  if (active && x.intro) rows.push(h('tr', { class: 'intro active' }, h('td', { colspan: 6 }, x.intro)));
   return rows;
 }
 function drawFar() {
   const f = state.f;
-  const shown = sortedBy(FAR.filter(farPasses), f, FAR_SORTS);
+  const passed = sortedBy(FAR.filter(farPasses), f, FAR_SORTS);
+  const at = f.active ? passed.findIndex((x) => x.url === f.active) : -1;
+  const shown = passed.slice(0, FAR_SHOWN);
+  if (at >= FAR_SHOWN) shown.unshift(passed[at]);
   const head = heading(f, drawFar);
   const table = h('table', { class: 'walks' },
-    h('thead', null, h('tr', null, head('Хижина', 'title'), head('Какая', 'bunks'), head('Треки, которые DOC называет на её странице'),
-      head('Бронь'), head('⚠'))),
+    h('thead', null, h('tr', null, head('Хижина', 'title'), head('Какая', 'bunks'), head('Треки со страницы DOC или заметка Hut Bagger'),
+      head('Бронь'), head('За рулём', 'drive'), head('⚠'))),
     h('tbody', null, ...shown.flatMap(farRows)));
-  document.getElementById('far-table').replaceChildren(shown.length ? table : h('p', { class: 'empty' }, 'Под такой отбор ничего не подходит.'));
-  document.getElementById('count-far').textContent = `· ${shown.length} из ${FAR.length}`;
+  const more = passed.length > shown.length
+    ? h('p', { class: 'note' }, `В таблице первые ${FAR_SHOWN} из ${passed.length}; на карте все. Сузьте отбор или найдите хижину по названию.`) : null;
+  document.getElementById('far-table').replaceChildren(...(passed.length ? [table, more].filter(Boolean) : [h('p', { class: 'empty' }, 'Под такой отбор ничего не подходит.')]));
+  document.getElementById('count-far').textContent = `· ${passed.length} из ${FAR.length}`;
   if (state.tab === 'far') {
-    drawPins(shown, f, drawFar, 'far-table', () => null, (x) => `${x.title}${x.bunks ? `, ${x.bunks} мест` : ''}`, '⌂');
+    drawPins(passed, f, drawFar, 'far-table', () => null,
+      (x) => `${x.title}${x.bunks ? `, ${x.bunks} мест` : ''}${x.owner === 'doc' ? '' : ', не DOC'}`, (x) => (x.owner === 'doc' ? '⌂' : '◆'));
   }
 }
 
@@ -768,11 +817,12 @@ function drawPins(rows, f, redraw, host, gradeOf, tipOf, glyph) {
   for (const x of rows) {
     if (x.lat === null) continue;
     const n = gradeOf(x);
+    const sign = typeof glyph === 'function' ? glyph(x) : glyph;
     const active = f.active === x.url;
     const pin = L.marker([x.lat, x.lon], {
       title: x.title, alt: x.title, zIndexOffset: active ? 1000 : 0,
       icon: L.divIcon({ className: 'pin', iconSize: [20, 20], iconAnchor: [10, 10],
-        html: `<span class="walk${active ? ' active' : ''}" style="background:${n ? GRADE_FILL[n] : glyph ? GRADE_FILL[3] : '#8a8a8a'};color:${n ? GRADE_INK[n] : '#ffffff'}">${n || glyph || '·'}</span>` }),
+        html: `<span class="walk${active ? ' active' : ''}" style="background:${n ? GRADE_FILL[n] : sign ? GRADE_FILL[3] : '#8a8a8a'};color:${n ? GRADE_INK[n] : '#ffffff'}">${n || sign || '·'}</span>` }),
     });
     pin.bindTooltip(tipOf(x), { direction: 'top', offset: [0, -10] });
     pin.on('click', () => {
@@ -912,10 +962,10 @@ function drawCompare() {
 /* ---------- tabs ---------- */
 const TABS = { huts: PLACES, walks: WALKS, trips: TRIPS, far: FAR };
 const SUBS = {
-  huts: () => `Хижины, которые можно забронировать, в пределах трёх часов езды. Собрано ${DATA.built}. Время за рулём от дома, примерное.`,
-  walks: () => `Треки DOC на день. Страницы DOC прочитаны ${DATA.pages_read}. Время за рулём от дома, грубое.`,
+  huts: () => `Хижины, которые можно забронировать, в пределах трёх часов езды. Собрано ${DATA.built}. Время за рулём от ${DATA.origin}, примерное.`,
+  walks: () => `Треки DOC на день. Страницы DOC прочитаны ${DATA.pages_read}. Время за рулём от ${DATA.origin}, грубое.`,
   trips: () => `Треки на несколько дней по всей стране, со страниц DOC, прочитанных ${DATA.trips_read}. Сюда лететь, так что времени за рулём нет.`,
-  far: () => `Все хижины DOC по стране, которым нужна бронь. Страницы DOC прочитаны ${DATA.trips_read}.`,
+  far: () => `Все хижины страны: ${FAR.filter((x) => x.owner === 'doc').length} со страниц DOC (прочитаны ${DATA.huts_read[0]}) и ${FAR.filter((x) => x.owner !== 'doc').length} не DOC из списка Hut Bagger (${DATA.huts_read[1]}). Время за рулём от ${DATA.origin}, грубое, только для Северного острова.`,
 };
 const REDRAW = { walks: () => drawWalks(), trips: () => drawTrips(), far: () => drawFar() };
 const PASSES = { walks: walkPasses, trips: tripPasses, far: farPasses };
