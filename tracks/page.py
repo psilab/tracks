@@ -2,7 +2,8 @@
 
 `python3 -m tracks page` writes it from the cards, `base/routes.json`, the hut positions of the
 base, the grades of `base/doc-pages.json`, the day walks of `base/walks.json`, the long
-tracks of `base/trips.json` and every hut of `base/huts.json`. Everything
+tracks of `base/trips.json`, every hut of `base/huts.json` and the regional-park tracks of
+`base/parks.json`. Everything
 the page shows is inside the file; from the network it takes only the map library and the map
 tiles. `page.html` beside this module is the page with a gap for the data.
 """
@@ -22,6 +23,9 @@ FAR_HUT = ("url", "title", "owner", "park", "region", "island", "intro", "catego
            "alerts", "lat", "lon", "spot", "tracks", "walk_h", "grade_n", "says", "links", "card", "drive_min", "road_km",
            "boat")
 FAR_TRACK = ("title", "time", "grades", "multi")
+PARK_TRACK = ("key", "park", "name", "km", "open_km", "state", "states", "shape", "back_km", "back_by", "back_line", "out_km",
+              "climb_m", "walk_min", "low_m", "top_m", "lines", "shut_lines", "lat", "lon", "drive_min", "road_km", "ferry")
+PARK = ("name", "link", "km", "open_km", "named", "drive_min", "ferry")
 
 
 def far_hut(row, drives):
@@ -32,7 +36,7 @@ def far_hut(row, drives):
     return shown
 
 
-def document(cards, measured, huts, built, pages, walks=None, trips=None, every=None, origin=None):
+def document(cards, measured, huts, built, pages, walks=None, trips=None, every=None, origin=None, parks=None):
     """What the page needs, as one object. `pages` maps a DOC page address to its row."""
     spots = {h["id"]: [h["lat"], h["lon"]] for h in huts}
     places = []
@@ -65,6 +69,12 @@ def document(cards, measured, huts, built, pages, walks=None, trips=None, every=
         "far_tracks": {url: {key: row[key] for key in FAR_TRACK} for url, row in (every or {}).get("tracks", {}).items()},
         "huts_read": [(every or {}).get("pages_read"), (every or {}).get("others_read")],
         "trips_read": (trips or {}).get("pages_read"),
+        "park_tracks": [{key: row[key] for key in PARK_TRACK} for row in (parks or {}).get("tracks", [])],
+        "parks": [{key: row[key] for key in PARK} for row in (parks or {}).get("parks", [])],
+        "parks_read": (parks or {}).get("built"),
+        "parks_edited": (parks or {}).get("layer_edited"),
+        "park_statuses": (parks or {}).get("statuses"),
+        "status_map": (parks or {}).get("status_map"),
     }
 
 

@@ -14,8 +14,9 @@ def built():
     walks = json.loads((ROOT / "base" / "walks.json").read_text())
     trips = json.loads((ROOT / "base" / "trips.json").read_text())
     every = json.loads((ROOT / "base" / "huts.json").read_text())
+    parks = json.loads((ROOT / "base" / "parks.json").read_text())
     return page.document(cards.load(ROOT / "places"), measured["routes"], huts, measured["built"], pages, walks, trips,
-                         every, origin=measured["origin"])
+                         every, origin=measured["origin"], parks=parks)
 
 
 class Document(unittest.TestCase):
@@ -60,6 +61,12 @@ class Document(unittest.TestCase):
         self.assertEqual(set(self.data["far_huts"][0]), set(page.FAR_HUT))
         named = {url for hut in self.data["far_huts"] for url in hut["tracks"]}
         self.assertEqual(named, set(self.data["far_tracks"]))
+
+    def test_the_regional_parks_are_on_the_page(self):
+        self.assertGreater(len(self.data["park_tracks"]), 250)
+        self.assertEqual({row["park"] for row in self.data["park_tracks"]} - {park["name"] for park in self.data["parks"]}, set())
+        self.assertTrue(self.data["parks_read"])
+        self.assertIn("Open", self.data["park_statuses"])
 
     def test_a_hut_with_a_card_takes_the_cards_drive(self):
         carded = [hut for hut in self.data["far_huts"] if hut["card"]]

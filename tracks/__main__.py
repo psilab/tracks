@@ -1,4 +1,4 @@
-"""Command line: `base`, `pages`, `others`, `huts`, `routes`, `walks` and `trips` rebuild the
+"""Command line: `base`, `pages`, `others`, `huts`, `routes`, `walks`, `trips` and `parks` rebuild the
 machine-made data, `reach` lists the huts that pass the profile, `cards` and `page` build the two
 readable pages."""
 
@@ -13,6 +13,7 @@ from . import doc
 from . import huts as hut_list
 from . import others
 from . import page
+from . import parks
 from . import profile as profiles
 from . import reach
 from . import routes
@@ -30,6 +31,7 @@ WALKS_FILE = ROOT / "base" / "walks.json"
 TRIPS_FILE = ROOT / "base" / "trips.json"
 OTHERS_FILE = ROOT / "base" / "other-huts.json"
 HUTS_FILE = ROOT / "base" / "huts.json"
+PARKS_FILE = ROOT / "base" / "parks.json"
 # DOC's regions a car reaches from Auckland in about three hours; the rest of the country is for trips by air.
 NEAR = ("northland", "auckland", "coromandel", "waikato", "bay-of-plenty", "central-north-island")
 
@@ -109,6 +111,16 @@ def cmd_huts(_):
     print(f"{len(found['huts'])} huts written to {HUTS_FILE.relative_to(ROOT)}")
 
 
+def cmd_parks(args):
+    raw = pathlib.Path(args.raw) if args.raw else None
+    if raw:
+        raw.mkdir(parents=True, exist_ok=True)
+    layer, heights = parks.read(raw, args.fresh, report=lambda line: print(line, flush=True))
+    found = parks.build(layer, heights, profile(), datetime.date.today().isoformat())
+    PARKS_FILE.write_text(parks.packed(found))
+    print(f"{len(found['tracks'])} tracks in {len(found['parks'])} regional parks written to {PARKS_FILE.relative_to(ROOT)}")
+
+
 def measured():
     return json.loads(ROUTES_FILE.read_text())["routes"]
 
@@ -130,12 +142,14 @@ def cmd_page(_):
     day_walks = json.loads(WALKS_FILE.read_text()) if WALKS_FILE.exists() else None
     far = json.loads(TRIPS_FILE.read_text()) if TRIPS_FILE.exists() else None
     every = json.loads(HUTS_FILE.read_text()) if HUTS_FILE.exists() else None
+    park_tracks = json.loads(PARKS_FILE.read_text()) if PARKS_FILE.exists() else None
     data = page.document(cards.load(PLACES), measured(), huts, routed["built"], pages(), day_walks, far, every,
-                         origin=routed["origin"])
+                         origin=routed["origin"], parks=park_tracks)
     PAGE_FILE.parent.mkdir(exist_ok=True)
     PAGE_FILE.write_text(page.render(data))
-    print(f"{len(data['places'])} places, {len(data['walks'])} walks, {len(data['trips'])} long tracks and "
-          f"{len(data['far_huts'])} huts across the country written to {PAGE_FILE.relative_to(ROOT)}")
+    print(f"{len(data['places'])} places, {len(data['walks'])} walks, {len(data['park_tracks'])} park tracks, "
+          f"{len(data['trips'])} long tracks and {len(data['far_huts'])} huts across the country written to "
+          f"{PAGE_FILE.relative_to(ROOT)}")
 
 
 def main():
@@ -158,6 +172,10 @@ def main():
     reading.add_argument("--raw", help="a folder outside the repository to keep each answer in and read it back from")
     reading.set_defaults(run=cmd_others)
     commands.add_parser("huts", help="list every hut in the country, with a rough drive to the ones on the North Island").set_defaults(run=cmd_huts)
+    reading = commands.add_parser("parks", help="read Auckland Council's map layer: the tracks of the regional parks, open or closed")
+    reading.add_argument("--raw", help="a folder outside the repository to keep the layer and the heights in and read them back from")
+    reading.add_argument("--fresh", action="store_true", help="read the layer again even when the folder holds it: statuses change")
+    reading.set_defaults(run=cmd_parks)
     commands.add_parser("cards", help="build places/README.md from the cards").set_defaults(run=cmd_cards)
     commands.add_parser("page", help="build docs/index.html: map, filters, comparison").set_defaults(run=cmd_page)
     args = parser.parse_args()

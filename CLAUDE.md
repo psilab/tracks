@@ -46,16 +46,22 @@ ground is rough or the descent long, say that it will take them longer than DOC'
   on a schedule. A card for such a hut still takes its facts from the owner's own site.
 - Nothing read by a program from Auckland Council's website (aucklandcouncil.govt.nz). Its
   terms forbid automated tools unless one runs a public search engine or holds the council's
-  written permission, so its regional-park walks are not here. Its terms do allow reproducing
-  material for information with the source named, so facts a person reads there may go into
-  a card. For a list, look to the council's open-data portal or to OpenStreetMap, and read
-  the licence first.
+  written permission. Its terms do allow reproducing material for information, accurately and
+  with the source and the copyright acknowledged, so facts a person reads there may go into a
+  card.
+- From Auckland Council's public map service, the layer TrackTrailCycleway (the one behind
+  its "Auckland Track Status" map): the tracks of the regional parks, with name, park, status
+  and line (`tracks/parks.py`). The service is not the website: the council describes the
+  layer as a "Feature Layer for Public Use". It is copyright Auckland Council and has no open
+  licence, so the page, `README.md` and the built file name the source and the copyright and
+  repeat the council's warning (illustrative only, verify on site). The walkers asked for it
+  (20 December 2026). A rebuild is four calls for the lines; do not poll it.
 - A request to an outside service carries hut coordinates and the starting point, under a
   generic client name. Nothing about the people or this project.
 
 ## The base
 
-Seven machine-made files in `base/`; the docstring of the module that builds each says what
+Eight machine-made files in `base/`; the docstring of the module that builds each says what
 its fields are worth.
 
 - `doc-huts.json`, by `python3 -m tracks base` (`tracks/base.py`): DOC's huts with a rough
@@ -84,6 +90,17 @@ its fields are worth.
   North Island (a handful of router calls). Rebuild it after `pages`, after `others`, and
   after a card is added or renamed (a hut links to its card); a test fails when anything but
   the driving is stale.
+- `parks.json`, by `python3 -m tracks parks --raw DIR` (`tracks/parks.py`): the tracks of
+  Auckland's regional parks from the council's layer, with their state on the day of
+  reading, a rough drive to the end a car reaches, and this module's own estimate of climb
+  and walking time (the layer has neither a time nor a grade). How a track brings a walker
+  back (`shape`) is also the module's reading: few tracks the council names a loop close by
+  themselves, so it looks for the shortest way from one end to the other over the layer's
+  other open tracks. Roads and beaches are not in the layer, so some real loops stay "line".
+  `DIR` is a folder outside the repository that keeps the layer and the heights: a rebuild
+  asks the height service only for points it has not seen (the first one took about 135
+  calls of its 1000 a day). Add `--fresh` to read the layer again; statuses change, so do
+  that before relying on them.
 
 Driving times. The public router drives slower than people do. `base.drive_to()` mends its
 per-stretch speeds and was set against the one trip whose real time the walkers gave (two
@@ -147,8 +164,10 @@ the light theme. Check a change in a real browser before committing: serve `docs
 say: a hut's own walking time is not known there, only the tracks DOC lists on its page, so
 the table gives those tracks and the filters are named as the sieve they are. For a hut DOC
 does not run, the flags from Hut Bagger's note are shown as "the note speaks of", never as a
-finding. A hash alone does
-not reload the page; change the query.
+finding. On the regional-parks tab the walking time, the climb and the way back are this
+project's estimate and are labelled so; the status is the council's, as of the day the layer
+was read. A hash
+alone does not reload the page; change the query.
 
 ## Routine
 

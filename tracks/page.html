@@ -151,6 +151,7 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
   <div class="tabs" role="tablist" aria-label="Что показывать">
     <button class="tab" type="button" role="tab" id="tab-huts" aria-controls="panel-huts">Хижины с ночёвкой <small id="count-huts"></small></button>
     <button class="tab" type="button" role="tab" id="tab-walks" aria-controls="panel-walks">Прогулки на день <small id="count-walks"></small></button>
+    <button class="tab" type="button" role="tab" id="tab-parks" aria-controls="panel-parks">Парки Окленда <small id="count-parks"></small></button>
     <button class="tab" type="button" role="tab" id="tab-trips" aria-controls="panel-trips">Многодневные <small id="count-trips"></small></button>
     <button class="tab" type="button" role="tab" id="tab-far" aria-controls="panel-far">Все хижины <small id="count-far"></small></button>
   </div>
@@ -183,6 +184,19 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
   <div class="group"><button class="chip" type="button" id="w-far" aria-pressed="true">острова</button></div>
   <label class="group"><span>Регион</span><select id="w-region"><option value="">все</option></select></label>
   <label class="group"><span>Найти</span><input type="search" id="w-find" placeholder="название или парк"></label>
+</section>
+
+<section class="filters" id="filters-parks" aria-label="Отбор троп в парках Окленда" hidden>
+  <label class="group"><span>Парк</span><select id="p-park"><option value="">все</option></select></label>
+  <label class="group"><span>За рулём до</span>
+    <select id="p-drive"><option value="30">0:30</option><option value="60">1:00</option><option value="90">1:30</option><option value="120" selected>2:00</option><option value="">любое</option></select></label>
+  <label class="group"><span>Длина от</span>
+    <select id="p-min"><option value="">любая</option><option value="1" selected>1 км</option><option value="2">2 км</option><option value="3">3 км</option><option value="5">5 км</option></select></label>
+  <div class="group">
+    <button class="chip plain" type="button" id="p-open" aria-pressed="true">только открытые</button>
+    <button class="chip plain" type="button" id="p-loop" aria-pressed="false">только кольца</button>
+    <button class="chip" type="button" id="p-boat" aria-pressed="true">паромом</button></div>
+  <label class="group"><span>Найти</span><input type="search" id="p-find" placeholder="название или парк"></label>
 </section>
 
 <section class="filters" id="filters-trips" aria-label="Отбор многодневных треков" hidden>
@@ -221,6 +235,27 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
           когда DOC даёт его в одну сторону; если DOC не сказал, в одну ли сторону время, оно показано как есть. Время за рулём грубое:
           до ближайшей дороги от точки, на которой стоит карта на странице трека, а не до парковки. Предупреждения — только их число
           на день чтения; сами тексты на странице DOC.</p>
+      </div>
+    </div>
+    <div id="panel-parks" role="tabpanel" aria-labelledby="tab-parks" hidden>
+      <div class="sheet">
+        <div class="scroll" id="park-table"></div>
+        <p class="note">Каждая строка — трек с одним названием в одном региональном парке, собранный из отрезков слоя карты
+          «TrackTrailCycleway», который ведёт Auckland Council (© Auckland Council). Совет даёт линию, название, парк и статус
+          каждого отрезка; времени в пути и сложности в слое нет. Длина — по линии совета, в одну сторону.</p>
+        <p class="note">«Прогулка» и «Набор» — оценка этой страницы, а не совета. Высоты взяты из модели LINZ, время — 4 км/ч
+          по линии плюс час на каждые 350 м подъёма; корни, грязь и ступени в него не входят. Как вернуться, программа решает по
+          линиям: «кольцо» — трек замыкается сам; «кольцо: обратно по…» — от конца трека к началу есть путь по другим открытым
+          трекам слоя, показан самый короткий (не длиннее двух длин самого трека), а на карте у выбранного трека он нарисован штрихами; «почти кольцо» — концы трека рядом, но пути
+          между ними в слое нет, обычно это дорога или стоянка; иначе посчитано туда и обратно. Дорог и пляжей в слое нет,
+          поэтому часть настоящих колец программа не видит, даже когда совет называет трек «Loop».</p>
+        <p class="note">Статус — на день чтения слоя. Треки закрывают и открывают из-за болезни каури, оползней и ремонта, так
+          что перед выходом сверьтесь с <a id="park-status-map" target="_blank" rel="noopener">картой статусов совета</a>. Сам
+          совет предупреждает: данные иллюстративные, их нужно проверять на месте. «Только открытые» убирает треки, закрытые
+          целиком; закрытые отрезки на карте серые, пунктиром.</p>
+        <p class="note">Время за рулём грубое: до ближайшей дороги у того конца трека, к которому подъезжает машина. «И столько-то
+          от дороги» значит, что трек начинается в глубине парка и до него идти по другим тропам. «Тропы без названия» — отрезки
+          парка, которым совет названия не дал: только общая длина и линии.</p>
       </div>
     </div>
     <div id="panel-trips" role="tabpanel" aria-labelledby="tab-trips" hidden>
@@ -267,7 +302,8 @@ footer { font-size: 13px; padding-top: 12px; padding-bottom: 28px; }
     от 1 (Easy) до 5 (Expert). Оценки «нам» и сравнения с меркой — автора карточек; «вы» — ваши собственные слова о пройденном.
     Время за рулём считается от точки, названной в шапке, примерное, показано с точностью до пяти минут.</p>
   <p>Данные: сайт и наборы DOC Huts и DOC Tracks, Department of Conservation, CC BY 4.0. Высоты: NZ 8m Digital Elevation Model,
-    Toitū Te Whenua LINZ, CC BY 4.0, через Open Topo Data. Дороги: OSRM по данным OpenStreetMap, ODbL.</p>
+    Toitū Te Whenua LINZ, CC BY 4.0, через Open Topo Data. Дороги: OSRM по данным OpenStreetMap, ODbL. Тропы региональных
+    парков Окленда: слой карты TrackTrailCycleway, © Auckland Council; данные иллюстративные, их нужно проверять на месте.</p>
 </footer>
 
 <script id="data" type="application/json">/*DATA*/</script>
@@ -281,6 +317,12 @@ const WALKS = DATA.walks || [];
 const TRIPS = DATA.trips || [];
 const FAR = DATA.far_huts || [];
 const FAR_TRACKS = DATA.far_tracks || {};
+const PARK_TRACKS = DATA.park_tracks || [];
+const PARKS = DATA.parks || [];
+const PARK_STATES = { open: 'открыт', part: 'частично', shut: 'закрыт', unsaid: 'не указан' };
+const PARK_STATUS = { 'Open': 'открыт', 'Open pending upgrade': 'открыт, ждёт ремонта', 'Open pending closure': 'открыт, готовится закрытие',
+  'Temp Closed': 'закрыт до ремонта', 'Closed upgrade': 'закрыт на перестройку', 'Closed': 'закрыт бессрочно',
+  'Closed Dieback': 'закрыт из-за болезни каури', 'Permanent': 'закрыт навсегда', unsaid: 'статус не указан' };
 const CATS = { 'Not DOC': 'не DOC' };
 const SAYS = { book: 'бронь', ask: 'разрешение', locked: 'замок', members: 'только члены клуба', open: 'открыта', fee: 'плата',
   ruin: 'разрушена', staff: 'служебная' };
@@ -346,6 +388,7 @@ const state = {
   compare: [],
   w: { drive: 120, grade: 4, min: null, max: null, way: new Set(Object.keys(WAYS)), far: true, region: '', find: '',
        sort: 'drive', down: false, active: null },
+  p: { park: '', drive: 120, min: 1, open: true, loop: false, boat: true, find: '', sort: 'drive', down: false, active: null },
   t: { island: new Set(Object.keys(ISLANDS)), grade: 4, days: null, booked: true, gw: false, loop: false, find: '',
        sort: null, down: false, active: null },
   f: { island: new Set(Object.keys(ISLANDS)), cat: new Set(FAR.map((x) => x.category || 'без категории')), booked: true, drive: null,
@@ -418,6 +461,18 @@ for (const region of [...new Set(WALKS.map((w) => w.region))].sort()) {
 }
 document.getElementById('w-region').addEventListener('change', (event) => { state.w.region = event.target.value; drawWalks(); });
 document.getElementById('w-find').addEventListener('input', (event) => { state.w.find = event.target.value.trim().toLowerCase(); drawWalks(); });
+
+const parkShort = (name) => name.replace(/ Regional Park$/, '');
+for (const park of [...PARKS].filter((park) => PARK_TRACKS.some((x) => x.park === park.name))
+  .sort((a, b) => (a.drive_min === null ? Infinity : a.drive_min) - (b.drive_min === null ? Infinity : b.drive_min) || a.name.localeCompare(b.name))) {
+  document.getElementById('p-park').append(h('option', { value: park.name },
+    `${parkShort(park.name)} · ${park.ferry ? 'паромом' : park.drive_min === null ? '—' : about(park.drive_min)}`));
+}
+document.getElementById('p-park').addEventListener('change', (event) => { pickPark(event.target.value); });
+for (const field of ['drive', 'min']) picker(`p-${field}`, (v) => { state.p[field] = v; }, drawParks);
+for (const field of ['open', 'loop', 'boat']) toggle(`p-${field}`, () => state.p[field], (v) => { state.p[field] = v; }, drawParks);
+document.getElementById('p-find').addEventListener('input', (event) => { state.p.find = event.target.value.trim().toLowerCase(); drawParks(); });
+if (DATA.status_map) document.getElementById('park-status-map').href = DATA.status_map;
 
 const seen = (rows) => Object.keys(ISLANDS).filter((name) => rows.some((x) => x.island === name));
 chips(document.getElementById('t-island'), seen(TRIPS), state.t.island, (v) => ISLANDS[v], drawTrips);
@@ -748,9 +803,144 @@ function drawFar() {
   }
 }
 
+/* ---------- Auckland's regional parks: the council's track lines ---------- */
+const parkTitle = (x) => x.name || 'Тропы без названия';
+const parkPoints = (rows) => rows.flatMap((x) => [...x.lines, ...x.shut_lines].flat());
+const parkRound = (x) => [...parkPoints([x]), ...(x.back_line || [])];
+function parkPasses(x) {
+  const f = state.p;
+  if (f.park && x.park !== f.park) return false;
+  if (x.ferry) { if (!f.boat) return false; } else if (f.drive !== null && (x.drive_min === null || x.drive_min > f.drive)) return false;
+  if (f.open && x.state === 'shut') return false;
+  if (f.loop && (!x.name || x.shape === 'line')) return false;
+  if (f.min !== null && x.km < f.min) return false;
+  if (f.find && !`${parkTitle(x)} ${x.park}`.toLowerCase().includes(f.find)) return false;
+  return true;
+}
+const PARK_SORTS = {
+  title: (x) => parkTitle(x).toLowerCase(),
+  km: (x) => x.km,
+  walk: (x) => (x.walk_min === null ? Infinity : x.walk_min),
+  climb: (x) => (x.climb_m === null ? Infinity : x.climb_m),
+  drive: (x) => (x.ferry || x.drive_min === null ? Infinity : x.drive_min),
+};
+function pickPark(name) {
+  const f = state.p;
+  f.park = name;
+  f.active = null;
+  document.getElementById('p-park').value = name;
+  drawParks();
+  const points = parkPoints(PARK_TRACKS.filter(parkPasses));
+  if (map && points.length) map.fitBounds(L.latLngBounds(points).pad(0.1), { animate: false });
+}
+function parkState(x) {
+  const others = Object.entries(x.states).filter(([status]) => status !== 'Open');
+  const told = others.map(([status, km]) => (x.state === 'shut' && others.length === 1 ? PARK_STATUS[status] || status
+    : `${PARK_STATUS[status] || status}: ${km >= 0.1 ? `${num(km)} км` : 'меньше 100 м'}`));
+  return h('td', null, h('span', { class: 'n' }, PARK_STATES[x.state]), ...told.map((line) => h('small', null, line)));
+}
+function parkDrive(x) {
+  if (x.ferry) return h('td', { class: 'n' }, 'паромом', h('small', null, 'остров'));
+  if (x.drive_min === null) return h('td', { class: 'n' }, '—');
+  return h('td', { class: 'n' }, about(x.drive_min), x.road_km > 0.3 ? h('small', null, `и ${num(x.road_km)} км от дороги`) : null);
+}
+function parkAbout(x) {
+  const park = PARKS.find((one) => one.name === x.park);
+  const council = Object.entries(x.states).map(([status, km]) => `${(DATA.park_statuses || {})[status] || 'status not given'} — ${num(km)} км`).join('; ');
+  return h('tr', { class: 'intro active' }, h('td', { colspan: 6 },
+    park && park.link ? outside(park.link, `${x.park} на сайте совета`) : x.park, '. ',
+    `У совета: ${council}.`,
+    x.low_m !== null ? ` Высота над морем от ${x.low_m} до ${x.top_m} м.` : ''));
+}
+function parkOuting(x) {
+  const all = `${num(x.out_km)} км`;
+  if (x.shape === 'loop') return `кольцо, ${all}`;
+  if (x.shape === 'ring') return `кольцо ${all}: обратно ${x.back_by.length ? `по ${x.back_by.join(', ')}` : 'по тропам без названия'}`;
+  if (x.shape === 'near') return `почти кольцо, ${all}: между концами ${num(x.back_km)} км, пути в слое нет`;
+  return `туда и обратно, ${all}`;
+}
+function parkRows(x) {
+  const f = state.p;
+  const active = f.active === x.key;
+  const rows = [h('tr', { class: `row${active ? ' active' : ''}`, onclick: (event) => {
+    if (event.target.closest('a')) return;
+    f.active = active ? null : x.key;
+    drawParks();
+    if (!active && map) map.fitBounds(L.latLngBounds(parkRound(x)).pad(0.3), { maxZoom: 15, animate: false });
+  } },
+    h('td', null, parkTitle(x), h('small', null, parkShort(x.park))),
+    h('td', null, h('span', { class: 'n' }, x.km < 0.1 ? 'до 100 м' : `${num(x.km)} км`), !x.name ? h('small', null, 'все вместе') : null),
+    h('td', null, h('span', { class: 'n' }, x.walk_min === null ? '—' : `≈${clock(x.walk_min)}`),
+      x.walk_min === null ? null : h('small', null, parkOuting(x))),
+    h('td', { class: 'n' }, x.climb_m === null ? '—' : `≈${x.climb_m} м`),
+    parkState(x),
+    parkDrive(x))];
+  if (active) rows.push(parkAbout(x));
+  return rows;
+}
+function drawParkLines(passed) {
+  if (!map) return;
+  const f = state.p;
+  drawn.walkLayer.clearLayers();
+  const pick = (x) => () => {
+    f.active = x.key;
+    drawParks();
+    const row = document.querySelector('#park-table tr.row.active');
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const open = cssVar('--series'), shut = '#5b5b5b';
+  for (const x of passed) {
+    const active = f.active === x.key;
+    const draw = (line, closed) => {
+      // A white edge under an open line keeps it apart from the streams of the relief map, which are blue too.
+      if (!closed) drawn.walkLayer.addLayer(L.polyline(line, { color: '#ffffff', weight: active ? 9 : 6, opacity: 0.9, interactive: false }));
+      const path = L.polyline(line, closed ? { color: shut, weight: active ? 5 : 3, opacity: 1, dashArray: '2 7' }
+        : { color: open, weight: active ? 6 : 3, opacity: 1 });
+      path.bindTooltip(`${parkTitle(x)}, ${parkShort(x.park)}${closed ? ': отрезок закрыт' : ''}`, { sticky: true });
+      path.on('click', pick(x));
+      drawn.walkLayer.addLayer(path);
+      if (active) path.bringToFront();
+    };
+    x.lines.forEach((line) => draw(line, false));
+    x.shut_lines.forEach((line) => draw(line, true));
+    if (active && x.back_line) {
+      drawn.walkLayer.addLayer(L.polyline(x.back_line, { color: '#ffffff', weight: 8, opacity: 0.9, interactive: false }));
+      const back = L.polyline(x.back_line, { color: open, weight: 4, opacity: 1, dashArray: '8 8' });
+      back.bindTooltip(`Обратно: ${x.back_by.length ? x.back_by.join(', ') : 'тропы без названия'}`, { sticky: true });
+      drawn.walkLayer.addLayer(back);
+    }
+  }
+  if (f.park) return;
+  for (const park of PARKS) {
+    const mine = passed.filter((x) => x.park === park.name);
+    if (!mine.length) continue;
+    const pin = L.marker([mine.reduce((sum, x) => sum + x.lat, 0) / mine.length, mine.reduce((sum, x) => sum + x.lon, 0) / mine.length], {
+      title: park.name, alt: park.name,
+      icon: L.divIcon({ className: 'pin', iconSize: [20, 20], iconAnchor: [10, 10],
+        html: `<span class="walk" style="background:${GRADE_FILL[3]};color:${GRADE_INK[3]}">${mine.length}</span>` }),
+    });
+    pin.bindTooltip(`${parkShort(park.name)}: треков под отбор — ${mine.length}`, { direction: 'top', offset: [0, -10] });
+    pin.on('click', () => pickPark(park.name));
+    drawn.walkLayer.addLayer(pin);
+  }
+}
+function drawParks() {
+  const f = state.p;
+  const sorted = sortedBy(PARK_TRACKS.filter(parkPasses).map((x) => ({ ...x, title: parkTitle(x) })), f, PARK_SORTS);
+  const passed = [...sorted.filter((x) => x.name), ...sorted.filter((x) => !x.name)];  // the nameless leftovers of a park go last
+  const head = heading(f, drawParks);
+  const table = h('table', { class: 'walks' },
+    h('thead', null, h('tr', null, head('Трек', 'title'), head('Длина', 'km'), head('Прогулка, оценка', 'walk'), head('Набор, оценка', 'climb'),
+      head('Статус у совета'), head('За рулём', 'drive'))),
+    h('tbody', null, ...passed.flatMap(parkRows)));
+  document.getElementById('park-table').replaceChildren(passed.length ? table : h('p', { class: 'empty' }, 'Под такой отбор ничего не подходит.'));
+  document.getElementById('count-parks').textContent = `· ${passed.length} из ${PARK_TRACKS.length}`;
+  if (state.tab === 'parks') drawParkLines(passed);
+}
+
 /* ---------- map ---------- */
 let map = null;
-const drawn = { pins: new Map(), lines: new Map(), walks: new Map(), walkLayer: null, legend: null };
+const drawn = { pins: new Map(), lines: new Map(), walks: new Map(), walkLayer: null, legend: null, parkLegend: null };
 function initMap() {
   if (typeof L === 'undefined') {
     document.getElementById('map').append(h('p', { class: 'empty' }, 'Карта не загрузилась: нет доступа к библиотеке карт.'));
@@ -788,6 +978,10 @@ function initMap() {
   drawn.legend.onAdd = () => h('div', { class: 'legend' }, 'Ступень DOC',
     ...[1, 2, 3, 4, 5].map((n) => h('i', { style: `background:${GRADE_FILL[n]};color:${GRADE_INK[n]}` }, String(n))),
     h('i', { style: 'background:#8a8a8a;color:#ffffff' }, '·'), 'нет');
+  drawn.parkLegend = L.control({ position: 'bottomleft' });
+  const stroke = (css) => h('span', { style: `display:inline-block;width:22px;border-bottom:${css}` });
+  drawn.parkLegend.onAdd = () => h('div', { class: 'legend' }, stroke(`3px solid ${cssVar('--series')}`), 'открыт',
+    stroke('3px dotted #5b5b5b'), 'закрыт', h('i', { style: `background:${GRADE_FILL[3]};color:${GRADE_INK[3]}` }, '5'), 'треков в парке');
   map.fitBounds(L.latLngBounds(PLACES.map((p) => p.point)).pad(0.15));
 }
 function drawMap() {
@@ -810,6 +1004,7 @@ function drawMap() {
   }
   if (huts) drawn.walkLayer.remove(); else drawn.walkLayer.addTo(map);
   if (state.tab === 'walks' || state.tab === 'trips') drawn.legend.addTo(map); else drawn.legend.remove();
+  if (state.tab === 'parks') drawn.parkLegend.addTo(map); else drawn.parkLegend.remove();
 }
 function drawPins(rows, f, redraw, host, gradeOf, tipOf, glyph) {
   if (!map) return;
@@ -960,15 +1155,16 @@ function drawCompare() {
 }
 
 /* ---------- tabs ---------- */
-const TABS = { huts: PLACES, walks: WALKS, trips: TRIPS, far: FAR };
+const TABS = { huts: PLACES, walks: WALKS, parks: PARK_TRACKS, trips: TRIPS, far: FAR };
 const SUBS = {
   huts: () => `Хижины, которые можно забронировать, в пределах трёх часов езды. Собрано ${DATA.built}. Время за рулём от ${DATA.origin}, примерное.`,
   walks: () => `Треки DOC на день. Страницы DOC прочитаны ${DATA.pages_read}. Время за рулём от ${DATA.origin}, грубое.`,
+  parks: () => `Тропы региональных парков Окленда из слоя карты Auckland Council: ${PARK_TRACKS.filter((x) => x.name).length} треков с названием в ${new Set(PARK_TRACKS.map((x) => x.park)).size} парках. Слой прочитан ${DATA.parks_read}${DATA.parks_edited ? ` (совет обновил его ${DATA.parks_edited})` : ''}; статус треков — на этот день. Время за рулём от ${DATA.origin}, грубое.`,
   trips: () => `Треки на несколько дней по всей стране, со страниц DOC, прочитанных ${DATA.trips_read}. Сюда лететь, так что времени за рулём нет.`,
   far: () => `Все хижины страны: ${FAR.filter((x) => x.owner === 'doc').length} со страниц DOC (прочитаны ${DATA.huts_read[0]}) и ${FAR.filter((x) => x.owner !== 'doc').length} не DOC из списка Hut Bagger (${DATA.huts_read[1]}). Время за рулём от ${DATA.origin}, грубое, только для Северного острова.`,
 };
-const REDRAW = { walks: () => drawWalks(), trips: () => drawTrips(), far: () => drawFar() };
-const PASSES = { walks: walkPasses, trips: tripPasses, far: farPasses };
+const REDRAW = { walks: () => drawWalks(), parks: () => drawParks(), trips: () => drawTrips(), far: () => drawFar() };
+const PASSES = { walks: walkPasses, parks: parkPasses, trips: tripPasses, far: farPasses };
 function showTab(tab, fit) {
   state.tab = TABS[tab] && TABS[tab].length ? tab : 'huts';
   for (const name of Object.keys(TABS)) {
